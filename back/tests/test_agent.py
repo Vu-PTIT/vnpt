@@ -40,3 +40,22 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("không hợp lệ", await dispatch(env, call))
         env.exec.assert_not_called()
 
+
+    async def test_step_limit_with_checked_artifact(self):
+        client = Mock()
+        tool = dict(id="one", type="function", function=dict(name="shell", arguments='{"command":"pwd"}'))
+        client.chat.completions.create = AsyncMock(return_value=reply(1,[tool]))
+        env = AsyncMock()
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="/app", stderr="")
+        with TemporaryDirectory() as tmp:
+            await solve(client, "fake", env, "Ghi /app/output/answer.json", Path(tmp), limit=1)
+            self.assertEqual(env.exec.await_count, 2)
+            self.assertTrue(json.loads((Path(tmp) / "termination.json").read_text())["files_valid"])
+
+    async def test_redact_container_session(self):
+        from harness.tools import shell
+        env = AsyncMock()
+        await shell(env, "cat /app/.session")
+        env.exec.assert_not_called()
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="session=sample123", stderr="")
+        self.assertNotIn("sample123", await shell(env, "echo test"))

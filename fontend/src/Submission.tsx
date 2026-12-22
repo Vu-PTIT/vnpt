@@ -31,6 +31,12 @@ type TrialItem = {
   g: number | null;
   p: number | null;
   steps: number;
+  rate_limits?: number;
+  failed_gates?: string[];
+  failed_checks?: string[];
+  step_limit?: boolean;
+  tokens?: number;
+  models?: string[];
   has_trajectory: boolean;
   duration_s: number | null;
   agent: string;
@@ -85,13 +91,14 @@ const trialStatusLabel: Record<TrialItem["status"], string> = {
 const jobStatusLabel: Record<JobDetail["status"], string> = {
   running: "Đang chạy",
   done: "Hoàn tất",
-  stopped: "Tạm dừng",
+  stopped: "Chưa hoàn tất",
 };
 
 export default function Submission() {
   const [info, setInfo] = useState<State>();
   const [batch, setBatch] = useState("");
-  const [parallel, setParallel] = useState(2);
+  const [parallel, setParallel] = useState(1);
+  const [domain, setDomain] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -167,9 +174,9 @@ export default function Submission() {
     }
     const note = {
       doctor: "Có thể tải khoảng 1,3 GB image Docker.",
-      oracle: "Chạy 6 ví dụ bằng Docker.",
-      agent: "Chạy 6 ví dụ qua gateway, có dùng token.",
-      run: "Chạy batch chính thức trên 100 bài, có dùng token. TeamAgent hiện mới có công cụ shell.",
+      oracle: "Chạy ví dụ đã chọn bằng Docker.",
+      agent: "Chạy ví dụ đã chọn qua gateway, có dùng token.",
+      run: "Chạy batch chính thức trên 100 bài, có dùng token. Kiểm tra điểm ví dụ trước khi chạy.",
       resume: "Chạy lại các lượt đủ điều kiện, có dùng token.",
       pack: "Tạo ZIP trong kit. Chưa tải lên cổng thi.",
     };
@@ -188,7 +195,7 @@ export default function Submission() {
       const r = await fetch("/api/submission", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, batch, parallel }),
+        body: JSON.stringify({ action, batch, parallel, domain }),
       });
       const data = await r.json();
       if (!r.ok) setError(data.error);
@@ -238,7 +245,9 @@ export default function Submission() {
           {!info
             ? "Đang kết nối"
             : info.active
-              ? "Đang chạy " + info.action + (info.batch ? " · " + info.batch : "")
+              ? "Đang chạy " +
+                info.action +
+                (info.batch ? " · " + info.batch : "")
               : latest
                 ? `${latest.name}: ${latest.counts.ok + latest.counts.error}/${latest.counts.total} (${latest.counts.ok} xong, ${latest.counts.error} lỗi)`
                 : info.configured
@@ -254,6 +263,18 @@ export default function Submission() {
         </p>
         <div>
           {button("doctor")}
+          <select
+            aria-label="Nhóm ví dụ"
+            value={domain}
+            onChange={(e) => setDomain(e.target.value)}
+          >
+            <option value="">Cả 6 ví dụ</option>
+            {["d1", "d2", "d3", "d4", "d5", "d6"].map((d) => (
+              <option key={d} value={d}>
+                {d.toUpperCase()}
+              </option>
+            ))}
+          </select>
           {button("oracle")}
           {button("agent")}
         </div>
@@ -559,6 +580,34 @@ export default function Submission() {
                                 : "—"}
                             </td>
                             <td className="err-col">
+                              {!!t.models?.length && (
+                                <div>
+                                  {t.models.join(" · ")} ·{" "}
+                                  {t.tokens?.toLocaleString("vi-VN")} token
+                                </div>
+                              )}
+                              {!!t.rate_limits && (
+                                <div role="status">
+                                  HTTP 429 × {t.rate_limits}
+                                </div>
+                              )}
+                              {t.step_limit && (
+                                <div>Hết bước · đã kiểm tra định dạng tệp</div>
+                              )}
+                              {!!t.failed_gates?.length && (
+                                <div>
+                                  Vi phạm điều kiện bắt buộc ·{" "}
+                                  {t.failed_gates.join(", ")}
+                                </div>
+                              )}
+                              {!!t.failed_checks?.length && (
+                                <details>
+                                  <summary>
+                                    {t.failed_checks.length} mục chưa đạt
+                                  </summary>
+                                  {t.failed_checks.join(", ")}
+                                </details>
+                              )}
                               {t.error_type ? (
                                 <span>
                                   <strong>{t.error_type}</strong>
@@ -566,7 +615,7 @@ export default function Submission() {
                                     ? `: ${t.error_message}`
                                     : ""}
                                 </span>
-                              ) : t.model ? (
+                              ) : t.model && !t.models?.length ? (
                                 <span className="meta">
                                   {t.agent} · {t.model}
                                 </span>

@@ -11,10 +11,16 @@ from lab import submission as sub
 class SubmissionTests(unittest.TestCase):
     def test_arguments(self):
         self.assertEqual(sub.arguments(dict(action="run", batch="b01")),
-                         ["batch", "run", "--batch-id", "b01", "--agent-import-path", "agent:TeamAgent", "-n", "2"])
+                         ["batch", "run", "--batch-id", "b01", "--agent-import-path", "agent:TeamAgent", "-n", "1"])
         self.assertEqual(sub.arguments(dict(action="resume", batch="b01")), ["batch", "resume", "b01"])
         self.assertEqual(sub.arguments(dict(action="pack", batch="b01")), ["submit", "pack", "b01"])
         self.assertEqual(sub.arguments(dict(action="oracle")), ["run", "-p", "tasks/examples", "-a", "oracle"])
+
+    def test_filtered_example(self):
+        args = sub.arguments(dict(action="agent", domain="d4"))
+        self.assertEqual(args[-4:], ["-n", "1", "-i", "d4.*"])
+        with self.assertRaises(ValueError):
+            sub.arguments(dict(action="agent", domain="*"))
 
     def test_invalid(self):
         for batch in ("../escape", "-bad", "a"*41, "a;echo", ""):
@@ -101,6 +107,11 @@ class SubmissionTests(unittest.TestCase):
                 },
             }))
 
+            (err_dir / "verifier").mkdir()
+            (err_dir / "verifier/checks.json").write_text(json.dumps({
+                "gates": [{"name": "scope", "ok": False}],
+                "checks": [{"name": "output", "score": 0.5, "required": True}]
+            }))
             # 3. Running (directory exists, no result.json)
             (job / "d2.c__333").mkdir(parents=True)
 
@@ -122,6 +133,8 @@ class SubmissionTests(unittest.TestCase):
             self.assertEqual(detail["groups"]["D2"]["pending"], 1)
 
             by_task = {t["task"]: t for t in detail["trials"]}
+            self.assertEqual(by_task["d1.b"]["failed_checks"], ["output"])
+            self.assertEqual(by_task["d1.b"]["failed_gates"], ["scope"])
             self.assertEqual(by_task["d1.a"]["steps"], 2)
             self.assertEqual(by_task["d1.a"]["duration_s"], 12.5)
             self.assertEqual(by_task["d1.a"]["model"], "v-swift")
@@ -133,5 +146,3 @@ class SubmissionTests(unittest.TestCase):
             snap = sub.snapshot()
             self.assertEqual(len(snap["job_summaries"]), 1)
             self.assertEqual(snap["job_summaries"][0]["name"], "b99")
-
-

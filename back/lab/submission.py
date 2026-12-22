@@ -1,5 +1,6 @@
 """Run the official CLI serially, without accepting free-form commands."""
 from datetime import datetime
+from fnmatch import fnmatchcase
 import json
 import os
 from pathlib import Path
@@ -72,7 +73,9 @@ def _expected_tasks(cfg: dict) -> list[str]:
         if p.is_dir() and p.is_relative_to(tasks_root):
             for child in sorted(p.iterdir()):
                 if child.is_dir() and (child / "task.toml").is_file():
-                    names.append(child.name)
+                    if (any(fnmatchcase(child.name, pat) for pat in ds.get("task_names") or ["*"])
+                            and not any(fnmatchcase(child.name, pat) for pat in ds.get("exclude_task_names") or [])):
+                        names.append(child.name)
     for t in cfg.get("tasks") or []:
         raw = t.get("path") if isinstance(t, dict) else None
         if isinstance(raw, str):
@@ -88,11 +91,34 @@ def _trial_summary(trial_dir: Path) -> dict:
     res = _read_json(trial_dir / "result.json")
     traj_file = trial_dir / "agent" / "trajectory.json"
     has_traj = traj_file.is_file()
+    limits = _read_json(trial_dir / "agent" / "rate_limits.json")
+    metrics = {"rate_limits": len(limits) if isinstance(limits, list) else 0,
+               "tokens": 0, "models": []}
+    report = _read_json(trial_dir / "verifier" / "checks.json")
+    metrics["failed_gates"] = []
+    metrics["failed_checks"] = []
+    metrics["step_limit"] = (trial_dir / "agent" / "termination.json").is_file()
+    if isinstance(report, dict):
+        for item in report.get("gates") or []:
+            if isinstance(item, dict) and item.get("ok") is False:
+                metrics["failed_gates"].append(_sanitize_error(item.get("name")))
+        for item in report.get("checks") or []:
+            if (isinstance(item, dict) and item.get("required")
+                    and isinstance(item.get("score"), (int, float)) and item["score"] < 1):
+                metrics["failed_checks"].append(_sanitize_error(item.get("name")))
     steps = 0
     if has_traj:
         traj = _read_json(traj_file)
         if isinstance(traj, list):
             steps = len(traj)
+            for item in traj:
+                if not isinstance(item, dict):
+                    continue
+                if isinstance(item.get("tokens"), int):
+                    metrics["tokens"] += item["tokens"]
+                name = str(item.get("model", "")).split("/")[-1]
+                if name in ("v-flash", "v-swift", "v-pro") and name not in metrics["models"]:
+                    metrics["models"].append(name)
         elif isinstance(traj, dict) and isinstance(traj.get("steps"), list):
             steps = len(traj["steps"])
     if not isinstance(res, dict):
@@ -105,7 +131,7 @@ def _trial_summary(trial_dir: Path) -> dict:
             "f": None,
             "g": None,
             "p": None,
-            "steps": steps,
+            "steps": steps, **metrics,
             "has_trajectory": has_traj,
             "duration_s": None,
             "agent": "",
@@ -136,7 +162,7 @@ def _trial_summary(trial_dir: Path) -> dict:
         "f": rewards.get("f") if isinstance(rewards.get("f"), (int, float)) else None,
         "g": rewards.get("g") if isinstance(rewards.get("g"), (int, float)) else None,
         "p": rewards.get("p") if isinstance(rewards.get("p"), (int, float)) else None,
-        "steps": steps,
+        "steps": steps, **metrics,
         "has_trajectory": has_traj,
         "duration_s": _duration_s(res.get("started_at"), res.get("finished_at")),
         "agent": str(agent_info.get("name") or ""),
@@ -275,12 +301,17 @@ def arguments(data):
     if action == "doctor":
         return ["doctor"]
     if action in ("oracle", "agent"):
-        return ["run", "-p", "tasks/examples", *(["-a", "oracle"] if action == "oracle" else AGENT)]
+        domain = data.get("domain", "")
+        if domain not in ("", "d1", "d2", "d3", "d4", "d5", "d6"):
+            raise ValueError("Nhóm ví dụ không hợp lệ")
+        args = ["run", "-p", "tasks/examples"]
+        args += ["-a", "oracle"] if action == "oracle" else [*AGENT, "-n", "1"]
+        return args + (["-i", domain + ".*"] if domain else [])
     batch = data.get("batch")
     if not isinstance(batch, str) or not ID.fullmatch(batch):
         raise ValueError("Mã batch phải bắt đầu bằng chữ hoặc số, tối đa 40 ký tự ASCII.")
     if action == "run":
-        n = data.get("parallel", 2)
+        n = data.get("parallel", 1)
         if type(n) is not int or n < 1 or n > 100:
             raise ValueError("Số lượt song song từ 1 đến 100.")
         return ["batch", "run", "--batch-id", batch, *AGENT, "-n", str(n)]
@@ -357,5 +388,3 @@ def start(data):
         state.update(active=True, code=None, batch=batch, action=action, lines=["track2 " + " ".join(args)])
         Thread(target=execute, args=(args,), daemon=True).start()
     return snapshot(), 202
-
-

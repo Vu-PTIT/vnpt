@@ -67,3 +67,5 @@ Kỳ vọng oracle đạt 1.0. Kiểm tra result.json và agent/trajectory.json 
 
 
 [Xem hướng dẫn nộp bài trên dashboard](docs/NOP_BAI.md)
+
+[TeamAgent 0.2 · Quy trình, tiêu chí D1–D6 và kiểm soát 429](docs/HARNESS.md)

@@ -1,13 +1,13 @@
 """Each task family can register its own input adapter and evaluator."""
 import json
-from . import d1, d2, d3, d4, d5, d6, excel_lookup, invoice
+from . import excel_lookup, invoice
 
 EXAMPLES = {
     "d2.tra-nhieu-ma": excel_lookup,
     "d4.tong-tien-hoa-don": invoice,
 }
 
-FOCUS = {"d1": d1.FOCUS, "d2": d2.FOCUS, "d3": d3.FOCUS, "d4": d4.FOCUS, "d5": d5.FOCUS, "d6": d6.FOCUS}
+from harness.policy import FOCUS
 
 
 def adapter(task):
@@ -38,7 +38,3 @@ def evaluate(task, answer):
         return {"error": "Cần một đối tượng JSON"}
     wrong = [k for k, v in expected.items() if type(data.get(k)) is not type(v) or data[k] != v]
     return {"total": len(expected), "wrong": wrong, "extra": sorted(data.keys() - expected.keys())}
-
-
-
-

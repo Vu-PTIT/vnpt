@@ -35,3 +35,10 @@ Kiểm tra giới hạn 600 giây mỗi bài, dung lượng log và ngân sách 
 ## Tích hợp nộp bài
 
 Đã nối CLI chính thức vào dashboard. Trước khi chạy thật cần xác nhận doctor, điểm Oracle và TeamAgent trên 6 ví dụ, rồi rà cảnh báo ZIP theo [quy trình](NOP_BAI.md).
+
+## Sau vòng thử TeamAgent 0.2
+
+- Đo riêng từng dạng bài, giữ cùng phiên bản khi so sánh. Xem [thiết kế](HARNESS.md).
+- D1 cần đối soát tổng theo từng nguồn, kiểm tra ngày giao, ngày khóa sổ và ngoại lệ. D3 cần phân biệt bảng mã và rút ngắn số bước đọc.
+- Chạy lặp nhiều lần các bài có thao tác ghi D5/D6 trong môi trường ví dụ mới để kiểm tra tính ổn định. Không dùng lại job hoặc sửa kết quả cũ.
+- Kiểm thử thủ công đầu ra GUI và X11. Ghi riêng số lần vượt giới hạn API, thời gian, số token và lỗi xác minh.

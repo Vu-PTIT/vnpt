@@ -1,0 +1,47 @@
+# TeamAgent 0.2 · Thiết kế và kiểm thử
+
+## Tài liệu nghiên cứu và quyết định thiết kế
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/research/building-effective-agents) mô tả phân tuyến yêu cầu và đánh giá đầu ra. TeamAgent đọc nội dung đề, chọn quy trình và chỉ dẫn theo dạng việc. Không gọi thêm model chỉ để phân loại.
+- [mini-SWE-agent](https://mini-swe-agent.com/latest/) cho thấy một vòng điều khiển đơn giản với shell có thể hỗ trợ nhiều công việc. Dự án dùng shell trong container cho tính toán, bổ sung xem ảnh và chụp màn hình vì đề có dữ liệu trực quan.
+- [Anthropic · Context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) đề xuất thu gọn lịch sử và giữ ghi chú. Harness giữ đề, cặp gọi công cụ và phản hồi gần nhất, bỏ ảnh cũ, giới hạn đầu ra dài. Lịch sử trong trajectory không bị cắt theo cửa sổ hội thoại.
+- [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) và [Anthropic · Demystifying evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) nhấn mạnh vòng phản hồi và đo trạng thái cuối. Bộ kiểm tra trong container phát hiện thiếu tệp và lỗi định dạng. Điểm chuẩn của ví dụ vẫn lấy từ Harbor.
+
+## Luồng chạy
+
+1. back/agent.py lấy thông tin kết nối từ Harbor và tên model từ VNPTAI_MODELS. Không dùng api-keys.json hoặc dữ liệu bài trên máy host trong agent.
+2. back/harness/policy.py nhận dạng dạng bài bằng từ khóa. Thiếu dấu hiệu thì dùng hướng dẫn chung. Khi thay đổi đề, kiểm tra lại bằng test_all_instructions. Phân loại đúng bộ hiện tại không đảm bảo đúng đề ẩn.
+3. Dùng V Flash cho code D2/D3, V Swift cho ảnh và phần lớn thao tác thông thường, V Pro cho D5/D6, mở đầu D1/D3, sau lỗi và các mốc rà soát. Dùng model đầu nếu model cần chọn vắng mặt. Đây là giả thuyết vận hành, chưa có thử nghiệm đối chứng từng model.
+4. Model yêu cầu shell, view_image hoặc screen. Chụp màn hình chỉ bật cho đề có GUI tương ứng. Chặn lệnh shell giống hệt liên tiếp. Ghi id và phản hồi sau mỗi lượt, cùng model, token, nhóm và dạng bài.
+5. Khi model kết thúc, kiểm tra các đường dẫn tệp nêu rõ trong /app/output. JSON phải đọc được, CSV đều số cột, XLSX mở được dưới dạng gói có workbook. Khi sai, chuyển lỗi cho agent sửa. Kiểm tra này chưa xác minh số liệu nghiệp vụ, nội dung email, trạng thái web, thư mục động hay form GUI.
+
+## Tiêu chí theo nhóm
+
+| Nhóm | Cần đối chiếu | Tránh mất điểm |
+|---|---|---|
+| D1 | Chứng từ, phân trang, đơn vị, tồn và ngày chốt | Chỉ đọc khi tra cứu. Khi cập nhật phải kiểm tra trạng thái thật |
+| D2 | Mã, kỳ, kiểu ô, vùng đích, thứ tự tính | Không đổi sheet hoặc ô ngoài phạm vi. Quy chế duyệt GUI có thể chỉ cho một lần |
+| D3 | Encoding, quyền, checksum, thời điểm, bản trùng | Giữ nguồn, so khớp tệp và từng dòng bị loại |
+| D4 | Ảnh, số tiền, ngày, số lượng, độ rõ | Đối chiếu đúng dòng và trường. GUI phải bấm lưu |
+| D5 | Phiên bản, mã thư, người gửi, phụ lục | Đúng số thư và nhãn, dữ liệu ứng dụng khớp báo cáo |
+| D6 | Thứ tự quy tắc, số tiền và lý do | Đọc lại trước khi ghi, đối chiếu từng quyết định với trạng thái cuối |
+
+Đọc hướng dẫn từng dạng tại back/harness/d1.py đến d6.py. Không suy rộng trọng số bộ chấm mẫu sang bài public.
+
+## Giới hạn và chẩn đoán
+
+- Tối đa 24 bước và 560 giây trong vòng agent. Không gọi ba model song song cho cùng một bước.
+- back/harness/pacing.py điều phối các yêu cầu cùng vòng lặp asyncio. Giãn cách theo token của phản hồi trước từ 1 đến 12 giây. Đây là thông số thử nghiệm, không phải hạn mức VNPT công bố.
+- HTTP 429 chờ tối thiểu 15 rồi 30 giây cộng độ trễ ngẫu nhiên và tôn trọng Retry-After. Tối đa ba lần gọi trong một bước. Nếu báo hết quota hoặc cần chờ trên 90 giây, chuyển ngoại lệ cho Harbor. CLI còn có cơ chế retry riêng. Timeout, lỗi kết nối và 502/503/504 thử lại tối đa một lần trong bước.
+- Không có bộ điều phối toàn đội giữa nhiều tiến trình, máy hoặc yêu cầu thử trực tiếp trên dashboard. Tránh chạy nhiều job khi gateway đang giới hạn. Dashboard mặc định một lượt song song. Nếu 429 liên tục, kiểm tra hạn mức đội trước khi chạy tiếp.
+- Dùng mục Nộp bài để chọn riêng D1–D6 và Thử TeamAgent. Xem chi tiết job để đối chiếu reward, số bước, model, tổng token các phản hồi thành công và số lần 429 đã ghi. Token không gồm các yêu cầu không nhận được usage. Giữ nguyên job sau khi chạy.
+
+
+## Khi một lượt không đạt
+
+Trong chi tiết job, đọc các điều kiện bắt buộc bị vi phạm trước, sau đó mở danh sách các mục chưa đạt. Một lượt có thể có reward dương nhưng vẫn ghi lỗi ở bước kết thúc. Phân biệt kết quả chấm với trạng thái tiến trình.
+
+- Khi giới hạn bước đã hết nhưng tệp hợp lệ và thao tác cuối thành công, termination.json ghi lý do để rà soát. Không suy ra kết quả nghiệp vụ từ kiểm tra cấu trúc.
+- documents.py giữ tối đa hai trích đoạn quy chế nêu đích danh trong đề. Agent cần đọc tiếp tài liệu khi phần trích không đầy đủ.
+- legacy.py trích bảng mã trong PDF bằng pdftotext. Tác vụ chuyển đổi dữ liệu dùng bản ứng viên trong /tmp của container, ghép 2 byte trước, chuẩn hóa NFC. Nhiều bảng có thể cùng giải mã mà không báo lỗi, nên vẫn phải xét nghĩa văn bản.
+- Công cụ shell lọc một số mẫu thông tin phiên. Không coi bộ lọc là bảo đảm loại hết mọi dữ liệu nhạy cảm. Không công khai trajectory hoặc log thô.
