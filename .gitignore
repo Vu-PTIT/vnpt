@@ -22,3 +22,7 @@ kit/batch_*.zip
 Thumbs.db
 desktop.ini
 ._*
+
+fontend/node_modules/
+fontend/dist/
+kit/build/

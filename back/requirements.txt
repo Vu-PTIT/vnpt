@@ -1,0 +1,4 @@
+./kit
+dirhash==0.5.0
+openai==3.74.1
+openpyxl==3.1.5

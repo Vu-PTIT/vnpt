@@ -1,0 +1,51 @@
+.vnpt {
+  padding: 16px 20px;
+  margin: 18px 0;
+  background: #f8faff;
+  border: 1px solid #d6e0fa;
+  overflow-wrap: anywhere;
+}
+.vnpt .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vnpt .actions strong {
+  margin-right: auto;
+  color: #2449ab;
+}
+.vnpt button,
+.vnpt select {
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.vnpt button {
+  background: #e2ebff;
+  color: #1745bf;
+  font-weight: 600;
+}
+.vnpt button:hover {
+  background: #d3e0ff;
+}
+.vnpt p {
+  margin-bottom: 0;
+}
+.vnpt [aria-live]:not(:empty) {
+  border-top: 1px solid #d6e0fa;
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+.vnpt article {
+  margin: 12px 0;
+}
+.vnpt small {
+  display: block;
+  margin-top: 6px;
+  color: #536483;
+}
+.vnpt [role="alert"] {
+  color: #a92c45;
+}

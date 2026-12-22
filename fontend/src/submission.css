@@ -1,0 +1,83 @@
+.submission {
+  background: white;
+  border: 1px solid #cedaf1;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+.submission summary,
+.submission .panel > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.submission summary {
+  padding: 16px 20px;
+  color: #2049ac;
+  font-weight: 600;
+  cursor: pointer;
+}
+.submission summary::after {
+  content: "+";
+  font-size: 18px;
+}
+.submission[open] summary::after {
+  content: "−";
+}
+.submission summary span {
+  margin-left: auto;
+  color: #536483;
+  font-size: 12px;
+  font-weight: 400;
+}
+.submission .panel {
+  padding: 0 20px 20px;
+  border-top: 1px solid #edf0f5;
+}
+.submission h3 {
+  font-size: 15px;
+  margin: 18px 0 5px;
+}
+.submission p {
+  max-width: 80ch;
+}
+.submission button {
+  padding: 11px 13px;
+  background: #eaf0ff;
+  color: #1945bc;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.submission button:hover {
+  background: #dae5ff;
+}
+.submission label {
+  margin: 0;
+  font-size: 13px;
+  max-width: 100%;
+}
+.submission input {
+  width: 120px;
+}
+.submission input[type="number"] {
+  width: 55px;
+}
+.submission .log {
+  margin-top: 15px;
+  background: #142449;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+}
+.submission pre {
+  margin: 0;
+  max-height: 260px;
+  width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.submission [role="alert"] {
+  color: #b42332;
+}

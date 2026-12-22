@@ -1,0 +1,37 @@
+# Kế hoạch phát triển Track 2
+
+## 1. Nền tảng cục bộ — đã xong
+
+Tách môi trường Python, agent, bộ kiểm tra và React TSX. Kiểm tra 6 ví dụ và 100 bài public từ bản phát hành public-100. Phát hiện lỗi theo từng bài và chạy lại được.
+
+## 2. Kiểm chứng agent — tiếp theo
+
+1. Bật Docker trong WSL, cấu hình kết nối và kiểm tra doctor.
+2. Chạy oracle trên 6 ví dụ. Xác nhận từng bài đạt 1.0 trước khi đo agent.
+3. Chạy TeamAgent từng ví dụ. Đối chiếu kết quả, trajectory, thời gian và token. Bổ sung kiểm thử API lỗi, phản hồi bị cắt, hết thời gian và giới hạn lịch sử.
+4. Thêm chế độ xem job Harbor trên dashboard. Chỉ đọc thông tin cần thiết, không hiển thị khóa hoặc cookie.
+
+## 3. Phát triển theo nhóm
+
+| Nhóm | Hạng mục | Điều kiện kiểm tra |
+|---|---|---|
+| D1 | Kho và bán hàng | Đúng mã, đúng số lượng, không sửa ngoài phạm vi |
+| D2 | Excel, kế toán | Kiểm tra kiểu ô, công thức và các ô phải giữ nguyên |
+| D3 | Tệp, log, cấu hình | Đúng đường dẫn, quyền và dữ liệu nguồn nguyên vẹn |
+| D4 | PDF, ảnh, chứng từ | Đọc đúng trường và lưu vào đúng file hoặc form |
+| D5 | Thư và quy trình nhiều bước | Phản hồi đúng luồng, không gửi trùng |
+| D6 | Chính sách và phê duyệt | Đúng mã lý do, số tiền, trạng thái cuối |
+
+Ưu tiên công cụ dùng chung cho file, web, ảnh, GUI API và X11. Dùng dữ liệu giả lập cho test đơn vị. Chỉ quyết định chiến lược chọn model sau khi đo trên ví dụ.
+
+## 4. Trước khi nộp
+
+Kiểm tra giới hạn 600 giây mỗi bài, dung lượng log và ngân sách token. Đọc [hướng dẫn nộp](../HUONG_DAN_NOP_BAI_TRACK2.md). Chạy một batch nguyên vẹn, dùng resume khi gián đoạn và đóng gói bằng CLI chính thức.
+
+## Cập nhật thử nghiệm API
+
+Đã thử kết nối ba model và đối chiếu JSON cho hai bài D2, D4. Tiếp theo kiểm tra đầu ra thực trong Docker và so sánh với kết quả từng trường. Xem [hướng dẫn](VNPT.md).
+
+## Tích hợp nộp bài
+
+Đã nối CLI chính thức vào dashboard. Trước khi chạy thật cần xác nhận doctor, điểm Oracle và TeamAgent trên 6 ví dụ, rồi rà cảnh báo ZIP theo [quy trình](NOP_BAI.md).
