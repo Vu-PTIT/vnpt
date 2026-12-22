@@ -1,6 +1,57 @@
 import { useEffect, useState } from "react";
-import { PackageCheck } from "lucide-react";
+import { PackageCheck, RefreshCw } from "lucide-react";
 import "./submission.css";
+
+type Counts = {
+  total: number;
+  ok: number;
+  error: number;
+  running: number;
+  pending: number;
+};
+
+type JobSummary = {
+  name: string;
+  status: "running" | "done" | "stopped";
+  counts: Counts;
+  avg_reward: number | null;
+  exceptions: Record<string, number>;
+  mtime: number;
+};
+
+type GroupStats = Counts & { avg_reward: number | null };
+
+type TrialItem = {
+  task: string;
+  group: string;
+  trial: string;
+  status: "ok" | "error" | "running" | "pending";
+  reward: number | null;
+  f: number | null;
+  g: number | null;
+  p: number | null;
+  steps: number;
+  has_trajectory: boolean;
+  duration_s: number | null;
+  agent: string;
+  model: string;
+  error_type: string;
+  error_message: string;
+};
+
+type JobDetail = {
+  name: string;
+  status: "running" | "done" | "stopped";
+  parallel: number | null;
+  started_at: string | null;
+  updated_at: string | null;
+  finished_at: string | null;
+  counts: Counts;
+  avg_reward: number | null;
+  exceptions: Record<string, number>;
+  groups: Record<string, GroupStats>;
+  trials: TrialItem[];
+};
 
 type State = {
   active: boolean;
@@ -9,9 +60,11 @@ type State = {
   code: number | null;
   configured: boolean;
   jobs: string[];
+  job_summaries?: JobSummary[];
   archives: Record<string, number>;
   lines: string[];
 };
+
 const actions = {
   doctor: "Kiểm tra môi trường",
   oracle: "Chạy Oracle",
@@ -21,20 +74,51 @@ const actions = {
   pack: "Đóng gói ZIP",
 };
 type Action = keyof typeof actions;
+
+const trialStatusLabel: Record<TrialItem["status"], string> = {
+  ok: "Xong",
+  error: "Lỗi",
+  running: "Đang chạy",
+  pending: "Chờ",
+};
+
+const jobStatusLabel: Record<JobDetail["status"], string> = {
+  running: "Đang chạy",
+  done: "Hoàn tất",
+  stopped: "Tạm dừng",
+};
+
 export default function Submission() {
   const [info, setInfo] = useState<State>();
   const [batch, setBatch] = useState("");
   const [parallel, setParallel] = useState(2);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const [selectedJob, setSelectedJob] = useState("");
+  const [detail, setDetail] = useState<JobDetail>();
+  const [statusFilter, setStatusFilter] = useState<"all" | TrialItem["status"]>(
+    "all",
+  );
+  const [groupFilter, setGroupFilter] = useState("all");
+  const [search, setSearch] = useState("");
+
   useEffect(() => {
     let closed = false;
     async function update() {
       try {
         const r = await fetch("/api/submission");
         if (!r.ok) throw Error();
-        const data = await r.json();
-        if (!closed) setInfo(data);
+        const data: State = await r.json();
+        if (!closed) {
+          setInfo(data);
+          setSelectedJob((prev) => {
+            if (data.active && data.batch) return data.batch;
+            if (prev && data.jobs.includes(prev)) return prev;
+            const first = data.job_summaries?.[0]?.name || data.jobs[0] || "";
+            return first;
+          });
+        }
       } catch {
         if (!closed) setInfo(undefined);
       }
@@ -46,6 +130,33 @@ export default function Submission() {
       clearInterval(t);
     };
   }, []);
+
+  useEffect(() => {
+    if (!selectedJob) {
+      setDetail(undefined);
+      return;
+    }
+    let closed = false;
+    async function loadDetail() {
+      try {
+        const r = await fetch(
+          "/api/submission/job?name=" + encodeURIComponent(selectedJob),
+        );
+        if (!r.ok) return;
+        const data: JobDetail = await r.json();
+        if (!closed) setDetail(data);
+      } catch {
+        // Keep last good snapshot on transient network hiccup
+      }
+    }
+    loadDetail();
+    const t = setInterval(loadDetail, 2500);
+    return () => {
+      closed = true;
+      clearInterval(t);
+    };
+  }, [selectedJob]);
+
   async function run(action: Action) {
     const official = ["run", "resume", "pack"].includes(action);
     if (official && !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/.test(batch)) {
@@ -81,19 +192,44 @@ export default function Submission() {
       });
       const data = await r.json();
       if (!r.ok) setError(data.error);
-      else setInfo(data);
+      else {
+        setInfo(data);
+        if (official) setSelectedJob(batch);
+      }
     } catch {
       setError("Không kết nối được với backend.");
     } finally {
       setBusy(false);
     }
   }
+
   const button = (k: Action) => (
     <button disabled={!info || busy || info.active} onClick={() => run(k)}>
       {actions[k]}
     </button>
   );
   const zip = info?.archives[batch];
+  const summaries = info?.job_summaries ?? [];
+  const latest = summaries[0];
+  const filteredTrials = (detail?.trials ?? []).filter((t) => {
+    if (statusFilter !== "all" && t.status !== statusFilter) return false;
+    if (groupFilter !== "all" && t.group !== groupFilter) return false;
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      if (
+        !t.task.toLowerCase().includes(q) &&
+        !t.error_type.toLowerCase().includes(q) &&
+        !t.error_message.toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  const total = detail?.counts.total || 0;
+  const pct = (n: number) => (total > 0 ? (n / total) * 100 : 0);
+
   return (
     <details className="submission">
       <summary>
@@ -102,10 +238,12 @@ export default function Submission() {
           {!info
             ? "Đang kết nối"
             : info.active
-              ? "Đang chạy " + info.action
-              : info.configured
-                ? "Đã có .env.team"
-                : "Thiếu .env.team"}
+              ? "Đang chạy " + info.action + (info.batch ? " · " + info.batch : "")
+              : latest
+                ? `${latest.name}: ${latest.counts.ok + latest.counts.error}/${latest.counts.total} (${latest.counts.ok} xong, ${latest.counts.error} lỗi)`
+                : info.configured
+                  ? "Đã có .env.team"
+                  : "Thiếu .env.team"}
         </span>
       </summary>
       <div className="panel">
@@ -182,6 +320,268 @@ export default function Submission() {
               {info.batch}
             </b>
             <pre>{info.lines.join("\n")}</pre>
+          </div>
+        )}
+
+        <h3>4. Theo dõi tiến độ & kết quả từng bài</h3>
+        {summaries.length === 0 ? (
+          <p className="muted">
+            Chưa có lượt chạy Harbor nào trong <code>kit/jobs/</code>.
+          </p>
+        ) : (
+          <div className="monitor">
+            <div className="job-tabs" role="tablist" aria-label="Danh sách job">
+              {summaries.map((j) => {
+                const done = j.counts.ok + j.counts.error;
+                const active = selectedJob === j.name;
+                return (
+                  <button
+                    key={j.name}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={
+                      "job-tab" + (active ? " active" : "") + " st-" + j.status
+                    }
+                    onClick={() => {
+                      setSelectedJob(j.name);
+                      setStatusFilter("all");
+                      setGroupFilter("all");
+                    }}
+                  >
+                    <strong>{j.name}</strong>
+                    <span>
+                      {done}/{j.counts.total}
+                      {j.counts.error > 0 ? ` · ${j.counts.error} lỗi` : ""}
+                      {j.avg_reward !== null
+                        ? ` · điểm ${j.avg_reward.toFixed(2)}`
+                        : ""}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {detail && (
+              <div className="job-board">
+                <div className="job-head">
+                  <div>
+                    <strong>{detail.name}</strong>
+                    <span className={"pill st-" + detail.status}>
+                      {jobStatusLabel[detail.status]}
+                    </span>
+                    {detail.parallel && (
+                      <span className="meta">Song song: {detail.parallel}</span>
+                    )}
+                    {detail.avg_reward !== null && (
+                      <span className="pill score">
+                        Điểm TB: {detail.avg_reward.toFixed(3)}
+                      </span>
+                    )}
+                  </div>
+                  <span className="meta live-note">
+                    <RefreshCw size={13} /> Tự cập nhật mỗi 2,5s
+                  </span>
+                </div>
+
+                <div
+                  className="progress-bar"
+                  aria-label={`Tiến độ ${detail.counts.ok + detail.counts.error} trên ${total}`}
+                >
+                  <span
+                    className="seg ok"
+                    style={{ width: pct(detail.counts.ok) + "%" }}
+                  />
+                  <span
+                    className="seg running"
+                    style={{ width: pct(detail.counts.running) + "%" }}
+                  />
+                  <span
+                    className="seg error"
+                    style={{ width: pct(detail.counts.error) + "%" }}
+                  />
+                </div>
+
+                <div className="stats-grid">
+                  <div className="stat-box">
+                    <span>Tiến độ</span>
+                    <strong>
+                      {detail.counts.ok + detail.counts.error} / {total}
+                    </strong>
+                  </div>
+                  <div className="stat-box ok">
+                    <span>Hoàn thành</span>
+                    <strong>{detail.counts.ok}</strong>
+                  </div>
+                  <div className="stat-box error">
+                    <span>Lỗi</span>
+                    <strong>{detail.counts.error}</strong>
+                  </div>
+                  <div className="stat-box running">
+                    <span>Đang chạy</span>
+                    <strong>{detail.counts.running}</strong>
+                  </div>
+                  <div className="stat-box pending">
+                    <span>Chờ</span>
+                    <strong>{detail.counts.pending}</strong>
+                  </div>
+                </div>
+
+                {Object.keys(detail.exceptions).length > 0 && (
+                  <div className="exc-bar">
+                    <span className="meta">Loại lỗi:</span>
+                    {Object.entries(detail.exceptions).map(([type, count]) => (
+                      <span key={type} className="pill err-chip">
+                        {type}: {count}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="group-grid">
+                  <button
+                    type="button"
+                    className={
+                      "group-card" + (groupFilter === "all" ? " active" : "")
+                    }
+                    onClick={() => setGroupFilter("all")}
+                  >
+                    <strong>Tất cả</strong>
+                    <span>
+                      {detail.counts.ok}/{total} xong
+                    </span>
+                  </button>
+                  {Object.entries(detail.groups).map(([g, st]) => (
+                    <button
+                      key={g}
+                      type="button"
+                      className={
+                        "group-card" + (groupFilter === g ? " active" : "")
+                      }
+                      onClick={() =>
+                        setGroupFilter(groupFilter === g ? "all" : g)
+                      }
+                    >
+                      <strong>{g}</strong>
+                      <span>
+                        {st.ok}/{st.total} xong
+                        {st.error > 0 ? ` · ${st.error} lỗi` : ""}
+                        {st.avg_reward !== null
+                          ? ` · ${st.avg_reward.toFixed(2)}`
+                          : ""}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="trial-filters">
+                  {(["all", "ok", "error", "running", "pending"] as const).map(
+                    (st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        className={
+                          "filter-btn" + (statusFilter === st ? " active" : "")
+                        }
+                        onClick={() => setStatusFilter(st)}
+                      >
+                        {st === "all"
+                          ? `Tất cả (${total})`
+                          : `${trialStatusLabel[st]} (${detail.counts[st]})`}
+                      </button>
+                    ),
+                  )}
+                  <input
+                    className="trial-search"
+                    type="search"
+                    value={search}
+                    placeholder="Lọc theo tên bài hoặc lỗi..."
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                </div>
+
+                <div className="trial-table-wrap">
+                  <table className="trial-table">
+                    <thead>
+                      <tr>
+                        <th>Bài thi</th>
+                        <th>Nhóm</th>
+                        <th>Trạng thái</th>
+                        <th>Điểm</th>
+                        <th>Bước</th>
+                        <th>Thời gian</th>
+                        <th>Chi tiết / Lỗi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredTrials.length === 0 ? (
+                        <tr>
+                          <td colSpan={7} className="empty-row">
+                            Không có bài nào khớp bộ lọc.
+                          </td>
+                        </tr>
+                      ) : (
+                        filteredTrials.map((t) => (
+                          <tr key={t.task} className={"row-" + t.status}>
+                            <td className="task-col">
+                              <code>{t.task}</code>
+                            </td>
+                            <td>
+                              <span className="grp-tag">{t.group}</span>
+                            </td>
+                            <td>
+                              <span className={"pill st-" + t.status}>
+                                {trialStatusLabel[t.status]}
+                              </span>
+                            </td>
+                            <td>
+                              {t.reward !== null ? (
+                                <span className="score-txt">
+                                  {t.reward.toFixed(3)}
+                                  {t.f !== null && t.g !== null && t.p !== null
+                                    ? ` (${t.f}/${t.g}/${t.p})`
+                                    : ""}
+                                </span>
+                              ) : (
+                                "—"
+                              )}
+                            </td>
+                            <td>
+                              {t.has_trajectory
+                                ? `${t.steps} bước`
+                                : t.status === "ok"
+                                  ? "Thiếu"
+                                  : "—"}
+                            </td>
+                            <td>
+                              {t.duration_s !== null
+                                ? `${t.duration_s.toFixed(1)}s`
+                                : "—"}
+                            </td>
+                            <td className="err-col">
+                              {t.error_type ? (
+                                <span>
+                                  <strong>{t.error_type}</strong>
+                                  {t.error_message
+                                    ? `: ${t.error_message}`
+                                    : ""}
+                                </span>
+                              ) : t.model ? (
+                                <span className="meta">
+                                  {t.agent} · {t.model}
+                                </span>
+                              ) : (
+                                "—"
+                              )}
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

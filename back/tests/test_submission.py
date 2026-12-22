@@ -61,4 +61,77 @@ class SubmissionTests(unittest.TestCase):
                 manifest = json.loads(archive.read("manifest.json"))
                 self.assertIn("job/sample__1/agent/trajectory.json", manifest["files"])
 
+    def test_job_detail_and_security(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sub, "KIT", Path(tmp)):
+            root = Path(tmp)
+            # Create 4 expected tasks across D1, D2
+            for tname in ("d1.a", "d1.b", "d2.c", "d2.d"):
+                tdir = root / "tasks/public" / tname
+                tdir.mkdir(parents=True)
+                (tdir / "task.toml").touch()
+
+            job = root / "jobs/b99"
+            job.mkdir(parents=True)
+            (job / "config.json").write_text(json.dumps({
+                "n_concurrent_trials": 2,
+                "datasets": [{"path": str(root / "tasks/public")}],
+            }))
+
+            # 1. Completed OK with reward + trajectory
+            ok_dir = job / "d1.a__111"
+            (ok_dir / "agent").mkdir(parents=True)
+            (ok_dir / "agent/trajectory.json").write_text(json.dumps([{"step": 1}, {"step": 2}]))
+            (ok_dir / "result.json").write_text(json.dumps({
+                "task_name": "btc/d1.a",
+                "started_at": "2026-12-22T08:00:00Z",
+                "finished_at": "2026-12-22T08:00:12.5Z",
+                "verifier_result": {"rewards": {"reward": 1.0, "f": 1, "g": 1, "p": 1.0}},
+                "agent_info": {"name": "vnpt-team", "model_info": {"name": "vnptai-hackathon-2026/v-swift"}},
+                "exception_info": None,
+            }))
+
+            # 2. Failed with secret-like token in error message
+            err_dir = job / "d1.b__222"
+            err_dir.mkdir(parents=True)
+            (err_dir / "result.json").write_text(json.dumps({
+                "task_name": "btc/d1.b",
+                "exception_info": {
+                    "exception_type": "RateLimitError",
+                    "exception_message": "429 Bearer sk-secret1234567890 failed",
+                },
+            }))
+
+            # 3. Running (directory exists, no result.json)
+            (job / "d2.c__333").mkdir(parents=True)
+
+            # 4. d2.d has no dir -> pending
+
+            # Security: invalid / traversal names rejected
+            for bad in ("../etc", "a/b", "", "-bad"):
+                self.assertEqual(sub.job_detail(bad)[1], 400)
+            self.assertEqual(sub.job_detail("nonexistent")[1], 404)
+
+            detail, status = sub.job_detail("b99")
+            self.assertEqual(status, 200)
+            self.assertEqual(detail["counts"], {"total": 4, "ok": 1, "error": 1, "running": 1, "pending": 1})
+            self.assertEqual(detail["avg_reward"], 1.0)
+            self.assertEqual(detail["exceptions"], {"RateLimitError": 1})
+            self.assertEqual(detail["groups"]["D1"]["ok"], 1)
+            self.assertEqual(detail["groups"]["D1"]["error"], 1)
+            self.assertEqual(detail["groups"]["D2"]["running"], 1)
+            self.assertEqual(detail["groups"]["D2"]["pending"], 1)
+
+            by_task = {t["task"]: t for t in detail["trials"]}
+            self.assertEqual(by_task["d1.a"]["steps"], 2)
+            self.assertEqual(by_task["d1.a"]["duration_s"], 12.5)
+            self.assertEqual(by_task["d1.a"]["model"], "v-swift")
+            self.assertNotIn("sk-secret1234567890", by_task["d1.b"]["error_message"])
+            self.assertIn("[REDACTED]", by_task["d1.b"]["error_message"])
+            self.assertEqual(by_task["d2.c"]["status"], "running")
+            self.assertEqual(by_task["d2.d"]["status"], "pending")
+
+            snap = sub.snapshot()
+            self.assertEqual(len(snap["job_summaries"]), 1)
+            self.assertEqual(snap["job_summaries"][0]["name"], "b99")
+
 

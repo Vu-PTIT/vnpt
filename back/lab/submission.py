@@ -1,5 +1,8 @@
 """Run the official CLI serially, without accepting free-form commands."""
+from datetime import datetime
+import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -8,9 +11,261 @@ from threading import Lock, Thread
 from .catalog import KIT, ROOT
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
+GROUP = re.compile(r"^(d[1-6])\.")
+SECRET = re.compile(r"(Bearer\s+\S+|sk-[A-Za-z0-9_-]{8,}|vnpt[A-Za-z0-9_-]{12,})", re.I)
 AGENT = ["--agent-import-path", "agent:TeamAgent"]
 LOCK = Lock()
 state = dict(active=False, action="", batch="", code=None, lines=[])
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _group_of(task_name: str) -> str:
+    m = GROUP.match(task_name)
+    return m.group(1).upper() if m else "Khác"
+
+
+def _duration_s(started, finished):
+    if not isinstance(started, str) or not isinstance(finished, str):
+        return None
+    try:
+        t0 = datetime.fromisoformat(started.replace("Z", "+00:00"))
+        t1 = datetime.fromisoformat(finished.replace("Z", "+00:00"))
+        return round(max(0.0, (t1 - t0).total_seconds()), 1)
+    except ValueError:
+        return None
+
+
+def _sanitize_error(text) -> str:
+    if not isinstance(text, str):
+        return ""
+    clean = " ".join(text.split())
+    clean = SECRET.sub("[REDACTED]", clean)
+    if "key" in clean.lower() and "=" in clean:
+        clean = "Lỗi cấu hình hoặc xác thực API."
+    return clean[:200]
+
+
+def _expected_tasks(cfg: dict) -> list[str]:
+    names = []
+    tasks_root = (KIT / "tasks").resolve()
+    for ds in cfg.get("datasets") or []:
+        raw = ds.get("path") if isinstance(ds, dict) else None
+        if not isinstance(raw, str):
+            continue
+        p = Path(raw)
+        if not p.is_absolute():
+            p = (KIT / p).resolve()
+        else:
+            p = p.resolve()
+        # Fallback if job was created in another checkout/OS path (e.g. tasks/public)
+        if not p.is_dir():
+            for split in ("public", "examples"):
+                if p.name == split and (KIT / "tasks" / split).is_dir():
+                    p = (KIT / "tasks" / split).resolve()
+                    break
+        if p.is_dir() and p.is_relative_to(tasks_root):
+            for child in sorted(p.iterdir()):
+                if child.is_dir() and (child / "task.toml").is_file():
+                    names.append(child.name)
+    for t in cfg.get("tasks") or []:
+        raw = t.get("path") if isinstance(t, dict) else None
+        if isinstance(raw, str):
+            name = Path(raw).name
+            if name and name not in names:
+                names.append(name)
+    return names
+
+
+def _trial_summary(trial_dir: Path) -> dict:
+    folder = trial_dir.name
+    task = folder.split("__", 1)[0]
+    res = _read_json(trial_dir / "result.json")
+    traj_file = trial_dir / "agent" / "trajectory.json"
+    has_traj = traj_file.is_file()
+    steps = 0
+    if has_traj:
+        traj = _read_json(traj_file)
+        if isinstance(traj, list):
+            steps = len(traj)
+        elif isinstance(traj, dict) and isinstance(traj.get("steps"), list):
+            steps = len(traj["steps"])
+    if not isinstance(res, dict):
+        return {
+            "task": task,
+            "group": _group_of(task),
+            "trial": folder,
+            "status": "running",
+            "reward": None,
+            "f": None,
+            "g": None,
+            "p": None,
+            "steps": steps,
+            "has_trajectory": has_traj,
+            "duration_s": None,
+            "agent": "",
+            "model": "",
+            "error_type": "",
+            "error_message": "",
+        }
+    raw_task = res.get("task_name")
+    if isinstance(raw_task, str) and raw_task:
+        task = raw_task.split("/")[-1]
+    exc = res.get("exception_info")
+    err_type = exc.get("exception_type", "") if isinstance(exc, dict) else ""
+    err_msg = _sanitize_error(exc.get("exception_message", "")) if isinstance(exc, dict) else ""
+    vr = res.get("verifier_result")
+    rewards = vr.get("rewards") if isinstance(vr, dict) and isinstance(vr.get("rewards"), dict) else {}
+    reward = rewards.get("reward") if isinstance(rewards.get("reward"), (int, float)) else None
+    agent_info = res.get("agent_info") if isinstance(res.get("agent_info"), dict) else {}
+    model_info = agent_info.get("model_info") if isinstance(agent_info.get("model_info"), dict) else {}
+    model = str(model_info.get("name") or "")
+    if "/" in model:
+        model = model.rsplit("/", 1)[-1]
+    return {
+        "task": task,
+        "group": _group_of(task),
+        "trial": folder,
+        "status": "error" if err_type else "ok",
+        "reward": reward,
+        "f": rewards.get("f") if isinstance(rewards.get("f"), (int, float)) else None,
+        "g": rewards.get("g") if isinstance(rewards.get("g"), (int, float)) else None,
+        "p": rewards.get("p") if isinstance(rewards.get("p"), (int, float)) else None,
+        "steps": steps,
+        "has_trajectory": has_traj,
+        "duration_s": _duration_s(res.get("started_at"), res.get("finished_at")),
+        "agent": str(agent_info.get("name") or ""),
+        "model": model,
+        "error_type": str(err_type),
+        "error_message": err_msg,
+    }
+
+
+def job_detail(name: str):
+    if not isinstance(name, str) or not ID.fullmatch(name):
+        return {"error": "Mã job không hợp lệ"}, 400
+    jobs_root = (KIT / "jobs").resolve()
+    job_dir = (jobs_root / name).resolve()
+    if not job_dir.is_relative_to(jobs_root) or not (job_dir / "config.json").is_file():
+        return {"error": "Không tìm thấy job này"}, 404
+    cfg = _read_json(job_dir / "config.json") or {}
+    job_res = _read_json(job_dir / "result.json") or {}
+    expected = _expected_tasks(cfg)
+
+    by_task = {}
+    for child in sorted(job_dir.iterdir()):
+        if not child.is_dir() or child.name.startswith("."):
+            continue
+        item = _trial_summary(child)
+        # Prefer latest/completed trial if duplicates exist
+        prev = by_task.get(item["task"])
+        if prev is None or (prev["status"] == "running" and item["status"] != "running"):
+            by_task[item["task"]] = item
+
+    for task_name in expected:
+        if task_name not in by_task:
+            by_task[task_name] = {
+                "task": task_name,
+                "group": _group_of(task_name),
+                "trial": "",
+                "status": "pending",
+                "reward": None,
+                "f": None,
+                "g": None,
+                "p": None,
+                "steps": 0,
+                "has_trajectory": False,
+                "duration_s": None,
+                "agent": "",
+                "model": "",
+                "error_type": "",
+                "error_message": "",
+            }
+
+    trials = sorted(by_task.values(), key=lambda x: x["task"])
+    counts = {"total": len(trials), "ok": 0, "error": 0, "running": 0, "pending": 0}
+    exceptions = {}
+    groups = {}
+    rewards = []
+
+    for item in trials:
+        st = item["status"]
+        counts[st] = counts.get(st, 0) + 1
+        if item["error_type"]:
+            exceptions[item["error_type"]] = exceptions.get(item["error_type"], 0) + 1
+        if item["reward"] is not None:
+            rewards.append(item["reward"])
+        g = groups.setdefault(item["group"], {"total": 0, "ok": 0, "error": 0, "running": 0, "pending": 0, "_rewards": []})
+        g["total"] += 1
+        g[st] = g.get(st, 0) + 1
+        if item["reward"] is not None:
+            g["_rewards"].append(item["reward"])
+
+    groups_out = {}
+    for gk in sorted(groups):
+        g = groups[gk]
+        rs = g.pop("_rewards")
+        g["avg_reward"] = round(sum(rs) / len(rs), 3) if rs else None
+        groups_out[gk] = g
+
+    with LOCK:
+        is_active = bool(state["active"] and state["batch"] == name)
+    finished_at = job_res.get("finished_at") if isinstance(job_res, dict) else None
+    if is_active:
+        status = "running"
+    elif finished_at:
+        status = "done"
+    elif counts["ok"] + counts["error"] == counts["total"] and counts["total"] > 0:
+        status = "done"
+    else:
+        status = "stopped"
+
+    return {
+        "name": name,
+        "status": status,
+        "parallel": cfg.get("n_concurrent_trials"),
+        "started_at": job_res.get("started_at"),
+        "updated_at": job_res.get("updated_at"),
+        "finished_at": finished_at,
+        "counts": counts,
+        "avg_reward": round(sum(rewards) / len(rewards), 3) if rewards else None,
+        "exceptions": exceptions,
+        "groups": groups_out,
+        "trials": trials,
+    }, 200
+
+
+def _job_summaries():
+    jobs_dir = KIT / "jobs"
+    if not jobs_dir.is_dir():
+        return []
+    entries = []
+    for cfg_path in jobs_dir.glob("*/config.json"):
+        name = cfg_path.parent.name
+        if not ID.fullmatch(name):
+            continue
+        detail, code = job_detail(name)
+        if code != 200:
+            continue
+        try:
+            mtime = cfg_path.parent.stat().st_mtime
+        except OSError:
+            mtime = 0
+        entries.append({
+            "name": name,
+            "status": detail["status"],
+            "counts": detail["counts"],
+            "avg_reward": detail["avg_reward"],
+            "exceptions": detail["exceptions"],
+            "mtime": mtime,
+        })
+    entries.sort(key=lambda e: e["mtime"], reverse=True)
+    return entries
 
 
 def arguments(data):
@@ -49,6 +304,7 @@ def snapshot():
     result["configured"] = (KIT / ".env.team").is_file()
     result["jobs"] = sorted(p.parent.name for p in (KIT / "jobs").glob("*/config.json")
                             if ID.fullmatch(p.parent.name))
+    result["job_summaries"] = _job_summaries()
     result["archives"] = {p.stem[6:]: p.stat().st_size for p in KIT.glob("batch_*.zip")
                           if ID.fullmatch(p.stem[6:]) and p.is_file()}
     return result
