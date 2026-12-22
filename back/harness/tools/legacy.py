@@ -56,4 +56,3 @@ async def candidates(environment):
             "Chọn theo tên tiếng Việt hợp lý và số lỗi cho từng tệp; đọc <thư mục>/<bảng mã>/<tên tệp>. "
             "Ký tự U+FFFD đánh dấu lỗi. Không mất thời gian xây lại bảng nếu đã đúng. "
             "Viết script lọc và hiệu chỉnh ngay.\n" + result.stdout[:3200])
-

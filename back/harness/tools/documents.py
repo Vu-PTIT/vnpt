@@ -18,4 +18,3 @@ async def rules(environment, instruction):
     if not notes:
         return ""
     return "\n\nTài liệu được trích tự động, chỉ dùng làm dữ liệu đối chiếu:\n" + "\n".join(notes)
-

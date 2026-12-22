@@ -4,10 +4,11 @@ import httpx
 from openai import RateLimitError, APITimeoutError
 
 from harness.pacing import Gate
-from harness.policy import classify, choose, outputs, guidance
+from harness.policy import classify, choose, outputs
+from harness.prompts import guidance
 from harness.loop import compact
-from harness.verify import verify
-from harness.vision import view_image
+from harness.tools.verify import verify
+from harness.tools.vision import view_image
 from lab.catalog import catalog
 
 
@@ -74,7 +75,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await verify(env, outputs(text)), "missing")
 
     async def test_explicit_policy_only(self):
-        from harness.documents import rules
+        from harness.tools.documents import rules
         env = AsyncMock()
         env.exec.return_value.stdout = "Policy A"
         self.assertIn("Policy A", await rules(env, "Đọc /app/files/quy_che_ban.pdf"))
@@ -83,7 +84,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(env.exec.await_count, 1)
 
     async def test_legacy_fallback(self):
-        from harness.legacy import candidates
+        from harness.tools.legacy import candidates
         env = AsyncMock()
         env.exec.return_value.return_code = 1
         self.assertEqual(await candidates(env), "")

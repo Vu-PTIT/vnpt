@@ -1,12 +1,22 @@
+"""Image, PDF page rendering, and desktop screenshot tools."""
 import shlex
 
-VIEW = {"type": "function", "function": {
-    "name": "view_image",
-    "description": "Đọc trực tiếp ảnh, ảnh chụp màn hình hoặc một trang PDF từ đường dẫn tuyệt đối trong container.",
-    "parameters": {"type": "object", "properties": {
-        "path": {"type": "string"}, "page": {"type": "integer", "minimum": 1}},
-        "required": ["path"], "additionalProperties": False}
-}}
+VIEW = {
+    "type": "function",
+    "function": {
+        "name": "view_image",
+        "description": "Đọc trực tiếp ảnh, ảnh chụp màn hình hoặc một trang PDF từ đường dẫn tuyệt đối trong container.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string"},
+                "page": {"type": "integer", "minimum": 1},
+            },
+            "required": ["path"],
+            "additionalProperties": False,
+        },
+    },
+}
 
 RENDER = """
 import sys,base64,subprocess
@@ -17,6 +27,7 @@ else:
     cmd=['convert',path,'-thumbnail','1800x1800>','-quality','92','jpeg:-']
 print(base64.b64encode(subprocess.check_output(cmd)).decode())
 """
+
 
 async def view_image(environment, path, page=1):
     if not isinstance(path, str) or not path.startswith("/") or type(page) is not int or page < 1:
@@ -29,11 +40,14 @@ async def view_image(environment, path, page=1):
         "url": "data:image/jpeg;base64," + result.stdout.strip()}}]
 
 
-
-SCREEN = {"type": "function", "function": {
-    "name": "screen", "description": "Chụp trạng thái mới của desktop sau thao tác GUI hoặc X11.",
-    "parameters": {"type": "object", "properties": {}, "additionalProperties": False}
-}}
+SCREEN = {
+    "type": "function",
+    "function": {
+        "name": "screen",
+        "description": "Chụp trạng thái mới của desktop sau thao tác GUI hoặc X11.",
+        "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+}
 
 CAPTURE = """
 import base64,os,subprocess,urllib.request

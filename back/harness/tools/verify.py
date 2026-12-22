@@ -1,3 +1,4 @@
+"""Structural verification of expected files in /app/output."""
 import json
 import shlex
 

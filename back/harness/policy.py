@@ -1,18 +1,8 @@
 """Route from the instruction only. No host task metadata at inference."""
 import re
 
-from . import d1, d2, d3, d4, d5, d6
+from .prompts import CRITERIA, FOCUS, guidance
 
-FOCUS = {"d1": d1.FOCUS, "d2": d2.FOCUS, "d3": d3.FOCUS,
-         "d4": d4.FOCUS, "d5": d5.FOCUS, "d6": d6.FOCUS}
-CRITERIA = {
-    "d1": "Đối chiếu chứng từ, mã, đơn vị, tồn trước/sau và ngày chốt. Tra cứu chỉ đọc. Kiểm tra lại giao dịch trước khi báo cáo.",
-    "d2": "Dùng Python tính chính xác, kiểm tra kiểu, ngày, làm tròn. Giữ nguyên ô ngoài vùng đích và sheet, mở lại kết quả. Kiểm tra quy chế trước khi duyệt trên GUI.",
-    "d3": "Kiểm tra encoding, quyền, bản trùng và hiệu lực phụ lục. Không sửa nguồn. Đối chiếu số lượng đầu vào, giữ, loại và đường dẫn đích.",
-    "d4": "Xem ảnh thật, phóng vùng mờ, phân biệt tiền và số lượng. Kiểm tra ngày, số 0 đầu, số dòng, tiêu đề và dấu. Với GUI xác nhận đã lưu.",
-    "d5": "Đọc đủ thư, tệp đính kèm và đính chính. Đối chiếu người gửi, phiên bản, mã thư cần trả lời, đúng nhãn. Kiểm tra thư đã gửi và báo cáo khớp nhau.",
-    "d6": "Trước POST, dùng Python lập bảng theo khóa: mã yêu cầu -> liên kết đơn lấy từ chính phiếu -> mã đơn trên trang chi tiết -> khách -> trạng thái -> chính sách -> thay đổi được phép. Đọc riêng từng trang và in bản tóm tắt ngắn có mã để tránh bị cắt. Không ghép theo vị trí danh sách, không suy đoán ID. Dùng assert kiểm tra mã và trạng thái ngay trước khi ghi, tránh cập nhật hàng loạt. Đối chiếu trạng thái thật, số tiền, lý do. Không thay đổi đối tượng bị từ chối trừ khi đề yêu cầu.",
-}
 # Stable cues instead of IDs, dates or fixture answers.
 CUES = {
     "d1": {"tra-cuu-doanh-so":"báo cáo doanh số", "cap-nhat-gia-hang-loat":"định giá bán",
@@ -42,10 +32,6 @@ def classify(text):
             if cue in text:
                 return domain, family
     return "general", ""
-
-
-def guidance(domain, family):
-    return CRITERIA.get(domain, "") + " " + FOCUS.get(domain, {}).get(family, "")
 
 
 def choose(models, domain, step, failed=False, visual=False):
