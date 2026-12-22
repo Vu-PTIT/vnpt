@@ -1,31 +1,9 @@
 # Secrets (KHÔNG BAO GIỜ commit)
-# Secrets (KHÔNG BAO GIỜ commit)
 api-keys.json
 .env
 .env.*
 kit/.env.team
 !kit/tasks/**/*.env
-
-# Python / Virtualenv
-.venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-
-# Track 2 outputs & artifacts
-jobs/
-kit/jobs/
-batch_*.zip
-kit/batch_*.zip
-
-# OS junk
-.DS_Store
-Thumbs.db
-desktop.ini
-._*
-.env
-.env.*
-*.env
 
 # Python / Virtualenv
 .venv/
