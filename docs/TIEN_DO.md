@@ -66,3 +66,7 @@ Mục tiêu lần kế tiếp là 90/100. Chỉ có điểm tổng do người d
 - Đã viết thêm ca kiểm thử nhưng chưa chạy theo yêu cầu. Sau khi được phép, chạy mock trước, sau đó chấm đủ 6 ví dụ và so với baseline, kiểm tra riêng GUI, xác nhận thư, D3 nhiều tệp và 429 khi chạy song song. Chỉ đánh giá mốc 90 bằng điểm chấm chính thức.
 
 Phương pháp tham khảo gồm [đánh giá trạng thái cuối](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) và [ghi chú khi thu gọn ngữ cảnh](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).
+
+## Sau b0004 — 0.5.0
+
+[Xem phân tích và kế hoạch](B0004_REVIEW.md) cùng [bảng 100 bài](B0004_AUDIT.csv). Đã bật streaming, phát hiện lặp theo trạng thái, điều chỉnh nhịp sau 429 và bổ sung kiểm tra ERP. Đã qua 72 test offline và build frontend. Chưa đo điểm mới.

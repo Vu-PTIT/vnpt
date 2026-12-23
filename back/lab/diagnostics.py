@@ -18,6 +18,7 @@ def summarize(trace):
     steps = []
     totals = Counter()
     images = set()
+    seen = set()
     for item in trace[:100]:
         if not isinstance(item,dict):
             continue
@@ -33,6 +34,10 @@ def summarize(trace):
         tools = item.get("tools")
         for value in tools if isinstance(tools,list) else []:
             if isinstance(value,dict):
+                if value.get("blocked"):
+                    totals["blocked"] += 1
+                if value.get("stagnant"):
+                    totals["stagnant"] += 1
                 totals["tool_s"] += seconds(value.get("duration_s"))
                 errors += value.get("outcome")=="error"
         totals["tool_errors"] += errors
@@ -47,14 +52,16 @@ def summarize(trace):
                 continue
             name = str(fn.get("name"))
             names.append(name if name in TOOLS else "other")
-            if name not in ("screen","view_image"):
-                continue
             try:
                 params = json.loads(fn.get("arguments",""))
             except (TypeError,ValueError):
                 continue
             if not isinstance(params,dict):
                 continue
+            key = (name, json.dumps({k:v for k,v in params.items() if k!="note"},sort_keys=True))
+            if key in seen:
+                totals["duplicates"] += 1
+            seen.add(key)
             if name=="screen" and set(params)-{"capture","note"}:
                 totals["screen_args"] += 1
             if name=="view_image" and str(params.get("path")).startswith("/app/files/"):
@@ -81,6 +88,8 @@ def flags(trial):
     if trial.get("failed_checks") or trial.get("failed_gates"):
         result.append("checks")
     stats = trial.get("diagnostics",{}).get("totals",{})
+    if stats.get("duplicates",0)>=3 or stats.get("blocked") or stats.get("stagnant"):
+        result.append("repeat")
     if stats.get("rereads",0)>=2:
         result.append("images")
     if stats.get("screen_args"):

@@ -75,6 +75,12 @@ async def dispatch(environment, call):
         if not isinstance(args, dict):
             raise ValueError
         args.pop("note", None)
+        if call.function.name=="gui_act":
+            from .gui import validate_actions
+            try:
+                validate_actions(args.get("actions"))
+            except ValueError as exc:
+                return f"Chưa thực thi GUI. {exc}. Chia thành tối đa 6 thao tác. click cần x,y. key cần key. type cần text. Không dùng triple_click."
         return await handler(environment, **args)
     except (KeyError, TypeError, ValueError):
         if call.function.name == "screen":

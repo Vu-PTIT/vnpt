@@ -5,6 +5,7 @@ import "./diagnostics.css";
 export type Diagnosis = {
   effects?: string[];
   flags?: string[];
+  live?: { step:number; model:string; chunks:number; chars:number };
   diagnostics?: {
     totals: Record<string, number>;
     steps: {
@@ -24,6 +25,7 @@ const labels: Record<string, string> = {
   rate: "HTTP 429",
   screen: "Sai tham số chụp",
   images: "Đọc lại ảnh ≥ 2 lần",
+  repeat: "Có dấu hiệu lặp",
   tools: "Lỗi công cụ hoặc đầu ra",
   checks: "Chưa đạt kiểm tra",
   model: "Model trả về khác yêu cầu",
@@ -118,6 +120,9 @@ export function StepTrace({ trial }: { trial: Diagnosis }) {
   return (
     <details className="step-trace">
       <summary>Xem {d.steps.length} bước</summary>
+      {!!(stats.duplicates || stats.blocked || stats.stagnant) && (
+        <div>Trùng tham số {stats.duplicates ?? 0} · Chặn lặp {stats.blocked ?? 0} · Ảnh lặp {stats.stagnant ?? 0}</div>
+      )}
       <div className="step-track">
         {d.steps.map((step, i) => (
           <button

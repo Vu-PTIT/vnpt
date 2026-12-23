@@ -4,10 +4,10 @@ import re
 
 # Shared between the harness preflight and the in-container form helper.
 FORM_KEYS = {
-    "order": ("orderId","order_id","ma_don"),
-    "sku": ("sku","ma_hang"),
-    "amount": ("amount","so_tien"),
-    "note": ("note","ghi_chu"),
+    "order": ("orderId","order_id","ma_don","MOI[SO_DH]"),
+    "sku": ("sku","ma_hang","MOI[MA_VT]"),
+    "amount": ("amount","so_tien","MOI[TIEN]"),
+    "note": ("note","ghi_chu","MOI[GHI_CHU]"),
 }
 
 
@@ -70,14 +70,20 @@ def post_once(path, fields, key, as_json=False, headers=None):
     url = address(path)
     if not isinstance(fields,dict) or not isinstance(key,str) or not key.strip():
         raise ValueError("Cần dict và khóa nghiệp vụ")
-    if "refund" in path or "hoan-tien" in path or "tra-hang" in path:
-        amount=fields.get("amount",fields.get("so_tien"))
-        if amount is not None and (not re.fullmatch(r"[0-9]{1,18}",str(amount)) or int(amount)<=0):
+    reply = fields.get("in_reply_to") or fields.get("replyTo") or fields.get("MOI[TRA_LOI]")
+    if reply and any(k in fields for k in ("body","content","MOI[NOI_DUNG]","noi_dung")):
+        key="mail/"+str(reply).strip()
+    if "refund" in path or "hoan-tien" in path or "tra-hang" in path or fields.get("m")=="tra-hang":
+        if "MOI[XOA]" in fields or re.match(r"(?i)^(probe|test|dummy)",key):
+            raise ValueError("Không thử giao dịch hoặc xoá phiếu hoàn. Đọc lại form thật và lịch sử.")
+        amount=fields.get("amount",fields.get("so_tien",fields.get("MOI[TIEN]")))
+        if not re.fullmatch(r"[0-9]{1,18}",str(amount)) or int(amount)<=0:
             raise ValueError("Không tạo phiếu hoàn 0 đồng hoặc âm")
-        order=fields.get("orderId") or fields.get("ma_don") or fields.get("order_id")
-        sku=fields.get("sku") or fields.get("ma_hang")
-        if order and sku:
-            key=f"refund/{order}/{sku}"
+        order=fields.get("orderId") or fields.get("ma_don") or fields.get("order_id") or fields.get("MOI[SO_DH]")
+        sku=fields.get("sku") or fields.get("ma_hang") or fields.get("MOI[MA_VT]")
+        if not order or not sku:
+            raise ValueError("Thiếu đơn hoặc SKU. Kiểm tra lại tên trường trên form thật.")
+        key=f"refund/{str(order).strip()}/{str(sku).strip()}"
     body=(json.dumps(fields,ensure_ascii=False) if as_json else urlencode(fields,doseq=True)).encode()
     h={"Content-Type":"application/json" if as_json else "application/x-www-form-urlencoded"}
     h.update(headers or {})

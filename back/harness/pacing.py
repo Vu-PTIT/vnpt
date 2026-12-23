@@ -32,6 +32,7 @@ class Gate:
         self.after = 0
         self.slots = asyncio.Semaphore(2)
         self.spacing = 2.0
+        self.penalty = 0.0
 
     async def request(self, create, events, *, timing=None, **kwargs):
         for attempt in range(3):
@@ -45,18 +46,19 @@ class Gate:
                         until = self.after
                         await asyncio.sleep(max(0, until - time.monotonic()))
                     started = time.monotonic()
-                    self.after = started + self.spacing
+                    self.after = started + max(self.spacing, self.penalty)
                 if timing is not None:
                     timing["queue_s"] = round(timing.get("queue_s", 0) + started - queued, 3)
                 try:
                     result = await create(**kwargs)
-                except (APIConnectionError, InternalServerError) as exc:
+                except (APIConnectionError, InternalServerError, ConnectionError) as exc:
                     if attempt == 2 or (isinstance(exc, InternalServerError)
                                         and exc.status_code not in (502, 503, 504)):
                         raise
                     self.after = max(self.after, time.monotonic() + 3 * (attempt + 1) + random.random())
                 except RateLimitError as exc:
                     wait = delay(exc.response.headers, attempt)
+                    self.penalty = min(15, max(5,self.penalty*1.6))
                     self.after = max(self.after, time.monotonic() + wait)
                     events.append({"status": 429, "delay": round(wait, 2)})
                     if attempt == 2 or wait > 90 or exc.code == "insufficient_quota":
@@ -65,7 +67,8 @@ class Gate:
                     # Spacing heuristic, not a published VNPT quota.
                     usage = getattr(result, "usage", None)
                     tokens = getattr(usage, "total_tokens", 0) or 0
-                    self.spacing = min(6, max(1, tokens / 3000))
+                    self.spacing = min(10, max(1, tokens / 2000))
+                    self.penalty *= .92
                     self.after = max(self.after, started + self.spacing)
                     return result
                 finally:

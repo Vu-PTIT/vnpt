@@ -730,6 +730,11 @@ export default function Submission() {
                                   {issue}
                                 </div>
                               ))}
+                              {t.live && <div role="status" className="meta">
+                                Bước {t.live.step} · {t.live.model} · {t.live.chunks
+                                  ? "Đang nhận " + t.live.chunks + " phần · " + t.live.chars + " ký tự"
+                                  : "Chờ phản hồi"}
+                              </div>}
                               <StepTrace trial={t} />
                               {!!t.rate_limits && (
                                 <div role="status">

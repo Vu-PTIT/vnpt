@@ -1,4 +1,5 @@
 """Time and step accounting. Harbor enforces a separate outer timeout."""
+import json
 from dataclasses import dataclass
 
 SECONDS = 560
@@ -26,13 +27,21 @@ class Budget:
         actions = set()
         for item in steps[-6:]:
             tools = item.get("tools") or []
-            if any(t["outcome"]=="error" for t in tools):
+            if any(t["outcome"]=="error" or t.get("stagnant") for t in tools):
                 continue
             for t in tools:
                 if t["name"] in ("shell","gui_step","gui_act","web_forms","read_tables") and t["outcome"] in ("image","ok"):
                     useful += 1
                     for call in item["message"].get("tool_calls",[]):
-                        actions.add(call["function"]["arguments"])
+                        args = call["function"]["arguments"]
+                        try:
+                            params = json.loads(args)
+                            if isinstance(params,dict):
+                                params.pop("note",None)
+                                args = json.dumps(params,sort_keys=True)
+                        except (TypeError,ValueError):
+                            pass
+                        actions.add(args)
         if useful < 2 or len(actions)<2:
             return False
         self.limit += EXTRA_STEPS

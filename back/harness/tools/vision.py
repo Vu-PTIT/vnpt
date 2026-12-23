@@ -145,6 +145,13 @@ def annotate_im(raw, W, H, mx, my):
     return res.stdout if res.returncode == 0 and res.stdout[:8] == b'\\x89PNG\\r\\n\\x1a\\n' else raw
 
 if w > 0 and h > 0:
+    import hashlib
+    # Hash actual pixels before adding the grid, excluding PNG timestamps.
+    try:
+        pixels = subprocess.check_output(["convert","png:-","-depth","8","rgb:-"],input=data,timeout=4)
+    except Exception:
+        pixels = data
+    fingerprint = hashlib.sha256(pixels).hexdigest()
     try:
         data = annotate_pil(data, mx, my)
     except Exception:
@@ -152,7 +159,7 @@ if w > 0 and h > 0:
             data = annotate_im(data, w, h, mx, my)
         except Exception:
             pass
-    print(f'META:{w}x{h}')
+    print(f'META:{w}x{h}|{fingerprint}')
 print(base64.b64encode(data).decode())
 """
 
@@ -203,13 +210,13 @@ async def screen(environment, capture=True, mark=None):
     out = result.stdout.strip()
     if out.startswith("META:"):
         header, _, b64 = out.partition("\n")
-        dims = header[5:].strip()
+        dims, _, fingerprint = header[5:].strip().partition("|")
         hint = f"Màn hình {dims} px (lưới đỏ mỗi 100px, lưới xanh nhạt mỗi 50px khớp đúng tọa độ x,y"
         if mark and len(mark) == 2:
-            hint += f"; tâm đỏ tại ({mark[0]},{mark[1]}) — nếu giao diện chưa đổi nghĩa là click lệch, hãy dịch tọa độ theo khoảng cách từ tâm đỏ tới nút thật"
+            hint += f"; tâm đỏ tại ({mark[0]},{mark[1]}) — nếu giao diện chưa đổi, kiểm tra trạng thái và vị trí trước khi thao tác tiếp"
         hint += ")."
         return [
             {"type": "text", "text": hint},
-            {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64.strip()}},
+            {"type": "image_url", "_frame": fingerprint or None, "image_url": {"url": "data:image/png;base64," + b64.strip()}},
         ]
     return [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + out}}]

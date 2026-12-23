@@ -147,6 +147,12 @@ def _read_trial(trial_dir: Path) -> dict:
         elif isinstance(traj, dict) and isinstance(traj.get("steps"), list):
             steps = len(traj["steps"])
     if not isinstance(res, dict):
+        live = _read_json(trial_dir/"agent"/"live.json")
+        if isinstance(live,dict) and live.get("model") in ("v-pro","v-swift","v-flash"):
+            if all(type(live.get(k)) is int and live[k]>=0 for k in ("step","chunks","chars")):
+                import time
+                if type(live.get("updated")) in (int,float) and abs(time.time()-live["updated"])<90:
+                    metrics["live"] = {k:live[k] for k in ("step","chunks","chars","model")}
         return {
             "task": task,
             "group": _group_of(task),

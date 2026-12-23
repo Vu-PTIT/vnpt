@@ -5,6 +5,7 @@ from time import perf_counter
 from openai import APIError
 
 from harness.gateway import connect
+from harness.streaming import collect
 from .catalog import ROOT, integrity
 from .tasks import adapter, evaluate, prompt
 
@@ -35,13 +36,15 @@ async def call(model, task=None):
     started = perf_counter()
     try:
         async with asyncio.timeout(70), connect(URL, key, retries=0) as client:
-            response = await client.chat.completions.create(
-                model="vnptai-hackathon-2026/" + model, stream=False,
+            response = await collect(client.chat.completions.create, lambda *_: None,
+                model="vnptai-hackathon-2026/" + model, stream=True, stream_options={"include_usage":True},
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": content}],
                 max_tokens=16 if kind == "ping" else 900, temperature=0)
     except APIError as exc:
         code = getattr(exc, "status_code", None)
         raise RuntimeError(f"VNPT HTTP {code}" if code else "Không kết nối được VNPT") from None
+    except ConnectionError:
+        raise RuntimeError("Phản hồi VNPT bị gián đoạn") from None
     except TimeoutError:
         raise RuntimeError("VNPT quá thời gian chờ") from None
     choice = response.choices[0]

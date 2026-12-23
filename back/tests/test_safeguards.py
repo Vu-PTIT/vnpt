@@ -69,6 +69,27 @@ class SiteTests(unittest.IsolatedAsyncioTestCase):
                 post("/api/v1/refunds",fields,"key2",True)
             opener.open.assert_called_once()
 
+    def test_erp_once(self):
+        opener=Mock()
+        opener.open.side_effect=TimeoutError()
+        self.scope["build_opener"]=lambda *args:opener
+        post=self.scope["post_once"]
+        with TemporaryDirectory() as tmp:
+            session=Path(tmp)/"session"
+            session.write_text("session=fake")
+            self.scope["Path"]=lambda p:session if p=="/app/.session" else Path(tmp)
+            refund={"m":"tra-hang","MOI[SO_DH]":"DH-X","MOI[MA_VT]":"A","MOI[TIEN]":"0"}
+            with self.assertRaises(ValueError):
+                post("/erp",refund,"key")
+            refund["MOI[TIEN]"]=50
+            mail={"m":"thu","MOI[TRA_LOI]":"M-9","MOI[NOI_DUNG]":"hello"}
+            for fields in (refund,mail):
+                with self.assertRaises(TimeoutError):
+                    post("/erp",fields,"first")
+                with self.assertRaisesRegex(ValueError,"Đã thử"):
+                    post("/erp",fields,"new-key")
+            self.assertEqual(opener.open.call_count,2)
+
     def test_guard(self):
         guard=RefundGuard("Áp dụng YC-123")
         def cmd(amount,note="YC-123"):
