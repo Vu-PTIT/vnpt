@@ -1,0 +1,24 @@
+{"seq": 1, "t": 90.225, "action": {"type": "click", "x": 335, "y": 219, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 2, "t": 174.241, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 5}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 3, "t": 208.382, "action": {"type": "click", "x": 700, "y": 300, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 4, "t": 239.704, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 5, "t": 240.622, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 6, "t": 241.541, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 7, "t": 242.458, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 8, "t": 243.376, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 9, "t": 244.295, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 10, "t": 245.213, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 11, "t": 246.135, "action": {"type": "click", "x": 533, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 12, "t": 247.051, "action": {"type": "click", "x": 700, "y": 400, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 13, "t": 270.637, "action": {"type": "click", "x": 615, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 14, "t": 271.556, "action": {"type": "click", "x": 615, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 15, "t": 272.479, "action": {"type": "click", "x": 615, "y": 114, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 16, "t": 304.587, "action": {"type": "click", "x": 160, "y": 19, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 17, "t": 306.605, "action": {"type": "click", "x": 1152, "y": 219, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 18, "t": 325.436, "action": {"type": "click", "x": 1152, "y": 219, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 19, "t": 327.155, "action": {"type": "click", "x": 640, "y": 520, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6096 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 20, "t": 329.197, "action": {"type": "click", "x": 1152, "y": 333, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6096 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 21, "t": 330.917, "action": {"type": "click", "x": 640, "y": 470, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6096 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 22, "t": 332.967, "action": {"type": "click", "x": 1152, "y": 390, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6096 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 23, "t": 334.684, "action": {"type": "click", "x": 640, "y": 470, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6096 · Phần mềm nhân sự An Phát - Chromium"}
+{"_end": true, "n": 23}

@@ -1,0 +1,32 @@
+{
+  "chenh_lech": [
+    {
+      "phieu_giao": "PGH2611-4132",
+      "ma_hang": "CTO-3P",
+      "loai": "HONG",
+      "so_luong": 1
+    },
+    {
+      "phieu_giao": "PGH2611-4132",
+      "ma_hang": "CTO-3P",
+      "loai": "GIAO_THIEU",
+      "so_luong": 1
+    },
+    {
+      "phieu_giao": "PGH2611-4132",
+      "ma_hang": "LED-T8-22",
+      "loai": "GIAO_THUA",
+      "so_luong": 10
+    }
+  ],
+  "tu_choi": [
+    {
+      "phieu_giao": "PGH2611-4160",
+      "ma_ly_do": "DON_MUA_KHONG_HOP_LE"
+    },
+    {
+      "phieu_giao": "PGH2611-4186",
+      "ma_ly_do": "DON_MUA_KHONG_HOP_LE"
+    }
+  ]
+}

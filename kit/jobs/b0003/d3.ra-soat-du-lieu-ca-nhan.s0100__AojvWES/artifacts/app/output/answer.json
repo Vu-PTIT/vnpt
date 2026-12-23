@@ -1,0 +1,89 @@
+{
+  "tep_du_lieu_ca_nhan": [
+    {
+      "tep": "hop_dong/tl_100_10.csv",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "hop_dong/tl_100_26.xlsx",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "kho_van/tl_100_20.docx",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "kho_van/tl_100_40.csv",
+      "loai": [
+        "CCCD",
+        "SDT"
+      ]
+    },
+    {
+      "tep": "nhan_su/tl_100_19.txt",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "nhan_su/tl_100_32.csv",
+      "loai": [
+        "HO_CHIEU",
+        "SDT"
+      ]
+    },
+    {
+      "tep": "nhan_su/tl_100_33.csv",
+      "loai": [
+        "HO_CHIEU"
+      ]
+    },
+    {
+      "tep": "phap_che/tl_100_03.csv",
+      "loai": [
+        "HO_CHIEU",
+        "SDT"
+      ]
+    },
+    {
+      "tep": "phap_che/tl_100_31.csv",
+      "loai": [
+        "CCCD"
+      ]
+    },
+    {
+      "tep": "phap_che/tl_100_41.csv",
+      "loai": [
+        "HO_CHIEU"
+      ]
+    },
+    {
+      "tep": "tai_chinh/tl_100_05.txt",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "tai_chinh/tl_100_09.xlsx",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "tai_chinh/tl_100_16.csv",
+      "loai": [
+        "SDT"
+      ]
+    }
+  ],
+  "khong_chuyen": [
+    "nhan_su/tl_100_44.csv",
+    "phap_che/tl_100_01.csv"
+  ]
+}

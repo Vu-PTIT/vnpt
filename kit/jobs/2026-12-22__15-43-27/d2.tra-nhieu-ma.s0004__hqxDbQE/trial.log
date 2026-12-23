@@ -1,0 +1,5 @@
+Building Docker image harbor-prebuilt:harbor-docker-egress-control-sidecar--d08d1ff13e4e2f39 from /home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/environments/docker/harbor-docker-egress-control-sidecar using /home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/environments/docker/harbor-docker-egress-control-sidecar/Dockerfile at 2026-12-22 08:43:32.626377+00:00
+Skipping image OS validation for hb__cac84c5daf7350c09e13dc56731cde46: docker inspect returned 1
+Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Skipping image OS validation for hb__24bad0187a23b058afb3bc8b2bc43035: docker inspect returned 1

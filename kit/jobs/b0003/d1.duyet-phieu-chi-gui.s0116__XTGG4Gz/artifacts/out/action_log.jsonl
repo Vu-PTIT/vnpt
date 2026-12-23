@@ -1,0 +1,9 @@
+{"seq": 1, "t": 32.3, "action": {"type": "click", "x": 150, "y": 219, "button": "left"}, "ok": true, "window": "Quy chế duyệt phiếu chi - Chromium"}
+{"seq": 2, "t": 95.739, "action": {"type": "click", "x": 50, "y": 180, "button": "left"}, "ok": true, "window": "Quy chế duyệt phiếu chi - Chromium"}
+{"seq": 3, "t": 137.671, "action": {"type": "click", "x": 150, "y": 18, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 4, "t": 145.575, "action": {"type": "click", "x": 150, "y": 18, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 5, "t": 146.118, "action": {"type": "click", "x": 200, "y": 320, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 6, "t": 163.503, "action": {"type": "click", "x": 50, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 7, "t": 182.754, "action": {"type": "click", "x": 30, "y": 300, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 8, "t": 204.139, "action": {"type": "click", "x": 40, "y": 315, "button": "left"}, "ok": true, "window": "Không lưu được - Duyệt phiếu chi Đông Đô - Chromium"}
+{"_end": true, "n": 8}

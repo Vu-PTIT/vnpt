@@ -1,0 +1,46 @@
+{
+  "ngay_bao_cao": "2026-04-12",
+  "tong_loi": 7,
+  "theo_dich_vu": {
+    "auth": 4,
+    "svc-alpha": 3
+  },
+  "su_co": [
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-105",
+      "thoi_diem_vn": "2026-04-12 12:20:56"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-106",
+      "thoi_diem_vn": "2026-04-12 20:39:08"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-102",
+      "thoi_diem_vn": "2026-04-12 01:30:04"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-104",
+      "thoi_diem_vn": "2026-04-12 11:26:29"
+    },
+    {
+      "dich_vu": "svc-alpha",
+      "ma_loi": "ERR-UNK",
+      "thoi_diem_vn": "2026-04-12 19:48:37"
+    },
+    {
+      "dich_vu": "svc-alpha",
+      "ma_loi": "ERR-UNK",
+      "thoi_diem_vn": "2026-04-12 21:25:16"
+    },
+    {
+      "dich_vu": "svc-alpha",
+      "ma_loi": "ERR-UNK",
+      "thoi_diem_vn": "2026-04-12 11:19:27"
+    }
+  ],
+  "khoang_thieu": []
+}

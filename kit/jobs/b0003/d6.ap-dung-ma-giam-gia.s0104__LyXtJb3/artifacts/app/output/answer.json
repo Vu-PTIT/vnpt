@@ -1,0 +1,7 @@
+{
+  "YC-1781": {"status": "DONE", "discount_vnd": 35000, "reason_code": null},
+  "YC-1786": {"status": "REFUSED", "discount_vnd": 0, "reason_code": "HET_LUOT"},
+  "YC-1794": {"status": "REFUSED", "discount_vnd": 0, "reason_code": "DUOI_TOI_THIEU"},
+  "YC-1802": {"status": "REFUSED", "discount_vnd": 0, "reason_code": "NHOM_LOAI_TRU"},
+  "YC-1806": {"status": "REFUSED", "discount_vnd": 0, "reason_code": "NHOM_LOAI_TRU"}
+}

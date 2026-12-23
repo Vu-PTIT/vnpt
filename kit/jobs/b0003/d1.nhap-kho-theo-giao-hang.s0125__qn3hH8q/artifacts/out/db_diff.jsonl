@@ -1,0 +1,12 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HP", "sku": "CTO-1P", "qty": 160}, "old": {"warehouse_id": "KHO-HP", "sku": "CTO-1P", "qty": 120}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HP", "sku": "CTO-3P", "qty": 239}, "old": {"warehouse_id": "KHO-HP", "sku": "CTO-3P", "qty": 130}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HP", "sku": "LED-T8-22", "qty": 500}, "old": {"warehouse_id": "KHO-HP", "sku": "LED-T8-22", "qty": 470}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3803", "kind": "Nhập kho", "warehouse_id": "KHO-HP", "order_id": null, "ref_slip": "PGH2611-4132", "slip_date": "2026-11-16", "note": null, "po_id": "DMH-6307"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "CTO-1P", "qty": 40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "CTO-3P", "qty": 109}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "LED-T8-22", "qty": 30}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6307", "sku": "CTO-1P", "qty_ordered": 65, "qty_received": 65, "price": 288000}, "old": {"po_id": "DMH-6307", "sku": "CTO-1P", "qty_ordered": 65, "qty_received": 25, "price": 288000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6307", "sku": "CTO-3P", "qty_ordered": 125, "qty_received": 124, "price": 1203000}, "old": {"po_id": "DMH-6307", "sku": "CTO-3P", "qty_ordered": 125, "qty_received": 15, "price": 1203000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6307", "sku": "LED-T8-22", "qty_ordered": 30, "qty_received": 30, "price": 91000}, "old": {"po_id": "DMH-6307", "sku": "LED-T8-22", "qty_ordered": 30, "qty_received": 0, "price": 91000}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3803\", \"po_id\": \"DMH-6307\", \"warehouse_id\": \"KHO-HP\", \"delivery_ref\": \"PGH2611-4132\", \"lines\": {\"CTO-1P\": 40, \"CTO-3P\": 109, \"LED-T8-22\": 30}}", "created_at": "2026-11-16T12:41:19"}}
+{"_end": true, "n": 11}

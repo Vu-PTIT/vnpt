@@ -1,0 +1,20 @@
+{
+ "hop_le": [
+  "GPKD",
+  "BCTC",
+  "HĐTT",
+  "CCNL",
+  "CKBH"
+ ],
+ "het_han": [
+  "HET_HAN_GPKD",
+  "THIEU_KIEM_TOAN_BCTC",
+  "THIEU_NGHIEM_THU_HDT"
+ ],
+ "trung_lap": [
+  [
+   "tl_101_02.pdf",
+   "tl_101_01.pdf"
+  ]
+ ]
+}

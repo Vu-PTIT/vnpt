@@ -1,0 +1,8 @@
+{"seq": 1, "t": 106.663, "action": {"type": "click", "x": 100, "y": 180, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 2, "t": 142.233, "action": {"type": "click", "x": 80, "y": 240, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 3, "t": 159.64, "action": {"type": "click", "x": 50, "y": 240, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 4, "t": 180.4, "action": {"type": "click", "x": 35, "y": 264, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4508 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 5, "t": 199.573, "action": {"type": "click", "x": 35, "y": 264, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4508 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 6, "t": 290.209, "action": {"type": "click", "x": 40, "y": 340, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4508 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 7, "t": 291.764, "action": {"type": "click", "x": 40, "y": 180, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4508 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"_end": true, "n": 7}

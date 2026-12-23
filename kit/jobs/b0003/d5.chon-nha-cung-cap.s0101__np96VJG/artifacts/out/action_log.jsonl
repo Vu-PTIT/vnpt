@@ -1,0 +1,7 @@
+{"seq": 1, "t": 108.981, "action": {"type": "type", "text": "http://gui.local:8000/quan-ly-thu"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 126.376, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 3, "t": 128.8, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 4, "t": 140.551, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 5, "t": 142.089, "action": {"type": "type", "text": "http://gui.local:8000/mail"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 6, "t": 143.011, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "gui.local:8000/mail - Chromium"}
+{"_end": true, "n": 6}

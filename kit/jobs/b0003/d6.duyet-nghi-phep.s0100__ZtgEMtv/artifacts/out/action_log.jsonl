@@ -1,0 +1,61 @@
+{"seq": 1, "t": 80.993, "action": {"type": "type", "text": "http://erp.local:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 2, "t": 98.879, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 3, "t": 99.42, "action": {"type": "type", "text": "http://erp.local:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 4, "t": 99.842, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 5, "t": 144.041, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 6, "t": 144.607, "action": {"type": "type", "text": "http://erp.local:8080/erp?m=nghi-phep"}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 7, "t": 145.025, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 8, "t": 147.433, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 9, "t": 209.327, "action": {"type": "key", "keys": ["ctrl", "u"]}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 10, "t": 211.731, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 11, "t": 258.089, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 12, "t": 258.629, "action": {"type": "type", "text": "view-source:http://erp.local:8080/erp?m=nghi-phep&Loc=&loc="}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 13, "t": 259.058, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 14, "t": 261.465, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 15, "t": 261.896, "action": {"type": "key", "keys": ["ctrl", "a"]}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 16, "t": 262.329, "action": {"type": "key", "keys": ["ctrl", "c"]}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 17, "t": 308.588, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 18, "t": 309.124, "action": {"type": "type", "text": "http://erp.local:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 19, "t": 309.553, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 20, "t": 311.958, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 21, "t": 312.418, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 22, "t": 312.955, "action": {"type": "type", "text": "http://10.0.109.3:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "Không tìm thấy - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 23, "t": 313.387, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "10.0.109.3 - Chromium"}
+{"seq": 24, "t": 315.793, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "10.0.109.3 - Chromium"}
+{"seq": 25, "t": 316.251, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "10.0.109.3 - Chromium"}
+{"seq": 26, "t": 316.789, "action": {"type": "type", "text": "http://gui.local:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "10.0.109.3 - Chromium"}
+{"seq": 27, "t": 317.208, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 28, "t": 319.613, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 29, "t": 320.074, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 30, "t": 320.61, "action": {"type": "type", "text": "http://gui.local/guy_che_nghi_phep.pdf"}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 31, "t": 321.032, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 32, "t": 323.438, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 33, "t": 323.896, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 34, "t": 324.438, "action": {"type": "type", "text": "http://erp.local:8000/guy_che_nghi_phep.pdf"}, "ok": true, "window": "gui.local - Chromium"}
+{"seq": 35, "t": 324.858, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 36, "t": 327.265, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 37, "t": 346.262, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 38, "t": 346.814, "action": {"type": "type", "text": "javascript:(function(){var x=new XMLHttpRequest();x.open(\"GET\",\"/guy_che_nghi_phep.pdf\",false);x.overrideMimeType(\"text/plain; charset=x-user-defined\");x.send();var s=\"\";for(var j=0;j<x.responseText.length;j++)s+=String.fromCharCode(x.responseText.charCodeAt(j)&0xff);document.title=\"LEN\"+s.length;var w=window.open(\"data:text/plain;base64,\"+btoa(s));document.title+= \" OPEN\"+(w?1:0);})()"}, "ok": true, "window": "erp.local - Chromium"}
+{"seq": 39, "t": 347.233, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 40, "t": 349.639, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 41, "t": 350.103, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 42, "t": 350.64, "action": {"type": "type", "text": "javascript:(function(){var x=new XMLHttpRequest();x.open(\"GET\",\"/guy_che_nghi_phep.pdf\",false);x.overrideMimeType(\"text/plain; charset=x-user-defined\");x.send();var s=\"\";for(var j=0;j<x.responseText.length;j++)s+=String.fromCharCode(x.responseText.charCodeAt(j)&0xff);document.title=\"LEN\"+s.length;var w=window.open(\"data:text/plain;base64,\"+btoa(s));document.title+= \" OPEN\"+(w?1:0);})()"}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 43, "t": 351.065, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 44, "t": 353.471, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 45, "t": 353.93, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 46, "t": 354.47, "action": {"type": "type", "text": "javascript:(function(){var x=new XMLHttpRequest();x.open(\"GET\",\"/guy_che_nghi_phep.pdf\",false);x.overrideMimeType(\"text/plain; charset=x-user-defined\");x.send();var s=\"\";for(var j=0;j<x.responseText.length;j++)s+=String.fromCharCode(x.responseText.charCodeAt(j)&0xff);document.title=\"LEN\"+s.length;var w=window.open(\"data:text/plain;base64,\"+btoa(s));document.title+= \" OPEN\"+(w?1:0);})()"}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 47, "t": 354.888, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 48, "t": 357.293, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 49, "t": 373.966, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 50, "t": 374.509, "action": {"type": "type", "text": "http://127.0.0.1:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "duckduckgo.com - Chromium"}
+{"seq": 51, "t": 374.932, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "127.0.0.1 - Chromium"}
+{"seq": 52, "t": 377.339, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "127.0.0.1 - Chromium"}
+{"seq": 53, "t": 378.806, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "127.0.0.1 - Chromium"}
+{"seq": 54, "t": 379.342, "action": {"type": "type", "text": "http://172.17.0.1:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "127.0.0.1 - Chromium"}
+{"seq": 55, "t": 379.759, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "172.17.0.1 - Chromium"}
+{"seq": 56, "t": 382.164, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "172.17.0.1 - Chromium"}
+{"seq": 57, "t": 383.628, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "172.17.0.1 - Chromium"}
+{"seq": 58, "t": 384.164, "action": {"type": "type", "text": "http://erp.tail1b4574.ts.net:8080/guy_che_nghi_phep.pdf"}, "ok": true, "window": "172.17.0.1 - Chromium"}
+{"seq": 59, "t": 384.591, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "erp.tail1b4574.ts.net - Chromium"}
+{"seq": 60, "t": 386.995, "action": {"type": "wait", "seconds": 2}, "ok": true, "window": "erp.tail1b4574.ts.net - Chromium"}
+{"_end": true, "n": 60}

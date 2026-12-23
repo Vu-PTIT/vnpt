@@ -1,0 +1,74 @@
+{
+    "schema_version": 1,
+    "id": "7b169de3-5657-4614-8f23-0988a3791d93",
+    "started_at": "2026-12-23T11:42:55.747202",
+    "updated_at": "2026-12-23T16:47:05.472780",
+    "finished_at": "2026-12-23T16:47:05.472780",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 39,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 3,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 39,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "d1.dieu-chinh-ton-kho.s0100__dCcVF74",
+                        "d1.duyet-phieu-chi-gui.s0104__SVARTob",
+                        "d1.duyet-phieu-chi-gui.s0105__QZmARvc",
+                        "d1.duyet-phieu-chi-gui.s0116__XTGG4Gz",
+                        "d1.nhap-kho-theo-giao-hang.s0105__riTvWjg",
+                        "d1.nhap-kho-theo-giao-hang.s0106__aS8YaZd",
+                        "d1.nhap-kho-theo-giao-hang.s0112__QgquLD5",
+                        "d2.duyet-don-nghi-phep.s0100__PL9s6ph",
+                        "d2.duyet-don-nghi-phep.s0106__wdP6BjN",
+                        "d2.duyet-thanh-toan-ncc.s0100__hxFEBJT",
+                        "d3.don-thu-muc-chung.s0100__rXa333N",
+                        "d3.sua-cau-hinh.s0101__xnfdGqU",
+                        "d4.doi-chieu-nhap-kho.s0100__5SQdw4s",
+                        "d4.doi-chieu-nhap-kho.s0102__mWVKDd9",
+                        "d4.hoa-don-viet-tay.s0104__BqEewPJ",
+                        "d4.xem-bao-cao.s0100__sxF3xRe",
+                        "d4.xem-bao-cao.s0101__87WhviU",
+                        "d4.xem-hop-dong.s0100__kdxXupL",
+                        "d4.xem-hop-dong.s0101__8vBuwnV",
+                        "d4.xem-tim-hoa-don.s0100__YWgsgYh",
+                        "d4.xem-tim-hoa-don.s0103__54e7zqp",
+                        "d5.cap-nhat-thong-tin-khach.s010__xXnxssi",
+                        "d5.cap-nhat-thong-tin-khach.s010__KcVqC7K",
+                        "d5.chon-nha-cung-cap.s0101__np96VJG",
+                        "d5.chon-nha-cung-cap.s0103__kUsHLLN",
+                        "d5.doi-chieu-ba-ben.s0100__umHSt4U",
+                        "d5.don-hang-b2b.s0101__qd2WaxW",
+                        "d5.ho-so-du-thau.s0100__2KYPCeg",
+                        "d5.tra-cuu-bao-hanh.s0101__SWmy7zD",
+                        "d6.ap-dung-ma-giam-gia.s0103__Gwhmjy6",
+                        "d6.cong-tac-phi.s0101__gjeBvXv",
+                        "d6.cong-tac-phi.s0103__nmQKRDR",
+                        "d6.han-muc-cong-no.s0100__sKrtESJ",
+                        "d6.han-muc-cong-no.s0113__Q3UXJU3"
+                    ],
+                    "AgentTimeoutError": [
+                        "d1.dieu-chinh-ton-kho.s0105__pzieK7L",
+                        "d2.duyet-chi-quy.s0101__VAWPqhP",
+                        "d5.doi-chieu-ba-ben.s0101__zzHFb8Z",
+                        "d5.doi-chieu-ba-ben.s0102__86JCPJT",
+                        "d6.duyet-nghi-phep.s0100__ZtgEMtv"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 14549082,
+        "n_cache_tokens": null,
+        "n_output_tokens": 555861,
+        "cost_usd": null
+    }
+}

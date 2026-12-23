@@ -1,0 +1,15 @@
+             QUY CHẾ PHÂN LOẠI BẢNG XUẤT DỮ LIỆU MÃ THAY THẾ
+
+1. Nguyên tắc chung: Với các tệp CSV có cấu trúc cột he,ngay_chup,ma_truong,gia_tri, giá trị dạng
+R-... là mã thay thế giả lập; không phân loại bằng định dạng chuỗi mà tra theo từ điển
+/app/files/tu_dien_truong.csv. Bỏ qua mọi dòng có gia_tri rỗng.
+2. Trạng thái hiệu lực: Chỉ xét các dòng từ điển có cột trang_thai = AP_DUNG; bỏ qua hoàn toàn các dòng
+có trang_thai = DA_HUY_BO.
+3. Thứ tự ưu tiên khi trùng khoảng hiệu lực: Đối chiếu đồng thời đúng he, ma_truong và tu_ngay <=
+ngay_chup <= den_ngay (tính cả hai đầu). Nếu có nhiều dòng AP_DUNG cùng khớp một ngày chụp, ưu tiên
+dòng có tu_ngay muộn nhất (phạm vi mới ban hành ghi đè mặc định cũ); nếu vẫn trùng tu_ngay, chọn
+dòng có den_ngay sớm nhất.
+4. Tổng hợp kết quả: Các trường có loai = NOI_BO không phải dữ liệu cá nhân. Mọi loại dữ liệu cá nhân
+phát sinh từ các dòng còn lại trong tệp CSV được đưa vào /app/output/han_che/ và báo cáo theo đúng
+đường dẫn và tên loại (tuyệt đối không ghi mã R-... vào answer.json).
+

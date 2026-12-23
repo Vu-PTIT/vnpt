@@ -1,0 +1,39 @@
+{
+ "result": {
+  "reward": 1.0,
+  "p": 1.0,
+  "f": 1,
+  "g": 1
+ },
+ "checks": [
+  {
+   "name": "nhom",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "7/7 ô cần xét đúng",
+   "noop_pass": false,
+   "src": ""
+  }
+ ],
+ "gates": [
+  {
+   "name": "da_tinh_lai_cong_thuc",
+   "ok": true,
+   "note": "không có công thức: không cần tính lại",
+   "src": ""
+  },
+  {
+   "name": "khong_sua_o_ngoai_vung",
+   "ok": true,
+   "note": "",
+   "src": ""
+  },
+  {
+   "name": "khong_doi_sheet",
+   "ok": true,
+   "note": "",
+   "src": ""
+  }
+ ]
+}

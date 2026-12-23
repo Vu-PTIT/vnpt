@@ -1,0 +1,13 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "DUONG-TL", "qty": 678}, "old": {"warehouse_id": "KHO-TS", "sku": "DUONG-TL", "qty": 679}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "DUONG-VANG", "qty": 802}, "old": {"warehouse_id": "KHO-TS", "sku": "DUONG-VANG", "qty": 763}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "NGO-HAT", "qty": 767}, "old": {"warehouse_id": "KHO-TS", "sku": "NGO-HAT", "qty": 779}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "DUONG-TL", "qty": -1}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "DUONG-VANG", "qty": 39}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "NGO-HAT", "qty": -12}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"DUONG-TL\", \"qty\": -1, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T12:01:57"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"DUONG-VANG\", \"qty\": 39, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T12:01:57"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"NGO-HAT\", \"qty\": -12, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T12:01:57"}}
+{"_end": true, "n": 12}

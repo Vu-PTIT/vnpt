@@ -12,8 +12,7 @@ __pycache__/
 *.egg-info/
 
 # Track 2 outputs & artifacts
-jobs/
-kit/jobs/
+
 batch_*.zip
 kit/batch_*.zip
 

@@ -1,0 +1,7 @@
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57327", "code": "DONLON30K", "amount": 30000, "applied_at": "2026-11-28T15:42:50"}}
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57398", "code": "GIADUNG15", "amount": 277500, "applied_at": "2026-11-28T15:43:14"}}
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57678", "code": "THANHVIEN15", "amount": 90000, "applied_at": "2026-11-28T15:43:14"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57327\", \"code\": \"DONLON30K\", \"amount\": 30000}", "created_at": "2026-11-28T15:42:50"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57398\", \"code\": \"GIADUNG15\", \"amount\": 277500}", "created_at": "2026-11-28T15:43:14"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57678\", \"code\": \"THANHVIEN15\", \"amount\": 90000}", "created_at": "2026-11-28T15:43:14"}}
+{"_end": true, "n": 6}

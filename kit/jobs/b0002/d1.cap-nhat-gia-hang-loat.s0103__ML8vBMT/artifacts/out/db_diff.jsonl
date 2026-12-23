@@ -1,0 +1,3 @@
+{"table": "products", "op": "update", "row": {"sku": "SP773139", "name": "Sữa bột Ánh Dương hộp 900 g", "unit": "hộp", "category": "Sữa và chế phẩm", "supplier_id": "NCC-319", "supplier_sku": "PL-9401", "status": "Đang bán", "cost": 442600, "price": 576000}, "old": {"sku": "SP773139", "name": "Sữa bột Ánh Dương hộp 900 g", "unit": "hộp", "category": "Sữa và chế phẩm", "supplier_id": "NCC-319", "supplier_sku": "PL-9401", "status": "Đang bán", "cost": 402400, "price": 524000}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "product.price", "detail": "{\"sku\": \"SP773139\", \"price\": 576000, \"cost\": 442600}", "created_at": "2026-12-22T16:32:13"}}
+{"_end": true, "n": 2}

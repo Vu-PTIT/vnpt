@@ -1,0 +1,7 @@
+{"seq": 1, "t": 119.44, "action": {"type": "click", "x": 108, "y": 311, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 208.042, "action": {"type": "type", "text": "mail.local:8080/api/mails"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 3, "t": 226.445, "action": {"type": "key", "keys": ["ctrl", "t"]}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 4, "t": 226.878, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 5, "t": 227.415, "action": {"type": "type", "text": "mail.local:8080/api/mails"}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 6, "t": 227.836, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "mail.local:8080/api/mails - Chromium"}
+{"_end": true, "n": 6}

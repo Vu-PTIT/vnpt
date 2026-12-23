@@ -1,0 +1,5 @@
+{"seq": 1, "t": 167.459, "action": {"type": "key", "keys": ["ctrl", "l"]}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 2, "t": 175.987, "action": {"type": "type", "text": "http://erp.local:8080/quy_che_ban_chiu.pdf"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 3, "t": 181.262, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 4, "t": 184.669, "action": {"type": "wait", "seconds": 3}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"_end": true, "n": 4}

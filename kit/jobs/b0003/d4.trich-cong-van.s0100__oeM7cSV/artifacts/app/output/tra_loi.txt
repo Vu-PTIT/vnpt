@@ -1,0 +1,3 @@
+so_cv=200/CV-VP
+nguoi_ky=Dương Mỹ Sinh
+noi_nhan=Các phòng, ban, chi nhánh trực thuộc.

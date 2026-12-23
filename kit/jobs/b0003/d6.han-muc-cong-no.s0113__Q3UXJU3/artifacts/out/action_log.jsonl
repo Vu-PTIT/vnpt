@@ -1,0 +1,23 @@
+{"seq": 1, "t": 22.732, "action": {"type": "click", "x": 325, "y": 250, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 2, "t": 167.243, "action": {"type": "click", "x": 293, "y": 217, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 3, "t": 226.519, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 10}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 4, "t": 227.263, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 10}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 5, "t": 227.999, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 10}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 6, "t": 228.739, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 10}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 7, "t": 229.481, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 10}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 8, "t": 230.219, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 10}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 9, "t": 248.344, "action": {"type": "scroll", "x": 700, "y": 400, "dy": -5}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 10, "t": 289.927, "action": {"type": "click", "x": 160, "y": 293, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 11, "t": 292.496, "action": {"type": "click", "x": 1218, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 12, "t": 293.011, "action": {"type": "click", "x": 1175, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 13, "t": 293.535, "action": {"type": "click", "x": 1132, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 14, "t": 294.051, "action": {"type": "click", "x": 1089, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 15, "t": 294.568, "action": {"type": "click", "x": 1046, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 16, "t": 295.085, "action": {"type": "click", "x": 1003, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 17, "t": 295.6, "action": {"type": "click", "x": 960, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 18, "t": 296.118, "action": {"type": "click", "x": 917, "y": 306, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 19, "t": 318.075, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 4}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 20, "t": 318.632, "action": {"type": "scroll", "x": 700, "y": 400, "dy": 4}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 21, "t": 398.185, "action": {"type": "type", "text": "50"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 22, "t": 398.609, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"_end": true, "n": 22}

@@ -1,0 +1,5 @@
+{"table": "refunds", "op": "insert", "row": {"id": 2, "order_id": "DH-10965", "sku": "MEP-J8", "amount": 2690000, "reason": "Hàng lỗi", "note": "YC-937", "created_at": "2026-09-05T16:38:55"}}
+{"table": "refunds", "op": "insert", "row": {"id": 3, "order_id": "DH-10965", "sku": "BD-T22", "amount": 1150000, "reason": "Hàng lỗi", "note": "YC-937", "created_at": "2026-09-05T16:38:55"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "refund.create", "detail": "{\"refund_id\": 2, \"order_id\": \"DH-10965\", \"sku\": \"MEP-J8\", \"amount\": 2690000}", "created_at": "2026-09-05T16:38:55"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "refund.create", "detail": "{\"refund_id\": 3, \"order_id\": \"DH-10965\", \"sku\": \"BD-T22\", \"amount\": 1150000}", "created_at": "2026-09-05T16:38:55"}}
+{"_end": true, "n": 4}

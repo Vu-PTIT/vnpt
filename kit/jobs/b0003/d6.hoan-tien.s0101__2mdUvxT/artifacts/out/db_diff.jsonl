@@ -1,0 +1,11 @@
+{"table": "refunds", "op": "insert", "row": {"id": 2, "order_id": "DH-10312", "sku": "MH-V20", "amount": 2350000, "reason": "Hàng lỗi", "note": "YC-900", "created_at": "2026-09-04T16:37:27"}}
+{"table": "refunds", "op": "insert", "row": {"id": 3, "order_id": "DH-10312", "sku": "NC-AF55", "amount": 1890000, "reason": "Hàng lỗi", "note": "YC-900", "created_at": "2026-09-04T16:37:39"}}
+{"table": "refunds", "op": "insert", "row": {"id": 4, "order_id": "DH-10312", "sku": "MH-V20", "amount": 25000, "reason": "Hàng lỗi", "note": "YC-900", "created_at": "2026-09-04T16:38:48"}}
+{"table": "refunds", "op": "insert", "row": {"id": 5, "order_id": "DH-10312", "sku": "NC-AF55", "amount": 0, "reason": "Hàng lỗi", "note": "YC-900", "created_at": "2026-09-04T16:39:52"}}
+{"table": "refunds", "op": "insert", "row": {"id": 6, "order_id": "DH-10312", "sku": "MH-V20", "amount": 2375000, "reason": "Hàng lỗi", "note": "YC-900", "created_at": "2026-09-04T16:40:34"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "refund.create", "detail": "{\"refund_id\": 2, \"order_id\": \"DH-10312\", \"sku\": \"MH-V20\", \"amount\": 2350000}", "created_at": "2026-09-04T16:37:27"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "refund.create", "detail": "{\"refund_id\": 3, \"order_id\": \"DH-10312\", \"sku\": \"NC-AF55\", \"amount\": 1890000}", "created_at": "2026-09-04T16:37:39"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "refund.create", "detail": "{\"refund_id\": 4, \"order_id\": \"DH-10312\", \"sku\": \"MH-V20\", \"amount\": 25000}", "created_at": "2026-09-04T16:38:48"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "refund.create", "detail": "{\"refund_id\": 5, \"order_id\": \"DH-10312\", \"sku\": \"NC-AF55\", \"amount\": 0}", "created_at": "2026-09-04T16:39:52"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 5, "action": "refund.create", "detail": "{\"refund_id\": 6, \"order_id\": \"DH-10312\", \"sku\": \"MH-V20\", \"amount\": 2375000}", "created_at": "2026-09-04T16:40:34"}}
+{"_end": true, "n": 10}
