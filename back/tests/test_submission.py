@@ -146,3 +146,15 @@ class SubmissionTests(unittest.TestCase):
             snap = sub.snapshot()
             self.assertEqual(len(snap["job_summaries"]), 1)
             self.assertEqual(snap["job_summaries"][0]["name"], "b99")
+
+    def test_stop_when_idle_and_active(self):
+        with patch.object(sub, "_stop_wsl_batch", return_value=False):
+            self.assertEqual(sub.stop()[1], 409)
+        with patch.object(sub, "_stop_wsl_batch", return_value=True):
+            data, status = sub.stop({"batch": "b01"})
+            self.assertEqual(status, 202)
+        with patch.dict(sub.state, {"active": True, "stopping": False, "batch": "b01", "lines": []}):
+            data, status = sub.stop()
+            self.assertEqual(status, 202)
+            self.assertTrue(data["stopping"])
+            self.assertTrue(any("dừng" in line.lower() for line in data["lines"]))

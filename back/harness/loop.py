@@ -31,12 +31,15 @@ def save(path, data):
     temp.replace(path)
 
 
-async def solve(client, model, environment, instruction, logs_dir, limit=24, context=None):
+async def solve(client, model, environment, instruction, logs_dir, limit=28, context=None):
     models = [model] if isinstance(model, str) else model
     domain, family = classify(instruction)
     paths = outputs(instruction)
     desktop = "gui.local" in instruction or "DISPLAY=:99" in instruction
-    schemas = schemas_for(desktop=desktop)
+    schemas = schemas_for(desktop=desktop, web="/app/.session" in instruction,
+                          sales=family == "tra-cuu-doanh-so")
+    available = {schema["function"]["name"] for schema in schemas}
+    needs_screen = desktop and domain == "d4" and not paths
     reference = await rules(environment, instruction)
     if family == "chuyen-du-lieu-cu" and "/app/files/bang_ma_chuyen_doi.pdf" in instruction:
         try:
@@ -53,6 +56,12 @@ async def solve(client, model, environment, instruction, logs_dir, limit=24, con
         checkpoint = index in (6, 12, 18, limit-3)
         if checkpoint:
             history.append(dict(role="user", content=checkpoint_prompt(limit - index)))
+        if limit >= 6 and index in (limit - 3, limit - 2) and paths and not failed and not needs_screen:
+            if not await verify(environment, paths, family, instruction):
+                history.append(dict(
+                    role="user",
+                    content="Các tệp đầu ra đã vượt qua kiểm tra định dạng. Nếu đã hoàn thành mọi thao tác yêu cầu, hãy kết thúc ngay bằng báo cáo ngắn mà không gọi thêm công cụ.",
+                ))
         name = choose(models, domain, index, failed or checkpoint, visual)
         compact(history)
         try:
@@ -81,7 +90,9 @@ async def solve(client, model, environment, instruction, logs_dir, limit=24, con
         if not message.tool_calls:
             if choice.finish_reason != "stop":
                 raise RuntimeError("Model dừng bất thường")
-            error = await verify(environment, paths) if index else "Chưa thực thi"
+            error = await verify(environment, paths, family, instruction) if index else "Chưa thực thi"
+            if needs_screen:
+                error = "Hãy lưu đáp án và dùng screen để kiểm tra trạng thái sau thao tác."
             if error:
                 history.append(dict(role="user", content="Kiểm tra thất bại, hãy sửa: "+error))
                 failed = True
@@ -93,8 +104,8 @@ async def solve(client, model, environment, instruction, logs_dir, limit=24, con
             signature = (call.function.name, call.function.arguments)
             repeated = repeated + 1 if signature == previous else 0
             previous = signature
-            if call.function.name == "screen" and not desktop:
-                output = "Công cụ màn hình không khả dụng cho bài này."
+            if call.function.name not in available:
+                output = "Công cụ này không khả dụng cho bài này."
             elif repeated and call.function.name == "shell":
                 output = "Đã chặn lặp lệnh. Đọc lại trạng thái bằng cách khác trước khi thử tiếp."
             else:
@@ -102,12 +113,17 @@ async def solve(client, model, environment, instruction, logs_dir, limit=24, con
                     output = await dispatch(environment, call)
                 except TimeoutError:
                     output = "Lệnh hết giờ. Hãy kiểm tra trạng thái trước, không ghi lại giao dịch."
+            if desktop and domain == "d4" and not paths:
+                if call.function.name == "shell":
+                    needs_screen = True
+                elif call.function.name == "screen" and isinstance(output, list):
+                    needs_screen = False
             if isinstance(output, list):
                 visual = True
             elif not output.startswith("exit=0\n"):
                 failed = True
             history.append(dict(role="tool", tool_call_id=call.id, content=output))
-    if paths and not failed and not await verify(environment, paths):
+    if paths and not failed and not await verify(environment, paths, family, instruction):
         # Harbor grades the actual state. Record that no final model assessment was received.
         save(logs_dir / "termination.json", {"reason": "step_limit", "files_valid": True})
         return

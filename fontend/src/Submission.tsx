@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PackageCheck, RefreshCw } from "lucide-react";
+import { PackageCheck, RefreshCw, Square } from "lucide-react";
 import "./submission.css";
 
 type Counts = {
@@ -61,6 +61,7 @@ type JobDetail = {
 
 type State = {
   active: boolean;
+  stopping?: boolean;
   action: string;
   batch: string;
   code: number | null;
@@ -101,6 +102,8 @@ export default function Submission() {
   const [domain, setDomain] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [stopping, setStopping] = useState(false);
+  const [stopMsg, setStopMsg] = useState("");
 
   const [selectedJob, setSelectedJob] = useState("");
   const [detail, setDetail] = useState<JobDetail>();
@@ -207,6 +210,41 @@ export default function Submission() {
       setError("Không kết nối được với backend.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function stopRun(targetBatch?: string) {
+    const canStop = Boolean(info?.active || (detail && detail.counts.running > 0));
+    if (!canStop || stopping || info?.stopping) return;
+    const name = targetBatch || info?.batch || detail?.name || "";
+    if (
+      !confirm(
+        "Dừng lượt đang chạy" +
+          (name ? " · " + name : "") +
+          "?\nCác bài đã hoàn tất sẽ được giữ nguyên để chạy tiếp bằng Chạy tiếp.",
+      )
+    )
+      return;
+    setStopping(true);
+    setError("");
+    setStopMsg("");
+    try {
+      const r = await fetch("/api/submission/stop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(name ? { batch: name } : {}),
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        setStopMsg(data.error || "Không dừng được lượt đang chạy.");
+      } else {
+        setInfo(data);
+        setStopMsg("Đã gửi tín hiệu dừng. Chờ vài giây để tiến trình thoát hẳn.");
+      }
+    } catch {
+      setStopMsg("Không kết nối được với backend.");
+    } finally {
+      setStopping(false);
     }
   }
 
@@ -332,14 +370,29 @@ export default function Submission() {
         {error && <p role="alert">{error}</p>}
         {info?.action && (
           <div className="log" aria-live="polite">
-            <b>
-              {info.active
-                ? "Đang chạy"
-                : info.code === 0
-                  ? "Lệnh hoàn tất · xem cảnh báo bên dưới"
-                  : "Lệnh lỗi · mã " + info.code}{" "}
-              {info.batch}
-            </b>
+            <div className="log-head">
+              <b>
+                {info.active
+                  ? info.stopping
+                    ? "Đang dừng..."
+                    : "Đang chạy"
+                  : info.code === 0
+                    ? "Lệnh hoàn tất · xem cảnh báo bên dưới"
+                    : "Lệnh lỗi · mã " + info.code}{" "}
+                {info.batch}
+              </b>
+              {info.active && (
+                <button
+                  type="button"
+                  className="stop-btn"
+                  disabled={stopping || info.stopping}
+                  onClick={() => stopRun(info.batch)}
+                >
+                  <Square size={12} fill="currentColor" />
+                  {stopping || info.stopping ? "Đang dừng..." : "Dừng chạy"}
+                </button>
+              )}
+            </div>
             <pre>{info.lines.join("\n")}</pre>
           </div>
         )}
@@ -386,10 +439,12 @@ export default function Submission() {
             {detail && (
               <div className="job-board">
                 <div className="job-head">
-                  <div>
-                    <strong>{detail.name}</strong>
+                  <div className="job-head-info">
+                    <strong className="job-title">{detail.name}</strong>
                     <span className={"pill st-" + detail.status}>
-                      {jobStatusLabel[detail.status]}
+                      {info?.active && info.stopping && info.batch === detail.name
+                        ? "Đang dừng..."
+                        : jobStatusLabel[detail.status]}
                     </span>
                     {detail.parallel && (
                       <span className="meta">Song song: {detail.parallel}</span>
@@ -400,10 +455,46 @@ export default function Submission() {
                       </span>
                     )}
                   </div>
-                  <span className="meta live-note">
-                    <RefreshCw size={13} /> Tự cập nhật mỗi 2,5s
-                  </span>
+                  <div className="job-head-actions">
+                    <span className="meta live-note">
+                      <RefreshCw
+                        size={13}
+                        className={
+                          detail.status === "running" ||
+                          detail.counts.running > 0
+                            ? "spin"
+                            : ""
+                        }
+                      />
+                      Tự cập nhật mỗi 2,5s
+                    </span>
+                    {(info?.active || detail.counts.running > 0) && (
+                      <button
+                        type="button"
+                        className="stop-btn"
+                        disabled={stopping || info?.stopping}
+                        onClick={() => stopRun(detail.name)}
+                      >
+                        <Square size={12} fill="currentColor" />
+                        {stopping || info?.stopping
+                          ? "Đang dừng..."
+                          : "Dừng chạy"}
+                      </button>
+                    )}
+                  </div>
                 </div>
+
+                {stopMsg && (
+                  <p className="stop-msg" role="status">
+                    {stopMsg}
+                  </p>
+                )}
+
+                {detail.status === "stopped" && detail.counts.running > 0 && !info?.active && (
+                  <p className="interrupted-note">
+                    Batch này hiện không còn tiến trình chạy trên dashboard ({detail.counts.running} bài bị ngắt giữa chừng ở lần trước). Dùng <strong>Chạy tiếp</strong> ở mục 2 với mã <code>{detail.name}</code> để tiếp tục.
+                  </p>
+                )}
 
                 <div
                   className="progress-bar"
@@ -581,7 +672,7 @@ export default function Submission() {
                             </td>
                             <td className="err-col">
                               {!!t.models?.length && (
-                                <div>
+                                <div className="meta">
                                   {t.models.join(" · ")} ·{" "}
                                   {t.tokens?.toLocaleString("vi-VN")} token
                                 </div>
@@ -619,9 +710,13 @@ export default function Submission() {
                                 <span className="meta">
                                   {t.agent} · {t.model}
                                 </span>
-                              ) : (
-                                "—"
-                              )}
+                              ) : !t.models?.length &&
+                                !t.rate_limits &&
+                                !t.step_limit &&
+                                !t.failed_gates?.length &&
+                                !t.failed_checks?.length ? (
+                                <span className="meta">—</span>
+                              ) : null}
                             </td>
                           </tr>
                         ))

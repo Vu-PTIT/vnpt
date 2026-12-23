@@ -38,10 +38,10 @@ class Gate:
                 try:
                     result = await create(**kwargs)
                 except (APIConnectionError, InternalServerError) as exc:
-                    if attempt or (isinstance(exc, InternalServerError)
-                                   and exc.status_code not in (502, 503, 504)):
+                    if attempt == 2 or (isinstance(exc, InternalServerError)
+                                        and exc.status_code not in (502, 503, 504)):
                         raise
-                    self.after = time.monotonic() + 3 + random.random()
+                    self.after = time.monotonic() + 3 * (attempt + 1) + random.random()
                 except RateLimitError as exc:
                     wait = delay(exc.response.headers, attempt)
                     self.after = time.monotonic() + wait

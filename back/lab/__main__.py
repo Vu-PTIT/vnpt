@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_POST(self):
-        if self.path not in ("/api/run", "/api/vnpt", "/api/submission"):
+        if self.path not in ("/api/run", "/api/vnpt", "/api/submission", "/api/submission/stop"):
             return self.send_error(404)
         if self.headers.get("Content-Type") != "application/json" or self.headers.get("Host") != f"127.0.0.1:{PORT}":
             return self.send_error(403)
@@ -57,10 +57,12 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 16384:
                 raise ValueError
             payload = json.loads(self.rfile.read(size))
-            if self.path in ("/api/vnpt", "/api/submission"):
+            if self.path in ("/api/vnpt", "/api/submission", "/api/submission/stop"):
                 if self.headers.get("Origin") not in (None, f"http://127.0.0.1:{PORT}",
                                                        "http://localhost:5173", "http://127.0.0.1:5173"):
                     return self.send_error(403)
+                if self.path == '/api/submission/stop':
+                    return self.send(*submission.stop(payload))
                 if self.path == '/api/submission':
                     return self.send(*submission.start(payload))
                 return self.send(*invoke(payload, tasks))

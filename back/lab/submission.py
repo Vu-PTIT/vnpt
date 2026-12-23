@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 from threading import Lock, Thread
@@ -16,7 +17,8 @@ GROUP = re.compile(r"^(d[1-6])\.")
 SECRET = re.compile(r"(Bearer\s+\S+|sk-[A-Za-z0-9_-]{8,}|vnpt[A-Za-z0-9_-]{12,})", re.I)
 AGENT = ["--agent-import-path", "agent:TeamAgent"]
 LOCK = Lock()
-state = dict(active=False, action="", batch="", code=None, lines=[])
+state = dict(active=False, stopping=False, action="", batch="", code=None, lines=[])
+_proc: subprocess.Popen | None = None
 
 
 def _read_json(path: Path):
@@ -342,12 +344,15 @@ def snapshot():
 
 
 def execute(args):
+    global _proc
     code = -1
     try:
         env = {**os.environ, "PYTHONPATH": str(ROOT / "back"), "PYTHONUNBUFFERED": "1"}
         with subprocess.Popen(command(args), cwd=KIT, env=env, stdin=subprocess.DEVNULL,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True, encoding="utf8", errors="replace") as process:
+            with LOCK:
+                _proc = process
             for line in process.stdout:
                 # Expose only known CLI diagnostics, never raw model or SDK output.
                 line = line.strip()
@@ -363,7 +368,84 @@ def execute(args):
             state["lines"].append("Không khởi động được CLI. Kiểm tra Ubuntu WSL và môi trường Python.")
     finally:
         with LOCK:
-            state.update(active=False, code=code)
+            _proc = None
+            state.update(active=False, stopping=False, code=code)
+
+
+def _stop_wsl_batch(batch: str) -> bool:
+    if os.name != "nt":
+        return False
+    patterns = (
+        [f"launch_track2.py.*{batch}", f"harbor.*{batch}", f"track2.*{batch}", "launch_track2.py"]
+        if batch
+        else ["launch_track2.py", "track2"]
+    )
+    sent = False
+    for pat in patterns:
+        try:
+            r = subprocess.run(
+                ["wsl.exe", "-d", "Ubuntu", "--", "pkill", "-INT", "-f", pat],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5,
+            )
+            if r.returncode == 0:
+                sent = True
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return sent
+
+
+def _terminate_process(proc: subprocess.Popen, batch: str):
+    if os.name == "nt":
+        _stop_wsl_batch(batch)
+    else:
+        try:
+            proc.send_signal(signal.SIGINT)
+        except OSError:
+            pass
+    try:
+        proc.wait(timeout=4)
+    except subprocess.TimeoutExpired:
+        if os.name == "nt":
+            try:
+                subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5,
+                )
+            except (OSError, subprocess.SubprocessError):
+                pass
+        try:
+            proc.terminate()
+            proc.wait(timeout=3)
+        except (OSError, subprocess.TimeoutExpired):
+            try:
+                proc.kill()
+            except OSError:
+                pass
+
+
+def stop(data=None):
+    req_batch = data.get("batch", "") if isinstance(data, dict) else ""
+    if req_batch and (not isinstance(req_batch, str) or not ID.fullmatch(req_batch)):
+        return {"error": "Mã batch không hợp lệ."}, 400
+    with LOCK:
+        active = state["active"]
+        proc = _proc
+        batch = state["batch"] or req_batch
+        if active:
+            if not state["stopping"]:
+                state["stopping"] = True
+                state["lines"].append("track2: Đang gửi tín hiệu dừng...")
+                del state["lines"][:-200]
+    if active:
+        if proc is not None:
+            Thread(target=_terminate_process, args=(proc, batch), daemon=True).start()
+        return snapshot(), 202
+    if _stop_wsl_batch(req_batch):
+        with LOCK:
+            state["lines"].append(f"track2: Đang gửi tín hiệu dừng (WSL) {req_batch}...".strip())
+            del state["lines"][:-200]
+        return snapshot(), 202
+    return {"error": "Tiến trình đã dừng sẵn (không có tiến trình track2 nào đang chạy trong WSL)."}, 409
 
 
 def start(data):
@@ -385,6 +467,6 @@ def start(data):
             return {"error": "Đã có ZIP cùng tên. Không ghi đè gói cũ."}, 409
         if action in ("run", "resume", "agent", "pack") and not (KIT / ".env.team").is_file():
             return {"error": "Thiếu kit/.env.team"}, 400
-        state.update(active=True, code=None, batch=batch, action=action, lines=["track2 " + " ".join(args)])
+        state.update(active=True, stopping=False, code=None, batch=batch, action=action, lines=["track2 " + " ".join(args)])
         Thread(target=execute, args=(args,), daemon=True).start()
     return snapshot(), 202

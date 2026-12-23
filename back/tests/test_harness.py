@@ -23,6 +23,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
     def test_router(self):
         names = ["a/v-swift", "a/v-pro", "a/v-flash"]
         self.assertEqual(choose(names, "d2", 1), names[2])
+        self.assertEqual(choose(names, "d3", 1), names[0])
         self.assertEqual(choose(names, "d2", 1, failed=True), names[1])
         self.assertEqual(choose(names, "d2", 1, visual=True), names[0])
         self.assertEqual(choose(names[:1], "d6", 0), names[0])

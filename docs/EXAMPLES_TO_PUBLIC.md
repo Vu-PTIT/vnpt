@@ -126,7 +126,7 @@ Mọi bài mẫu đều dùng bộ chấm Harbor (`verifier`) chạy trong conta
 
 ## 4. Những điểm mới bắt buộc phải xử lý cho `public` (không có trong `examples`)
 
-6 bài mẫu **không chứa bài GUI**, nhưng trong 100 bài `public` có **21 bài GUI** thuộc 2 kiến trúc hoàn toàn khác nhau:
+6 bài mẫu **không chứa bài GUI**, nhưng trong 100 bài `public` có **23 bài GUI** (11 HTTP và 12 X11) thuộc 2 kiến trúc hoàn toàn khác nhau:
 
 ### 4.1. Desktop GUI qua HTTP (`track2-gui-desktop`, host `gui.local:8000`)
 - Xuất hiện ở: `d1.duyet-phieu-chi-gui`, `d5.cap-nhat-thong-tin-khach`, `d5.chon-nha-cung-cap`, `d6.duyet-nghi-phep`, `d6.han-muc-cong-no`.

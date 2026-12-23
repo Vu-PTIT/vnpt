@@ -45,3 +45,10 @@ Trong chi tiết job, đọc các điều kiện bắt buộc bị vi phạm tr�
 - documents.py giữ tối đa hai trích đoạn quy chế nêu đích danh trong đề. Agent cần đọc tiếp tài liệu khi phần trích không đầy đủ.
 - legacy.py trích bảng mã trong PDF bằng pdftotext. Tác vụ chuyển đổi dữ liệu dùng bản ứng viên trong /tmp của container, ghép 2 byte trước, chuẩn hóa NFC. Nhiều bảng có thể cùng giải mã mà không báo lỗi, nên vẫn phải xét nghĩa văn bản.
 - Công cụ shell lọc một số mẫu thông tin phiên. Không coi bộ lọc là bảo đảm loại hết mọi dữ liệu nhạy cảm. Không công khai trajectory hoặc log thô.
+
+## Công cụ theo EXAMPLES_TO_PUBLIC
+
+- Khi đề có `/app/.session`, agent có thể dùng `read_tables` cho URL HTTP nội bộ của shop, ERP hoặc mail trên cổng 8080. Công cụ đọc bảng HTML có hàng tiêu đề hoặc JSON items, theo trang hoặc nextOffset tối đa 100 trang. Mẫu hai dòng trả về kèm đường dẫn JSON tạm trong container. Nếu trang dùng JavaScript, form hoặc liên kết chi tiết, kiểm tra HTML/API bằng shell.
+- D1 tra cứu doanh số có thêm `sales_summary`. Đọc quy chế trước, truyền skin, tháng YYYY-MM, close_day (0 nếu không khóa), appendix_from và channel nếu cần. Công cụ tính theo ngày giao, không cộng phí, chuyển khoản hoàn trễ sang tháng lập, lọc Lẻ/Sỉ cho tổng khách và bỏ quà giá 0 khi đếm SKU. Tự áp dụng tiêu chí đồng hạng theo đề. Tệp JSON lưu tổng hợp, không chứa từng giao dịch.
+- Trước khi dừng, harness kiểm tra khóa câu hỏi D1, danh sách sheet bài tra nhiều mã D2, tiêu đề nhập liệu D3, cấu trúc hóa đơn và trùng phiếu D4, lịch và báo cáo phỏng vấn D5, mã yêu cầu và lý do hủy đổi D6. Lỗi trả về agent để sửa trong số bước còn lại. D4 GUI không xuất file cần ảnh screen sau lệnh shell cuối.
+- Kiểm tra cấu trúc không xác nhận thao tác web, email đã gửi hay nội dung ảnh. Agent vẫn phải đọc lại trạng thái sau khi ghi. Test cục bộ dùng dữ liệu mô phỏng cho bốn giao diện. Chưa đo lại điểm Docker/VNPT sau thay đổi này.

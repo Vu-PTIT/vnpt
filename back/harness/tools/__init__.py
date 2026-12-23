@@ -7,15 +7,21 @@ from .shell import SHELL, shell
 from .verify import verify
 from .vision import SCREEN, VIEW, screen, view_image
 
+from .web import WEB, read_tables
+from .sales import SALES, sales_summary
+
 TOOLS = {
+    "read_tables": (WEB, read_tables),
+    "sales_summary": (SALES, sales_summary),
     "shell": (SHELL, shell),
     "view_image": (VIEW, view_image),
     "screen": (SCREEN, screen),
 }
 
 
-def schemas_for(desktop=False):
-    return [entry[0] for key, entry in TOOLS.items() if desktop or key != "screen"]
+def schemas_for(desktop=False, web=False, sales=False):
+    enabled = {"screen": desktop, "read_tables": web, "sales_summary": sales}
+    return [entry[0] for key, entry in TOOLS.items() if enabled.get(key, True)]
 
 
 async def dispatch(environment, call):

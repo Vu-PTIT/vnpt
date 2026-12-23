@@ -5,7 +5,7 @@
   margin: 18px 0;
 }
 .submission summary,
-.submission .panel > div {
+.submission .panel > div:not(.monitor):not(.log) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -36,21 +36,44 @@
 }
 .submission h3 {
   font-size: 15px;
-  margin: 18px 0 5px;
+  margin: 18px 0 8px;
 }
 .submission p {
   max-width: 80ch;
 }
 .submission button {
-  padding: 11px 13px;
+  padding: 10px 13px;
   background: #eaf0ff;
   color: #1945bc;
   border-radius: 7px;
   font-weight: 600;
   font-size: 13px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.submission button:hover {
+.submission button:hover:not(:disabled) {
   background: #dae5ff;
+}
+.submission .stop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #b91c1c;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.submission .stop-btn:hover:not(:disabled) {
+  background: #b91c1c;
+}
+.submission .stop-btn:disabled {
+  background: #fca5a5;
+  border-color: #f87171;
+  color: #7f1d1d;
+  cursor: not-allowed;
 }
 .submission label {
   margin: 0;
@@ -67,8 +90,17 @@
   margin-top: 15px;
   background: #142449;
   color: white;
-  padding: 15px;
+  padding: 14px 16px;
   border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.submission .log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 .submission pre {
   margin: 0;
@@ -86,8 +118,9 @@
   color: #536483;
   font-size: 12px;
 }
-.submission .monitor {
+.submission .panel > .monitor {
   display: block;
+  width: 100%;
   margin-top: 10px;
 }
 .submission .job-tabs {
@@ -101,7 +134,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 8px 12px;
+  padding: 8px 13px;
   background: #f4f7fc;
   color: #1c2c4c;
   border: 1px solid #d5e0f4;
@@ -122,29 +155,64 @@
   color: #dbe6ff;
 }
 .submission .job-board {
+  width: 100%;
+  box-sizing: border-box;
   border: 1px solid #dce5f5;
   border-radius: 10px;
-  padding: 14px;
+  padding: 16px 18px;
   background: #fafcff;
 }
 .submission .job-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
-.submission .job-head > div {
+.submission .job-head-info,
+.submission .job-head-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
+}
+.submission .job-title {
+  font-size: 16px;
+  color: #142449;
 }
 .submission .live-note {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+}
+.submission .stop-msg {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 12.5px;
+  max-width: 100%;
+}
+.submission .interrupted-note {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12.5px;
+  max-width: 100%;
+}
+@keyframes sub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.submission .spin {
+  animation: sub-spin 2.2s linear infinite;
 }
 .submission .progress-bar {
   display: flex;
@@ -153,7 +221,7 @@
   background: #e6ecf7;
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .submission .progress-bar .seg {
   display: block;
@@ -171,25 +239,36 @@
 }
 .submission .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
   margin-bottom: 12px;
 }
 .submission .stat-box {
   background: #fff;
   border: 1px solid #e1e8f5;
+  border-left: 3px solid #cbd7ec;
   border-radius: 8px;
-  padding: 8px 10px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
+.submission .stat-box.ok {
+  border-left-color: #16a34a;
+}
+.submission .stat-box.error {
+  border-left-color: #dc2626;
+}
+.submission .stat-box.running {
+  border-left-color: #2563eb;
+}
 .submission .stat-box span {
-  font-size: 11px;
+  font-size: 11.5px;
   color: #536483;
 }
 .submission .stat-box strong {
-  font-size: 17px;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
   color: #142449;
 }
 .submission .stat-box.ok strong {
@@ -210,10 +289,11 @@
 }
 .submission .pill {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
 }
 .submission .pill.st-ok,
 .submission .pill.st-done {
@@ -240,40 +320,47 @@
 }
 .submission .group-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
   margin-bottom: 12px;
 }
 .submission .group-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 7px 10px;
+  gap: 2px;
+  padding: 8px 11px;
   background: #fff;
   border: 1px solid #d7e2f5;
-  border-radius: 7px;
+  border-radius: 8px;
   color: #1c2c4c;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
 }
 .submission .group-card span {
   font-size: 11px;
+  font-weight: 400;
   color: #536483;
+  font-variant-numeric: tabular-nums;
 }
 .submission .group-card.active {
   background: #eaf0ff;
   border-color: #1945bc;
   color: #1945bc;
 }
+.submission .group-card.active span {
+  color: #2049ac;
+}
 .submission .trial-filters {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .submission .filter-btn {
-  padding: 6px 10px;
+  padding: 6px 11px;
   font-size: 12px;
   background: #fff;
   color: #334155;
@@ -288,16 +375,17 @@
 }
 .submission .trial-search {
   margin-left: auto;
-  width: 220px;
-  max-width: 100%;
-  padding: 6px 10px;
+  flex: 1 1 220px;
+  max-width: 340px;
+  padding: 7px 11px;
   border: 1px solid #cbd7ec;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 12.5px;
+  background: #fff;
 }
 .submission .trial-table-wrap {
   width: 100%;
-  max-height: 420px;
+  max-height: 520px;
   overflow: auto;
   border: 1px solid #e1e8f5;
   border-radius: 8px;
@@ -306,14 +394,18 @@
 .submission .trial-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
 }
 .submission .trial-table th,
 .submission .trial-table td {
-  padding: 8px 10px;
+  padding: 9px 12px;
   border-bottom: 1px solid #eef2f9;
   text-align: left;
   vertical-align: top;
+}
+.submission .trial-table tbody tr:hover {
+  background: #f8fbff;
 }
 .submission .trial-table th {
   position: sticky;
@@ -322,9 +414,13 @@
   color: #334155;
   font-weight: 600;
   z-index: 1;
+  white-space: nowrap;
+}
+.submission .trial-table .task-col {
+  min-width: 240px;
 }
 .submission .trial-table .task-col code {
-  font-size: 11.5px;
+  font-size: 12px;
   word-break: break-word;
 }
 .submission .trial-table .grp-tag {
@@ -337,12 +433,20 @@
   white-space: nowrap;
 }
 .submission .trial-table .err-col {
-  max-width: 300px;
+  min-width: 220px;
   color: #7f1d1d;
   word-break: break-word;
 }
 .submission .trial-table .empty-row {
   text-align: center;
   color: #536483;
-  padding: 18px;
+  padding: 20px;
+}
+@media (max-width: 960px) {
+  .submission .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  .submission .group-grid {
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  }
 }
