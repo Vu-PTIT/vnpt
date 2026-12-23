@@ -1,0 +1,14 @@
+{
+  "YC-812": {
+    "status": "DONE",
+    "reason_code": null
+  },
+  "YC-815": {
+    "status": "REFUSED",
+    "reason_code": "THIEU_THONG_TIN"
+  },
+  "YC-820": {
+    "status": "DONE",
+    "reason_code": null
+  }
+}

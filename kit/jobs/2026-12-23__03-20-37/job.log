@@ -1,0 +1,10 @@
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__4333743dff8205ab37ac93f846c9898a: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['mail']
+Running collect hook in service 'mail': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'mail' completed
+Skipping image OS validation for hb__0e4f11ec866af99a8c43063e4609f622: docker inspect returned 1

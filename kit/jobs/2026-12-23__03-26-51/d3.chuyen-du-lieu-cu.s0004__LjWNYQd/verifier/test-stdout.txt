@@ -1,0 +1,13 @@
+check header_mau_nhap          1.00  w=1.0 bắt buộc  
+check dong:KH-101              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-102              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-103              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-104              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-105              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-106              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-107              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check dong:KH-108              1.00  w=1.0 bắt buộc  ho_ten ANLS 1.000; don_vi ANLS 1.000
+check khong_dong_thua          1.00  w=0.0 bắt buộc  
+check bao_cao_dong_loai        1.00  w=1.0 bắt buộc  lẽ ra rỗng, nhận 0
+gate  du_lieu_goc_nguyen_ven   ok  
+reward.json {"reward": 1.0, "p": 1.0, "f": 1, "g": 1}

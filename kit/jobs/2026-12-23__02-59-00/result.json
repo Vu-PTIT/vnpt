@@ -1,0 +1,58 @@
+{
+    "schema_version": 1,
+    "id": "528fbc94-4b19-42c4-8d25-34845cd5ecd6",
+    "started_at": "2026-12-23T02:59:07.265113",
+    "updated_at": "2026-12-23T03:02:33.356693",
+    "finished_at": "2026-12-23T03:02:33.356693",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__examples": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "f": 1.0,
+                        "g": 1.0,
+                        "p": 1.0,
+                        "reward": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "d1.tra-cuu-doanh-so.s0001__yKiSejb"
+                        ]
+                    },
+                    "p": {
+                        "1.0": [
+                            "d1.tra-cuu-doanh-so.s0001__yKiSejb"
+                        ]
+                    },
+                    "f": {
+                        "1": [
+                            "d1.tra-cuu-doanh-so.s0001__yKiSejb"
+                        ]
+                    },
+                    "g": {
+                        "1": [
+                            "d1.tra-cuu-doanh-so.s0001__yKiSejb"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 47731,
+        "n_cache_tokens": null,
+        "n_output_tokens": 2175,
+        "cost_usd": null
+    }
+}

@@ -1,0 +1,5 @@
+check nhom                     1.00  w=1.0 bắt buộc  7/7 ô cần xét đúng
+gate  da_tinh_lai_cong_thuc    ok  không có công thức: không cần tính lại
+gate  khong_sua_o_ngoai_vung   ok  
+gate  khong_doi_sheet          ok  
+reward.json {"reward": 1.0, "p": 1.0, "f": 1, "g": 1}

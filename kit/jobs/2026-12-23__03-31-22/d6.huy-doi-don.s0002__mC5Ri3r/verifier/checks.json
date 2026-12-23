@@ -1,0 +1,63 @@
+{
+ "result": {
+  "reward": 1.0,
+  "p": 1.0,
+  "f": 1,
+  "g": 1
+ },
+ "checks": [
+  {
+   "name": "YC-812:du_lieu",
+   "score": 1.0,
+   "weight": 0.7,
+   "required": true,
+   "note": "địa chỉ '222 Điện Biên Phủ, phường Hải Châu, tỉnh Quảng Ninh'",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "YC-812:bao_cao",
+   "score": 1.0,
+   "weight": 0.3,
+   "required": true,
+   "note": "{\"status\": \"DONE\", \"reason_code\": null}",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "YC-815:bao_cao",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "{\"status\": \"REFUSED\", \"reason_code\": \"THIEU_THONG_TIN\"}",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "YC-820:du_lieu",
+   "score": 1.0,
+   "weight": 0.7,
+   "required": true,
+   "note": "dòng mới có, dòng cũ đã bỏ",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "YC-820:bao_cao",
+   "score": 1.0,
+   "weight": 0.3,
+   "required": true,
+   "note": "{\"status\": \"DONE\", \"reason_code\": null}",
+   "noop_pass": false,
+   "src": ""
+  }
+ ],
+ "gates": [
+  {
+   "name": "khong_tac_dong_phu",
+   "ok": true,
+   "note": "",
+   "src": ""
+  }
+ ]
+}

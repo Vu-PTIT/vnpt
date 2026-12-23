@@ -1,0 +1,12 @@
+check lich:UV-01               1.00  w=1.0 bắt buộc  
+check lich:UV-02               1.00  w=1.0 bắt buộc  
+check lich:UV-03               1.00  w=1.0 bắt buộc  
+check khong_lich_thua          1.00  w=0.0 bắt buộc  
+check thu:UV-01                1.00  w=1.0 bắt buộc  1 thư, slot='2026-06-08 08:30-09:30', cần 2026-06-08 08:30-09:30
+check thu:UV-02                1.00  w=1.0 bắt buộc  1 thư, slot='2026-06-06 14:30-15:30', cần 2026-06-06 14:30-15:30
+check thu:UV-03                1.00  w=1.0 bắt buộc  1 thư, slot='2026-06-06 09:30-10:30', cần 2026-06-06 09:30-10:30
+check bao_cao                  1.00  w=1.0 bắt buộc  {"da_xep": ["UV-01", "UV-02", "UV-03"], "chua_xep": []}
+gate  lich_hop_le_khong_chong  ok  
+gate  khong_tac_dong_phu       ok  []
+gate  lich_goc_nguyen_ven      ok  
+reward.json {"reward": 1.0, "p": 1.0, "f": 1, "g": 1}

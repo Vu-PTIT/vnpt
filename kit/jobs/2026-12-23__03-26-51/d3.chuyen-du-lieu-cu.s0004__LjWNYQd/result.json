@@ -1,0 +1,130 @@
+{
+    "schema_version": 1,
+    "id": "e203aae1-c4b1-44eb-84e1-22014f38dd42",
+    "task_name": "btc/d3.chuyen-du-lieu-cu.s0004",
+    "trial_name": "d3.chuyen-du-lieu-cu.s0004__LjWNYQd",
+    "trial_uri": "file:///mnt/c/Users/Admin/OneDrive/Documents/Code/vnpt/kit/jobs/2026-12-23__03-26-51/d3.chuyen-du-lieu-cu.s0004__LjWNYQd",
+    "task_id": {
+        "path": "/mnt/c/Users/Admin/OneDrive/Documents/Code/vnpt/kit/tasks/examples/d3.chuyen-du-lieu-cu.s0004"
+    },
+    "source": "examples",
+    "task_checksum": "64137ba7e67b6ece4790face6d6d0b4c42fd25791de3e19fced177d0c4806f59",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/mnt/c/Users/Admin/OneDrive/Documents/Code/vnpt/kit/tasks/examples/d3.chuyen-du-lieu-cu.s0004",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "examples"
+        },
+        "trial_name": "d3.chuyen-du-lieu-cu.s0004__LjWNYQd",
+        "trials_dir": "/mnt/c/Users/Admin/OneDrive/Documents/Code/vnpt/kit/jobs/2026-12-23__03-26-51",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "agent:TeamAgent",
+            "import_path": null,
+            "model_name": "openai/vnptai-hackathon-2026/v-swift",
+            "base_url": "https://api.genai.vnpt.vn/llm/v1",
+            "model_api_key_name": "VNPTAI_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "0a78b1bd-b2c8-4ecc-b576-be815ac93faf",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "vnpt-team",
+        "version": "0.2.0",
+        "model_info": {
+            "name": "vnptai-hackathon-2026/v-swift",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 99416,
+        "n_cache_tokens": null,
+        "n_output_tokens": 4960,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0,
+            "p": 1.0,
+            "f": 1,
+            "g": 1
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-22T20:27:00.732002Z",
+    "finished_at": "2026-12-22T20:29:20.588495Z",
+    "environment_setup": {
+        "started_at": "2026-12-22T20:27:00.924090Z",
+        "finished_at": "2026-12-22T20:27:08.880601Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-22T20:27:08.880647Z",
+        "finished_at": "2026-12-22T20:27:08.882445Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-22T20:27:08.882657Z",
+        "finished_at": "2026-12-22T20:28:43.872465Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-22T20:28:55.535888Z",
+        "finished_at": "2026-12-22T20:29:20.588433Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

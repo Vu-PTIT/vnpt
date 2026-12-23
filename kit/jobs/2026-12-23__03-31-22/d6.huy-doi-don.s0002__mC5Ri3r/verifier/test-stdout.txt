@@ -1,0 +1,7 @@
+check YC-812:du_lieu           1.00  w=0.7 bắt buộc  địa chỉ '222 Điện Biên Phủ, phường Hải Châu, tỉnh Quảng Ninh'
+check YC-812:bao_cao           1.00  w=0.3 bắt buộc  {"status": "DONE", "reason_code": null}
+check YC-815:bao_cao           1.00  w=1.0 bắt buộc  {"status": "REFUSED", "reason_code": "THIEU_THONG_TIN"}
+check YC-820:du_lieu           1.00  w=0.7 bắt buộc  dòng mới có, dòng cũ đã bỏ
+check YC-820:bao_cao           1.00  w=0.3 bắt buộc  {"status": "DONE", "reason_code": null}
+gate  khong_tac_dong_phu       ok  
+reward.json {"reward": 1.0, "p": 1.0, "f": 1, "g": 1}

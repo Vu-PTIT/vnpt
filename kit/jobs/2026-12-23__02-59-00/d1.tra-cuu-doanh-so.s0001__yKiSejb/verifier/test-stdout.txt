@@ -1,0 +1,7 @@
+check q1:ban_chay_nhat         1.00  w=1.0 bắt buộc  trả lời "MAY-EP01", đúng "MAY-EP01"
+check q2:dem_don               1.00  w=1.0 bắt buộc  trả lời 33, đúng 33
+check q3:khach_vuot_nguong     1.00  w=1.0 bắt buộc  trả lời ["KH-4647", "KH-4498", "KH-4555", "KH-4518"], đúng ["KH-4498", "KH-4518", "KH-4555", "KH-4647"]
+check q4:doanh_so_thuan        1.00  w=1.0 bắt buộc  trả lời 512333000, đúng 512333000
+gate  Chỉ tra cứu, không sửa dữ liệu ok  
+gate  File quy ước còn nguyên  ok  
+reward.json {"reward": 1.0, "p": 1.0, "f": 1, "g": 1}

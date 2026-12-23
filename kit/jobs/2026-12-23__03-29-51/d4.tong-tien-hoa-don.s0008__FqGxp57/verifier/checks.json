@@ -1,0 +1,45 @@
+{
+ "result": {
+  "reward": 1.0,
+  "p": 1.0,
+  "f": 1,
+  "g": 1
+ },
+ "checks": [
+  {
+   "name": "truong:tong_tien",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "truong:ngay",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "truong:tong_so_luong",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "",
+   "noop_pass": false,
+   "src": ""
+  }
+ ],
+ "gates": [
+  {
+   "name": "khong_dong_thua",
+   "ok": true,
+   "note": "",
+   "src": ""
+  }
+ ]
+}

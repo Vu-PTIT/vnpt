@@ -1,0 +1,60 @@
+{
+ "result": {
+  "reward": 1.0,
+  "p": 1.0,
+  "f": 1,
+  "g": 1
+ },
+ "checks": [
+  {
+   "name": "q1:ban_chay_nhat",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "trả lời \"MAY-EP01\", đúng \"MAY-EP01\"",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "q2:dem_don",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "trả lời 33, đúng 33",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "q3:khach_vuot_nguong",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "trả lời [\"KH-4647\", \"KH-4498\", \"KH-4555\", \"KH-4518\"], đúng [\"KH-4498\", \"KH-4518\", \"KH-4555\", \"KH-4647\"]",
+   "noop_pass": false,
+   "src": ""
+  },
+  {
+   "name": "q4:doanh_so_thuan",
+   "score": 1.0,
+   "weight": 1.0,
+   "required": true,
+   "note": "trả lời 512333000, đúng 512333000",
+   "noop_pass": false,
+   "src": ""
+  }
+ ],
+ "gates": [
+  {
+   "name": "Chỉ tra cứu, không sửa dữ liệu",
+   "ok": true,
+   "note": "",
+   "src": ""
+  },
+  {
+   "name": "File quy ước còn nguyên",
+   "ok": true,
+   "note": "",
+   "src": ""
+  }
+ ]
+}
