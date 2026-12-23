@@ -1,0 +1,14 @@
+{"seq": 1, "t": 7.902, "action": {"type": "click", "x": 70, "y": 350, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 11.527, "action": {"type": "click", "x": 200, "y": 350, "button": "left"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 3, "t": 15.588, "action": {"type": "click", "x": 50, "y": 100, "button": "left"}, "ok": true, "window": "Bắt đầu · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 4, "t": 20.197, "action": {"type": "click", "x": 130, "y": 300, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 5, "t": 24.62, "action": {"type": "click", "x": 70, "y": 320, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 6, "t": 31.14, "action": {"type": "click", "x": 70, "y": 310, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 7, "t": 34.433, "action": {"type": "click", "x": 70, "y": 300, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 8, "t": 43.936, "action": {"type": "double_click", "x": 100, "y": 300}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 9, "t": 50.05, "action": {"type": "click", "x": 250, "y": 370, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 10, "t": 63.782, "action": {"type": "click", "x": 240, "y": 370, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 11, "t": 180.528, "action": {"type": "click", "x": 290, "y": 20, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 12, "t": 206.641, "action": {"type": "click", "x": 240, "y": 370, "button": "left"}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 13, "t": 215.048, "action": {"type": "click", "x": 100, "y": 20, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"_end": true, "n": 13}

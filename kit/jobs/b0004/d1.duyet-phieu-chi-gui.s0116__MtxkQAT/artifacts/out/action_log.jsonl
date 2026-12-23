@@ -1,0 +1,32 @@
+{"seq": 1, "t": 2.253, "action": {"type": "click", "x": 60, "y": 270, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 2, "t": 5.458, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 3, "t": 9.839, "action": {"type": "click", "x": 240, "y": 380, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4525 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 4, "t": 12.684, "action": {"type": "click", "x": 40, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4525 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 5, "t": 14.98, "action": {"type": "click", "x": 50, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4525 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 6, "t": 19.181, "action": {"type": "click", "x": 30, "y": 100, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4525 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 7, "t": 21.495, "action": {"type": "click", "x": 30, "y": 130, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 8, "t": 23.995, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 9, "t": 24.764, "action": {"type": "click", "x": 240, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 10, "t": 109.406, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 11, "t": 110.178, "action": {"type": "click", "x": 240, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 12, "t": 112.706, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 13, "t": 113.478, "action": {"type": "click", "x": 260, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 14, "t": 119.116, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 15, "t": 119.886, "action": {"type": "click", "x": 280, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 16, "t": 189.464, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 17, "t": 190.234, "action": {"type": "click", "x": 200, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 18, "t": 194.241, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 19, "t": 195.014, "action": {"type": "click", "x": 180, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 20, "t": 200.307, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 21, "t": 201.079, "action": {"type": "click", "x": 250, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 22, "t": 203.815, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 23, "t": 204.584, "action": {"type": "click", "x": 240, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 24, "t": 227.218, "action": {"type": "click", "x": 100, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 25, "t": 227.766, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 26, "t": 233.655, "action": {"type": "click", "x": 100, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 27, "t": 234.195, "action": {"type": "type", "text": "Phòng Kế toán"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 28, "t": 247.056, "action": {"type": "click", "x": 150, "y": 260, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 29, "t": 271.357, "action": {"type": "click", "x": 70, "y": 423, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 30, "t": 291.744, "action": {"type": "click", "x": 70, "y": 300, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 31, "t": 292.765, "action": {"type": "click", "x": 70, "y": 443, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"_end": true, "n": 31}

@@ -150,3 +150,32 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
 
     def test_verify_command_size(self):
         self.assertLess(len(CHECK),30000)
+
+    async def test_gui_act_and_meta_grid(self):
+        from harness.tools.gui import gui_act, validate_actions
+        cleaned, mark = validate_actions([{"type":"click","x":120,"y":340},{"type":"type","text":"Xin chào"}])
+        self.assertEqual(mark, (120, 340))
+        self.assertEqual(len(cleaned), 2)
+        with self.assertRaises(ValueError):
+            validate_actions([{"type":"click","x":1300,"y":10}])
+        self.env.exec.side_effect=[result("1.click=ok"), result("META:1280x800\nYQ==")]
+        out = await gui_act(self.env, [{"type":"click","x":120,"y":340}])
+        self.assertIsInstance(out, list)
+        self.assertIn("1280x800", out[1]["text"])
+        self.assertIn("(120,340)", out[1]["text"])
+        self.assertEqual(out[-1]["type"], "image_url")
+        # Also verify gui_act clears unsaved_form / needs_screen in solve()
+        self.env.exec.side_effect=[result("META:1280x800\nYQ=="), result("1.click=ok"), result("META:1280x800\nYg==")]
+        trace = await self.run_plan([("gui_act", {"actions":[{"type":"click","x":150,"y":760}]}), None],
+                                    "mặt hàng nhận thiếu DISPLAY=:99")
+        self.assertEqual(trace[-1]["verification"], "visual_review")
+        self.assertEqual(trace[0]["tools"][0]["outcome"], "image")
+
+    def test_sitekit_download_and_spa_scripts(self):
+        from harness.tools.site import SITE
+        scope = {"ORIGIN": "http://shop.local:8080"}
+        exec(SITE, scope)
+        data = scope["inspect_page"]("http://shop.local:8080/", '<script src="/static/app.js"></script><script src="https://evil.test/x.js"></script>')
+        self.assertEqual(data["scripts"], ["/static/app.js"])
+        self.assertIn("download", scope)
+        self.assertIn("get_bytes", scope)

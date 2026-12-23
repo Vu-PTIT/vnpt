@@ -1,0 +1,8 @@
+Skipping image OS validation for hb__af8b2a0a41c95acf63a857b8dae87417: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['erp']
+Running collect hook in service 'erp': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'erp' completed

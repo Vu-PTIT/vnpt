@@ -29,7 +29,7 @@ class Budget:
             if any(t["outcome"]=="error" for t in tools):
                 continue
             for t in tools:
-                if t["name"] in ("shell","gui_step") and t["outcome"] in ("image","ok"):
+                if t["name"] in ("shell","gui_step","gui_act","web_forms","read_tables") and t["outcome"] in ("image","ok"):
                     useful += 1
                     for call in item["message"].get("tool_calls",[]):
                         actions.add(call["function"]["arguments"])

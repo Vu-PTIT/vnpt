@@ -4,7 +4,7 @@ import json
 import math
 
 MODELS = {"v-swift","v-pro","v-flash"}
-TOOLS = {"shell","screen","gui_step","view_image","read_tables","sales_summary","view_pages","web_forms","x11_fill"}
+TOOLS = {"shell","screen","gui_step","gui_act","view_image","read_tables","sales_summary","view_pages","web_forms","x11_fill"}
 PHASES = {"inspect","execute","review","recover","finish"}
 
 

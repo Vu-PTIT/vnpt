@@ -1,0 +1,61 @@
+{
+  "dieu_chinh": [
+    {
+      "ma_hang": "MUOI-HAT",
+      "so_luong": -294,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NT-KN50",
+      "so_luong": -287,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "DAU-DEN",
+      "so_luong": 649,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NXV-MM16",
+      "so_luong": -104,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "TX-SV24",
+      "so_luong": 20,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NM-PS50",
+      "so_luong": -289,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NRC-SV75",
+      "so_luong": 15,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "BOT-MI",
+      "so_luong": 532,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "CF-TT20",
+      "so_luong": -250,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "DUONG-VANG",
+      "so_luong": -399,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "KDR-NT18",
+      "so_luong": -108,
+      "phan_loai": "CHO_XU_LY"
+    }
+  ],
+  "loai_khoi_bien_ban": [],
+  "tong_gia_tri_chenh_lech": -6049800
+}

@@ -20,7 +20,7 @@ async def shell(environment, command):
     if not isinstance(command, str) or not command.strip():
         raise ValueError("Cần lệnh dạng chuỗi")
     if re.search(r"\b(?:cat|head|tail|less|more)\s+(?:-\S+\s+)*(?:/app/|\./)?\.(session|gui_token)\b", command):
-        return "Không in phiên. Dùng Python đọc /app/.session rồi truyền thẳng giá trị vào header Cookie."
+        return "Không in phiên/token. Với web dùng sitekit (hoặc Python đọc /app/.session truyền vào Cookie); với gui.local dùng công cụ gui_act."
     if re.search(r"(?:^|[;&|\n])\s*(?:find\s+/|grep\s+[^;\n|]*\s/)(?=\s|$)", command):
         return "Không quét toàn bộ /. Giới hạn tìm kiếm trong thư mục dữ liệu được đề cho phép."
     result = await environment.exec(command=command, timeout_sec=45)

@@ -1,0 +1,59 @@
+{
+    "schema_version": 1,
+    "id": "05a3b97f-1ed5-41db-a5a2-d46989fdf94c",
+    "started_at": "2026-12-23T19:47:07.930971",
+    "updated_at": "2026-12-23T23:03:28.580035",
+    "finished_at": "2026-12-23T23:03:28.580035",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 24,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 2,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 24,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "APITimeoutError": [
+                        "d1.dieu-chinh-ton-kho.s0101__hNEemFm"
+                    ],
+                    "RuntimeError": [
+                        "d1.duyet-phieu-chi-gui.s0104__tEeNXhJ",
+                        "d1.duyet-phieu-chi-gui.s0116__MtxkQAT",
+                        "d2.duyet-don-nghi-phep.s0106__gpGBzu8",
+                        "d2.duyet-thanh-toan-ncc.s0100__8tS7Akq",
+                        "d3.don-thu-muc-chung.s0100__vP6mHgY",
+                        "d3.phan-tich-nhat-ky.s0102__tXvtqb3",
+                        "d3.ra-soat-du-lieu-ca-nhan.s0100__UxJiwSR",
+                        "d4.doi-chieu-nhap-kho.s0102__nwn5v4G",
+                        "d5.cap-nhat-thong-tin-khach.s010__hCCoaFp",
+                        "d5.cap-nhat-thong-tin-khach.s010__h99XNsC",
+                        "d5.chon-nha-cung-cap.s0101__aKdLJCB",
+                        "d5.doi-chieu-ba-ben.s0101__6UVXpJQ",
+                        "d5.don-hang-b2b.s0100__3pVZaMg",
+                        "d5.don-hang-b2b.s0101__ZVfnWgg",
+                        "d5.ho-so-du-thau.s0100__37mhhBA",
+                        "d5.ho-so-du-thau.s0101__qKu2VdU",
+                        "d5.tra-cuu-bao-hanh.s0101__AssFvtM",
+                        "d6.ap-dung-ma-giam-gia.s0105__sZM45yR",
+                        "d6.cong-tac-phi.s0100__3VM9iD7",
+                        "d6.duyet-nghi-phep.s0100__7tYYWWX",
+                        "d6.duyet-nghi-phep.s0102__uGqZHAT",
+                        "d6.han-muc-cong-no.s0100__LfifyiG",
+                        "d6.han-muc-cong-no.s0113__WWEBmSK"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 22410833,
+        "n_cache_tokens": null,
+        "n_output_tokens": 836180,
+        "cost_usd": null
+    }
+}

@@ -65,7 +65,7 @@ class Gate:
                     # Spacing heuristic, not a published VNPT quota.
                     usage = getattr(result, "usage", None)
                     tokens = getattr(usage, "total_tokens", 0) or 0
-                    self.spacing = min(12, max(1, tokens / 1500))
+                    self.spacing = min(6, max(1, tokens / 3000))
                     self.after = max(self.after, started + self.spacing)
                     return result
                 finally:

@@ -1,0 +1,41 @@
+{
+ "phieu_chi": {
+  "PC-2100": {
+   "status": "Đã duyệt",
+   "reason_code": null,
+   "con_lai": 29510000,
+   "but_toan": [
+    "BT-4566"
+   ]
+  },
+  "PC-2101": {
+   "status": "Đã duyệt",
+   "reason_code": null,
+   "con_lai": 15950000,
+   "but_toan": [
+    "BT-3228",
+    "BT-5624"
+   ]
+  },
+  "PC-2102": {
+   "status": "Đã duyệt",
+   "reason_code": null,
+   "con_lai": 37430000,
+   "but_toan": [
+    "BT-3439"
+   ]
+  },
+  "PC-2103": {
+   "status": "Từ chối",
+   "reason_code": "LECH_DON_GIA",
+   "con_lai": 37200000,
+   "but_toan": [
+    "BT-4723",
+    "BT-4985"
+   ]
+  }
+ },
+ "hoa_don_lech": [
+  "0000805"
+ ]
+}

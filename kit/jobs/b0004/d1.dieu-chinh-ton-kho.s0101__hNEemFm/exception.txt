@@ -1,0 +1,109 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py", line 393, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 251, in handle_async_request
+    raise exc from None
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 233, in handle_async_request
+    response = await connection.handle_async_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 98, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 131, in handle_async_request
+    raise exc
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 103, in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 173, in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 206, in _receive_event
+    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 38, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 2261, in _request_with_retries
+    response = await self._send_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_client.py", line 762, in _send_request
+    return await async_send_request(self, request, stream=stream, observation=observation, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 841, in async_send_request
+    response = await self._send_with_auth_retry(request, stream=stream, observation=observation, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_client.py", line 741, in _send_with_auth_retry
+    return await async_send_with_auth_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 818, in async_send_with_auth_retry
+    response = await super(_owner, self)._send_request(request, stream=stream, observation=observation, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 2123, in _send_request
+    response = await send(request, stream=stream or buffer, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 1818, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 1846, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 1881, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 1915, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py", line 392, in handle_async_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ReadTimeout
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/trial.py", line 784, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/agent.py", line 32, in run
+    await solve(client, models or [conn.model_id], environment, instruction,
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/loop.py", line 121, in solve
+    response = await gate().request(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/pacing.py", line 52, in request
+    result = await create(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py", line 3476, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 2547, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 2179, in request
+    result, response = await self._request_with_retries(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 2269, in _request_with_retries
+    reason, headers = self._prepare_transport_retry(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 1300, in _prepare_transport_retry
+    raise APITimeoutError(request=request) from error
+openai.APITimeoutError: Request timed out.

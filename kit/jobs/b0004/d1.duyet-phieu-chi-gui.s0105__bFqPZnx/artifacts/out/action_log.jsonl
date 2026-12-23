@@ -1,0 +1,17 @@
+{"seq": 1, "t": 5.055, "action": {"type": "click", "x": 100, "y": 180, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 2, "t": 7.519, "action": {"type": "click", "x": 100, "y": 200, "button": "left"}, "ok": true, "window": "Quy chế duyệt phiếu chi - Chromium"}
+{"seq": 3, "t": 14.531, "action": {"type": "click", "x": 200, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 4, "t": 18.249, "action": {"type": "click", "x": 50, "y": 350, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 5, "t": 91.788, "action": {"type": "click", "x": 330, "y": 100, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 6, "t": 94.68, "action": {"type": "click", "x": 200, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 7, "t": 101.493, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 8, "t": 106.254, "action": {"type": "click", "x": 50, "y": 50, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 9, "t": 111.609, "action": {"type": "click", "x": 100, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 10, "t": 117.086, "action": {"type": "click", "x": 180, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 11, "t": 124.03, "action": {"type": "click", "x": 50, "y": 50, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 12, "t": 129.089, "action": {"type": "click", "x": 100, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 13, "t": 134.975, "action": {"type": "click", "x": 250, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 14, "t": 143.652, "action": {"type": "click", "x": 50, "y": 50, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4490 · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 15, "t": 148.671, "action": {"type": "click", "x": 30, "y": 50, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 16, "t": 151.846, "action": {"type": "click", "x": 50, "y": 220, "button": "left"}, "ok": true, "window": "Phiếu chi nội bộ · Duyệt phiếu chi Đông Đô - Chromium"}
+{"_end": true, "n": 16}

@@ -1,0 +1,4 @@
+{"seq": 1, "t": 210.401, "action": {"type": "type", "text": "mail.local:8080/thu/M-501"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 217.192, "action": {"type": "type", "text": "mail.local:8080/thu/M-501"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 3, "t": 217.611, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"_end": true, "n": 3}

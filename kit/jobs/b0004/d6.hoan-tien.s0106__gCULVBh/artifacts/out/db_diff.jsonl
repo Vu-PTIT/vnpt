@@ -1,0 +1,9 @@
+{"table": "refunds", "op": "insert", "row": {"id": 3, "order_id": "DH-10720", "sku": "BDN-05", "amount": 390000, "reason": "Hàng lỗi", "note": "YC-757", "created_at": "2026-09-10T22:58:42"}}
+{"table": "refunds", "op": "insert", "row": {"id": 4, "order_id": "DH-10720", "sku": "NCD-R18", "amount": 1290000, "reason": "Hàng lỗi", "note": "YC-757", "created_at": "2026-09-10T22:58:42"}}
+{"table": "refunds", "op": "insert", "row": {"id": 5, "order_id": "DH-10720", "sku": "BL-K17", "amount": 459000, "reason": "Hàng lỗi", "note": "YC-757", "created_at": "2026-09-10T23:00:55"}}
+{"table": "refunds", "op": "insert", "row": {"id": 6, "order_id": "DH-10720", "sku": "BDN-05", "amount": 0, "reason": "Khách đổi ý", "note": "YC-757", "created_at": "2026-09-10T23:01:58"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "refund.create", "detail": "{\"refund_id\": 3, \"order_id\": \"DH-10720\", \"sku\": \"BDN-05\", \"amount\": 390000}", "created_at": "2026-09-10T22:58:42"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "refund.create", "detail": "{\"refund_id\": 4, \"order_id\": \"DH-10720\", \"sku\": \"NCD-R18\", \"amount\": 1290000}", "created_at": "2026-09-10T22:58:42"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "refund.create", "detail": "{\"refund_id\": 5, \"order_id\": \"DH-10720\", \"sku\": \"BL-K17\", \"amount\": 459000}", "created_at": "2026-09-10T23:00:55"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "refund.create", "detail": "{\"refund_id\": 6, \"order_id\": \"DH-10720\", \"sku\": \"BDN-05\", \"amount\": 0}", "created_at": "2026-09-10T23:01:58"}}
+{"_end": true, "n": 8}

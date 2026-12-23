@@ -1,0 +1,7 @@
+{"table": "refunds", "op": "insert", "row": {"id": 2, "order_id": "DH-10965", "sku": "MEP-J8", "amount": 2690000, "reason": "Hàng lỗi", "note": "YC-937", "created_at": "2026-09-05T22:57:17"}}
+{"table": "refunds", "op": "insert", "row": {"id": 3, "order_id": "DH-10965", "sku": "BD-T22", "amount": 1150000, "reason": "Hàng lỗi", "note": "YC-937", "created_at": "2026-09-05T22:57:17"}}
+{"table": "refunds", "op": "insert", "row": {"id": 4, "order_id": "DH-10965", "sku": "KN-02", "amount": 250000, "reason": "Hàng lỗi", "note": "YC-937", "created_at": "2026-09-05T22:57:17"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "refund.create", "detail": "{\"refund_id\": 2, \"order_id\": \"DH-10965\", \"sku\": \"MEP-J8\", \"amount\": 2690000}", "created_at": "2026-09-05T22:57:17"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "refund.create", "detail": "{\"refund_id\": 3, \"order_id\": \"DH-10965\", \"sku\": \"BD-T22\", \"amount\": 1150000}", "created_at": "2026-09-05T22:57:17"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "refund.create", "detail": "{\"refund_id\": 4, \"order_id\": \"DH-10965\", \"sku\": \"KN-02\", \"amount\": 250000}", "created_at": "2026-09-05T22:57:17"}}
+{"_end": true, "n": 6}

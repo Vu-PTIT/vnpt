@@ -1,0 +1,24 @@
+{"seq": 1, "t": 3.832, "action": {"type": "click", "x": 880, "y": 180, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 2, "t": 10.677, "action": {"type": "click", "x": 150, "y": 280, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 3, "t": 15.666, "action": {"type": "click", "x": 320, "y": 280, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 4, "t": 34.863, "action": {"type": "click", "x": 350, "y": 280, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 5, "t": 41.604, "action": {"type": "click", "x": 350, "y": 310, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 6, "t": 48.731, "action": {"type": "click", "x": 350, "y": 280, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 7, "t": 49.505, "action": {"type": "click", "x": 350, "y": 310, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 8, "t": 57.235, "action": {"type": "click", "x": 350, "y": 280, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 9, "t": 58.005, "action": {"type": "click", "x": 350, "y": 340, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 10, "t": 102.924, "action": {"type": "click", "x": 448, "y": 62, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 11, "t": 105.575, "action": {"type": "type", "text": "erp.local:8080/quy_che_ban_chiu.pdf"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 12, "t": 120.351, "action": {"type": "click", "x": 320, "y": 120, "button": "left"}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 13, "t": 130.966, "action": {"type": "click", "x": 200, "y": 360, "button": "left"}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 14, "t": 139.593, "action": {"type": "click", "x": 180, "y": 50, "button": "left"}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 15, "t": 147.12, "action": {"type": "click", "x": 180, "y": 50, "button": "left"}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 16, "t": 152.765, "action": {"type": "click", "x": 20, "y": 120, "button": "left"}, "ok": true, "window": "Không tìm thấy trang · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 17, "t": 161.751, "action": {"type": "click", "x": 20, "y": 50, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 18, "t": 168.817, "action": {"type": "click", "x": 150, "y": 260, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 19, "t": 174.701, "action": {"type": "click", "x": 220, "y": 260, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 20, "t": 184.35, "action": {"type": "click", "x": 150, "y": 260, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 21, "t": 193.295, "action": {"type": "click", "x": 120, "y": 260, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 22, "t": 200.21, "action": {"type": "click", "x": 120, "y": 230, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 23, "t": 208.606, "action": {"type": "click", "x": 180, "y": 230, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"_end": true, "n": 23}

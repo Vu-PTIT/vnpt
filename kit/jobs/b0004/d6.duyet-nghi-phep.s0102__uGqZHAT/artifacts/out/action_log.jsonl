@@ -1,0 +1,35 @@
+{"seq": 1, "t": 10.229, "action": {"type": "click", "x": 240, "y": 300, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 2, "t": 13.833, "action": {"type": "click", "x": 235, "y": 455, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 3, "t": 26.237, "action": {"type": "click", "x": 230, "y": 430, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 4, "t": 38.735, "action": {"type": "click", "x": 300, "y": 430, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6093 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 5, "t": 50.064, "action": {"type": "click", "x": 20, "y": 120, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6093 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 6, "t": 58.763, "action": {"type": "click", "x": 80, "y": 250, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6093 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 7, "t": 72.239, "action": {"type": "click", "x": 340, "y": 160, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6093 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 8, "t": 79.442, "action": {"type": "click", "x": 100, "y": 20, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6093 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 9, "t": 92.509, "action": {"type": "click", "x": 200, "y": 718, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 10, "t": 97.816, "action": {"type": "click", "x": 150, "y": 20, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 11, "t": 106.458, "action": {"type": "click", "x": 50, "y": 70, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 12, "t": 115.293, "action": {"type": "click", "x": 100, "y": 680, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 13, "t": 124.245, "action": {"type": "click", "x": 50, "y": 680, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 14, "t": 131.596, "action": {"type": "click", "x": 250, "y": 20, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 15, "t": 139.946, "action": {"type": "click", "x": 200, "y": 700, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6093 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 16, "t": 145.397, "action": {"type": "click", "x": 80, "y": 200, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 17, "t": 153.112, "action": {"type": "click", "x": 280, "y": 280, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 18, "t": 160.317, "action": {"type": "click", "x": 270, "y": 270, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 19, "t": 167.605, "action": {"type": "click", "x": 240, "y": 430, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 20, "t": 236.06, "action": {"type": "click", "x": 230, "y": 400, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 21, "t": 248.107, "action": {"type": "click", "x": 225, "y": 380, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 22, "t": 334.217, "action": {"type": "click", "x": 260, "y": 275, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 23, "t": 339.89, "action": {"type": "click", "x": 250, "y": 270, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 24, "t": 346.905, "action": {"type": "click", "x": 220, "y": 380, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 25, "t": 354.935, "action": {"type": "click", "x": 220, "y": 360, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 26, "t": 359.404, "action": {"type": "click", "x": 300, "y": 360, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6145 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 27, "t": 366.108, "action": {"type": "click", "x": 20, "y": 120, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6145 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 28, "t": 369.137, "action": {"type": "click", "x": 80, "y": 200, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 29, "t": 376.069, "action": {"type": "click", "x": 250, "y": 270, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 30, "t": 383.115, "action": {"type": "click", "x": 220, "y": 400, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 31, "t": 390.104, "action": {"type": "click", "x": 220, "y": 380, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 32, "t": 407.057, "action": {"type": "click", "x": 220, "y": 370, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 33, "t": 412.652, "action": {"type": "click", "x": 300, "y": 370, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6145 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 34, "t": 418.647, "action": {"type": "click", "x": 20, "y": 120, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6145 · Phần mềm nhân sự An Phát - Chromium"}
+{"_end": true, "n": 34}

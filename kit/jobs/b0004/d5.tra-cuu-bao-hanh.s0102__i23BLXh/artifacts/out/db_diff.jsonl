@@ -1,0 +1,7 @@
+{"table": "tickets", "op": "update", "row": {"id": "YC-701", "order_id": "DH-7100", "status": "Đã đóng", "created_on": "2026-07-13", "content": "Yêu cầu kiểm tra bảo hành thiết bị đơn DH-7100 (khách Công ty TNHH Minh Khang, thư M-701)."}, "old": {"id": "YC-701", "order_id": "DH-7100", "status": "Mở", "created_on": "2026-07-13", "content": "Yêu cầu kiểm tra bảo hành thiết bị đơn DH-7100 (khách Công ty TNHH Minh Khang, thư M-701)."}}
+{"table": "outbox", "op": "insert", "row": {"id": 1, "to_addr": "it@minhkhang.vn", "subject": "Re: Yêu cầu kiểm tra bảo hành - YC-701 / DH-7100", "body": "Trạng thái bảo hành: HET_HAN\nHạn bảo hành: 2026-01-17", "in_reply_to": "M-701", "sent_at": "2026-07-13T22:10:58"}}
+{"table": "outbox", "op": "insert", "row": {"id": 2, "to_addr": "it@minhkhang.vn", "subject": "Re: Yêu cầu kiểm tra bảo hành - YC-701 / DH-7100", "body": "Trạng thái bảo hành: CON_HAN\nHạn bảo hành: 2026-07-17", "in_reply_to": "M-701", "sent_at": "2026-07-13T22:13:52"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "mail.send", "detail": "{\"outbox_id\": 1, \"to\": \"it@minhkhang.vn\", \"in_reply_to\": \"M-701\"}", "created_at": "2026-07-13T22:10:58"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "ticket.close", "detail": "{\"ticket_id\": \"YC-701\"}", "created_at": "2026-07-13T22:11:06"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "mail.send", "detail": "{\"outbox_id\": 2, \"to\": \"it@minhkhang.vn\", \"in_reply_to\": \"M-701\"}", "created_at": "2026-07-13T22:13:52"}}
+{"_end": true, "n": 6}

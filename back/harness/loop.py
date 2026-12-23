@@ -70,13 +70,16 @@ async def solve(client, model, environment, instruction, logs_dir, limit=None, c
     groups_seen = {(folder.rstrip("/"),1)} if folder and visual else set()
     screen_only = False
     warned = False
-    budget = Budget(limit=BASE_STEPS if limit is None else limit, adaptive=desktop and limit is None)
+    budget = Budget(
+        limit=BASE_STEPS if limit is None else limit,
+        adaptive=(desktop or "/app/.session" in instruction or domain in ("d1", "d5", "d6")) and limit is None,
+    )
     while len(steps) < budget.limit:
         index = len(steps)
         elapsed = time.monotonic() - started
         # Use observed seconds/turn to start wrapping up before a slow batch runs out.
         if budget.extend(elapsed, steps):
-            history.append(dict(role="user",content="Còn đủ thời gian, có thể dùng tối đa 8 lượt GUI bổ sung nếu cần. Dừng ngay khi đã xác minh."))
+            history.append(dict(role="user",content="Còn đủ thời gian, được cấp thêm tối đa 8 lượt bổ sung. Ưu tiên hoàn thành và dừng ngay khi đã xác minh."))
         limit = budget.limit
         left, remaining = budget.estimate(elapsed, index)
         if left <= 20 and steps:
@@ -146,7 +149,7 @@ async def solve(client, model, environment, instruction, logs_dir, limit=None, c
                 raise RuntimeError("Model dừng bất thường")
             error = await verify(environment, paths, family, instruction) if index else "Chưa thực thi"
             if unsaved_form:
-                error = "x11_fill chỉ nhập dữ liệu. Kiểm tra ảnh, sửa nếu cần và dùng gui_step bấm Lưu đáp án một lần."
+                error = "x11_fill chỉ nhập dữ liệu. Kiểm tra ảnh, sửa nếu cần và dùng gui_act hoặc gui_step bấm Lưu đáp án một lần."
             elif needs_screen:
                 screen_only = True
                 error = 'Chỉ chụp screen({"capture":true}) để kiểm tra trạng thái. Không bấm lưu lại nếu đã lưu.'
@@ -203,7 +206,7 @@ async def solve(client, model, environment, instruction, logs_dir, limit=None, c
                 output = "Đã đọc ảnh nguồn này hai lần. Tổng hợp dữ liệu đã thấy ngay. Nếu thiếu chi tiết, dùng convert cắt vùng cần đọc vào /tmp rồi mở vùng đó."
             elif call.function.name not in available:
                 output = "Công cụ này không khả dụng cho bài này."
-            elif repeated and call.function.name in ("shell", "gui_step"):
+            elif repeated and call.function.name in ("shell", "gui_step", "gui_act"):
                 output = "Đã chặn lặp lệnh. Đọc lại trạng thái bằng cách khác trước khi thử tiếp."
             else:
                 try:
@@ -218,11 +221,11 @@ async def solve(client, model, environment, instruction, logs_dir, limit=None, c
             if desktop and domain == "d4" and not paths:
                 if call.function.name=="x11_fill" and not screen_only and form:
                     unsaved_form = True
-                elif call.function.name in ("shell","gui_step") and (isinstance(output,list) or output.startswith("exit=0\n")):
+                elif call.function.name in ("shell","gui_step","gui_act") and (isinstance(output,list) or output.startswith("exit=0\n")):
                     unsaved_form = False
-                if call.function.name == "shell" or (call.function.name == "gui_step" and not isinstance(output, list)):
+                if call.function.name == "shell" or (call.function.name in ("gui_step", "gui_act") and not isinstance(output, list)):
                     needs_screen = True
-                elif call.function.name in ("screen", "gui_step") and isinstance(output, list):
+                elif call.function.name in ("screen", "gui_step", "gui_act") and isinstance(output, list):
                     needs_screen = screen_only = False
             if isinstance(output, list):
                 visual = True

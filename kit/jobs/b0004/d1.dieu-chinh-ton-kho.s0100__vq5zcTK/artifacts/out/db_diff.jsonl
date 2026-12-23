@@ -1,0 +1,13 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "DA-AD50", "qty": 279}, "old": {"warehouse_id": "KHO-HK", "sku": "DA-AD50", "qty": 282}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "DAU-DEN", "qty": 690}, "old": {"warehouse_id": "KHO-HK", "sku": "DAU-DEN", "qty": 700}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "MUOI-HAT", "qty": 1170}, "old": {"warehouse_id": "KHO-HK", "sku": "MUOI-HAT", "qty": 1199}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê 30/11/2026", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê 30/11/2026", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê 30/11/2026", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "DAU-DEN", "qty": -10}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "MUOI-HAT", "qty": -29}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "DA-AD50", "qty": -3}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"DAU-DEN\", \"qty\": -10, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:54:32"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"MUOI-HAT\", \"qty\": -29, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:54:36"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"DA-AD50\", \"qty\": -3, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:54:36"}}
+{"_end": true, "n": 12}

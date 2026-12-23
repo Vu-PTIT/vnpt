@@ -31,6 +31,7 @@ class Page(Tables):
         self.url = url
         self.links = []
         self.forms = []
+        self.scripts = []
         self.form = self.select = self.anchor = None
         self.hidden = 0
 
@@ -39,6 +40,10 @@ class Page(Tables):
         a = dict(attrs)
         if tag in ("script","style","template"):
             self.hidden += 1
+            if tag == "script" and a.get("src"):
+                src = safe_link(self.url, a["src"])
+                if src and src not in self.scripts:
+                    self.scripts.append(src)
         if tag=="a" and a.get("href"):
             path = safe_link(self.url,a["href"])
             if path:
@@ -89,7 +94,10 @@ def inspect_page(url, text):
     parser=Page(url)
     parser.feed(text)
     parser.close()
-    return {"links":parser.links, "forms":parser.forms, "rows":parser.rows}
+    res = {"links":parser.links, "forms":parser.forms, "rows":parser.rows}
+    if parser.scripts:
+        res["scripts"] = parser.scripts
+    return res
 
 def address(path):
     url=urljoin(ORIGIN+"/",path)
@@ -97,6 +105,17 @@ def address(path):
     if parts.scheme!="http" or "http://"+parts.netloc!=ORIGIN:
         raise ValueError("URL ngoài hệ thống của đề")
     return url
+
+def get_bytes(path):
+    client = build_opener(NoRedirect)
+    cookie = Path("/app/.session").read_text().strip()
+    with client.open(Request(address(path), headers={"Cookie": cookie}), timeout=10) as response:
+        return response.read()
+
+def download(path, dest):
+    data = get_bytes(path)
+    Path(dest).write_bytes(data)
+    return len(data)
 
 def get(path):
     return fetch(address(path))
@@ -131,13 +150,15 @@ try:
         seen=set()
         for link in data["links"]:
             pattern=site.re.sub(r"\d+","#",link["href"])
-            if pattern in seen or len(seen)>=12:
+            if pattern in seen or len(seen)>=25:
                 continue
             seen.add(pattern)
             print(link["label"][:45],link["href"][:120])
         for form in data["forms"][:3]:
             print(form["method"],form["action"],[(f["name"],f["type"]) for f in form["fields"]][:20])
         if not data["forms"] and not data["links"] and not data["rows"]:
+            if data.get("scripts"):
+                print("Scripts SPA:", data["scripts"][:10])
             print("Trang không có bảng, link hoặc form tĩnh. Đọc HTML và script bằng get để xác định API thật.")
 except Exception as exc:
     print("Không đọc được trang",type(exc).__name__,getattr(exc,"code",""),"kiểm tra URL và phiên.")
@@ -165,8 +186,9 @@ async def web_forms(environment, url):
     if not re.fullmatch(r"/tmp/web_[a-z0-9_]+",folder):
         return "Không tìm thấy helper trong /tmp."
     prefix = "" if "Không đọc được trang" in text else "exit=0\n"
-    return (prefix+f"Trong Python: import sys; sys.path.insert(0,{folder!r}); from sitekit import get, inspect, all_rows\n"
-            "get('/đường_dẫn') trả HTML/JSON thô dạng str, inspect(path) trả dict links/forms/rows hoặc keys/count, "
+    return (prefix+f"Trong Python: import sys; sys.path.insert(0,{folder!r}); from sitekit import get, get_bytes, download, inspect, all_rows\n"
+            "get('/đường_dẫn') trả HTML/JSON thô dạng str, get_bytes(path)/download(path,'/tmp/tep.pdf') tải tệp nhị phân (PDF/XML/ảnh), "
+            "inspect(path) trả dict links/forms/rows hoặc keys/count, "
             "all_rows(path) đọc trang/nextOffset. Các hàm này chỉ GET, tự dùng phiên. Khi đề cho phép ghi, "
             "from sitekit import post_once; post_once(path,fields,key,as_json=False) trả (status,body hoặc Location), "
             "không theo redirect. Dùng key cố định cho một nghiệp vụ (ví dụ mail/mã_thư hoặc refund/đơn/SKU). "
