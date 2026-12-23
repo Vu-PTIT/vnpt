@@ -1,4 +1,4 @@
-"""One request at a time per Harbor event loop. Respect shared cooldowns."""
+"""Bound concurrent calls and space starts per Harbor event loop."""
 import asyncio
 import random
 import time
@@ -30,21 +30,34 @@ class Gate:
     def __init__(self):
         self.lock = asyncio.Lock()
         self.after = 0
+        self.slots = asyncio.Semaphore(2)
+        self.spacing = 2.0
 
-    async def request(self, create, events, **kwargs):
-        async with self.lock:
-            for attempt in range(3):
-                await asyncio.sleep(max(0, self.after - time.monotonic()))
+    async def request(self, create, events, *, timing=None, **kwargs):
+        for attempt in range(3):
+            queued = time.monotonic()
+            async with self.slots:
+                async with self.lock:
+                    # A concurrent response can extend the cooldown while we wait.
+                    until = self.after
+                    await asyncio.sleep(max(0, until - time.monotonic()))
+                    while self.after > until:
+                        until = self.after
+                        await asyncio.sleep(max(0, until - time.monotonic()))
+                    started = time.monotonic()
+                    self.after = started + self.spacing
+                if timing is not None:
+                    timing["queue_s"] = round(timing.get("queue_s", 0) + started - queued, 3)
                 try:
                     result = await create(**kwargs)
                 except (APIConnectionError, InternalServerError) as exc:
                     if attempt == 2 or (isinstance(exc, InternalServerError)
                                         and exc.status_code not in (502, 503, 504)):
                         raise
-                    self.after = time.monotonic() + 3 * (attempt + 1) + random.random()
+                    self.after = max(self.after, time.monotonic() + 3 * (attempt + 1) + random.random())
                 except RateLimitError as exc:
                     wait = delay(exc.response.headers, attempt)
-                    self.after = time.monotonic() + wait
+                    self.after = max(self.after, time.monotonic() + wait)
                     events.append({"status": 429, "delay": round(wait, 2)})
                     if attempt == 2 or wait > 90 or exc.code == "insufficient_quota":
                         raise
@@ -52,8 +65,12 @@ class Gate:
                     # Spacing heuristic, not a published VNPT quota.
                     usage = getattr(result, "usage", None)
                     tokens = getattr(usage, "total_tokens", 0) or 0
-                    self.after = time.monotonic() + min(12, max(1, tokens / 1500))
+                    self.spacing = min(12, max(1, tokens / 1500))
+                    self.after = max(self.after, started + self.spacing)
                     return result
+                finally:
+                    if timing is not None:
+                        timing["api_s"] = round(timing.get("api_s", 0) + time.monotonic() - started, 3)
 
 
 def gate():

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { PackageCheck, RefreshCw, Square } from "lucide-react";
 import "./submission.css";
+import { BatchSignals, StepTrace, type Diagnosis } from "./Diagnostics";
 
 type Counts = {
   total: number;
@@ -21,7 +22,7 @@ type JobSummary = {
 
 type GroupStats = Counts & { avg_reward: number | null };
 
-type TrialItem = {
+type TrialItem = Diagnosis & {
   task: string;
   group: string;
   trial: string;
@@ -35,8 +36,10 @@ type TrialItem = {
   failed_gates?: string[];
   failed_checks?: string[];
   step_limit?: boolean;
+  time_limit?: boolean;
   tokens?: number;
   models?: string[];
+  model_calls?: Record<string, number>;
   has_trajectory: boolean;
   duration_s: number | null;
   agent: string;
@@ -57,6 +60,7 @@ type JobDetail = {
   exceptions: Record<string, number>;
   groups: Record<string, GroupStats>;
   trials: TrialItem[];
+  model_calls?: Record<string, number>;
 };
 
 type State = {
@@ -111,6 +115,10 @@ export default function Submission() {
     "all",
   );
   const [groupFilter, setGroupFilter] = useState("all");
+  const [signal, setSignal] = useState("");
+  useEffect(() => {
+    setSignal("");
+  }, [selectedJob]);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -214,7 +222,9 @@ export default function Submission() {
   }
 
   async function stopRun(targetBatch?: string) {
-    const canStop = Boolean(info?.active || (detail && detail.counts.running > 0));
+    const canStop = Boolean(
+      info?.active || (detail && detail.counts.running > 0),
+    );
     if (!canStop || stopping || info?.stopping) return;
     const name = targetBatch || info?.batch || detail?.name || "";
     if (
@@ -239,7 +249,9 @@ export default function Submission() {
         setStopMsg(data.error || "Không dừng được lượt đang chạy.");
       } else {
         setInfo(data);
-        setStopMsg("Đã gửi tín hiệu dừng. Chờ vài giây để tiến trình thoát hẳn.");
+        setStopMsg(
+          "Đã gửi tín hiệu dừng. Chờ vài giây để tiến trình thoát hẳn.",
+        );
       }
     } catch {
       setStopMsg("Không kết nối được với backend.");
@@ -257,6 +269,7 @@ export default function Submission() {
   const summaries = info?.job_summaries ?? [];
   const latest = summaries[0];
   const filteredTrials = (detail?.trials ?? []).filter((t) => {
+    if (signal && !t.flags?.includes(signal)) return false;
     if (statusFilter !== "all" && t.status !== statusFilter) return false;
     if (groupFilter !== "all" && t.group !== groupFilter) return false;
     if (search.trim()) {
@@ -442,7 +455,9 @@ export default function Submission() {
                   <div className="job-head-info">
                     <strong className="job-title">{detail.name}</strong>
                     <span className={"pill st-" + detail.status}>
-                      {info?.active && info.stopping && info.batch === detail.name
+                      {info?.active &&
+                      info.stopping &&
+                      info.batch === detail.name
                         ? "Đang dừng..."
                         : jobStatusLabel[detail.status]}
                     </span>
@@ -490,11 +505,16 @@ export default function Submission() {
                   </p>
                 )}
 
-                {detail.status === "stopped" && detail.counts.running > 0 && !info?.active && (
-                  <p className="interrupted-note">
-                    Batch này hiện không còn tiến trình chạy trên dashboard ({detail.counts.running} bài bị ngắt giữa chừng ở lần trước). Dùng <strong>Chạy tiếp</strong> ở mục 2 với mã <code>{detail.name}</code> để tiếp tục.
-                  </p>
-                )}
+                {detail.status === "stopped" &&
+                  detail.counts.running > 0 &&
+                  !info?.active && (
+                    <p className="interrupted-note">
+                      Batch này hiện không còn tiến trình chạy trên dashboard (
+                      {detail.counts.running} bài bị ngắt giữa chừng ở lần
+                      trước). Dùng <strong>Chạy tiếp</strong> ở mục 2 với mã{" "}
+                      <code>{detail.name}</code> để tiếp tục.
+                    </p>
+                  )}
 
                 <div
                   className="progress-bar"
@@ -538,6 +558,18 @@ export default function Submission() {
                     <strong>{detail.counts.pending}</strong>
                   </div>
                 </div>
+
+                <BatchSignals
+                  trials={detail.trials}
+                  models={detail.model_calls ?? {}}
+                  selected={signal}
+                  select={(s) => {
+                    setSignal(s);
+                    setSearch("");
+                    setGroupFilter("all");
+                    setStatusFilter("all");
+                  }}
+                />
 
                 {Object.keys(detail.exceptions).length > 0 && (
                   <div className="exc-bar">
@@ -612,6 +644,16 @@ export default function Submission() {
                   />
                 </div>
 
+                {signal && (
+                  <div className="exc-bar">
+                    <span>
+                      Đang hiển thị {filteredTrials.length} / {total} bài
+                    </span>
+                    <button type="button" onClick={() => setSignal("")}>
+                      Bỏ lọc chẩn đoán
+                    </button>
+                  </div>
+                )}
                 <div className="trial-table-wrap">
                   <table className="trial-table">
                     <thead>
@@ -673,13 +715,31 @@ export default function Submission() {
                             <td className="err-col">
                               {!!t.models?.length && (
                                 <div className="meta">
-                                  {t.models.join(" · ")} ·{" "}
-                                  {t.tokens?.toLocaleString("vi-VN")} token
+                                  {t.models
+                                    .map((m) =>
+                                      t.model_calls?.[m]
+                                        ? m + " × " + t.model_calls[m]
+                                        : m,
+                                    )
+                                    .join(" · ")}{" "}
+                                  · {t.tokens?.toLocaleString("vi-VN")} token
                                 </div>
                               )}
+                              {t.effects?.map((issue) => (
+                                <div key={issue} className="effect-warning">
+                                  {issue}
+                                </div>
+                              ))}
+                              <StepTrace trial={t} />
                               {!!t.rate_limits && (
                                 <div role="status">
                                   HTTP 429 × {t.rate_limits}
+                                </div>
+                              )}
+                              {t.time_limit && (
+                                <div>
+                                  Chạm giới hạn thời gian · đã kiểm tra định
+                                  dạng tệp
                                 </div>
                               )}
                               {t.step_limit && (
@@ -708,7 +768,7 @@ export default function Submission() {
                                 </span>
                               ) : t.model && !t.models?.length ? (
                                 <span className="meta">
-                                  {t.agent} · {t.model}
+                                  {t.agent} · mặc định {t.model}
                                 </span>
                               ) : !t.models?.length &&
                                 !t.rate_limits &&

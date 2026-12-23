@@ -1,5 +1,6 @@
 """Image, PDF page rendering, and desktop screenshot tools."""
 import shlex
+import asyncio
 
 VIEW = {
     "type": "function",
@@ -44,8 +45,9 @@ SCREEN = {
     "type": "function",
     "function": {
         "name": "screen",
-        "description": "Chụp trạng thái mới của desktop sau thao tác GUI hoặc X11.",
-        "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
+        "description": "Chỉ chụp desktop. Gọi screen với capture=true. Mọi lệnh và thao tác chuột/phím phải dùng shell.",
+        "parameters": {"type": "object", "properties": {"capture": {"type": "boolean", "enum": [True]}},
+                       "required": ["capture"], "additionalProperties": False},
     },
 }
 
@@ -64,7 +66,43 @@ print(base64.b64encode(data).decode())
 """
 
 
-async def screen(environment):
+X11_FILL = {"type":"function","function":{
+    "name":"x11_fill",
+    "description":"Điền 3 hoặc 4 ô liên tiếp của form X11 theo thứ tự Tab, bắt đầu ở tọa độ ô đầu. Trả ảnh kiểm tra, CHƯA bấm Lưu. Sau khi đúng, dùng gui_step bấm Lưu đáp án một lần.",
+    "parameters":{"type":"object","properties":{
+        "x":{"type":"integer","minimum":0,"maximum":1279},
+        "y":{"type":"integer","minimum":0,"maximum":799},
+        "values":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":4}},
+        "required":["x","y","values"],"additionalProperties":False}
+}}
+
+
+async def x11_fill(environment, x, y, values):
+    if type(x) is not int or type(y) is not int or not (0<=x<1280 and 0<=y<800):
+        raise ValueError
+    if not isinstance(values,list) or len(values) not in (3,4):
+        raise ValueError
+    commands = [shlex.join(["xdotool","mousemove",str(x),str(y),"click","1"])]
+    for index,value in enumerate(values):
+        if not isinstance(value,str) or not value.strip() or not value.isprintable() or len(value)>200:
+            raise ValueError
+        if index:
+            commands.append("xdotool key Tab")
+        commands += ["xdotool key ctrl+a", shlex.join(["xdotool","type","--delay","20","--",value])]
+    command = "export DISPLAY=:99 && " + " && ".join(commands)
+    result = await environment.exec(command=command,timeout_sec=28)
+    if result.return_code:
+        return "Chưa xác nhận nhập đủ. Dùng screen để kiểm tra trước khi tiếp tục."
+    await asyncio.sleep(0.25)
+    snapshot = await screen(environment)
+    if not isinstance(snapshot,list):
+        return "Đã nhập nhưng chưa lưu. Dùng screen kiểm tra."
+    return [{"type":"text","text":"Chưa lưu. Đối chiếu từng ô và dấu tiếng Việt rồi dùng gui_step bấm Lưu đáp án."}, *snapshot]
+
+
+async def screen(environment, capture=True):
+    if capture is not True:
+        raise ValueError
     result = await environment.exec(command=shlex.join(["python3", "-c", CAPTURE]), timeout_sec=20)
     if result.return_code or not result.stdout:
         return "Không chụp được desktop. Kiểm tra GUI hoặc DISPLAY."

@@ -1,5 +1,7 @@
 # Track 2 Lab
 
+**TeamAgent 0.3** · [Bảng Excel 100 bài](docs/B0003_AUDIT.xlsx) · [Phân tích b0003, ảnh dashboard và quy trình kiểm thử không dùng token](docs/B0003_REVIEW.md) · [Thiết kế harness](docs/HARNESS.md)
+
 [Thử API VNPT và giải bài mẫu](docs/VNPT.md)
 
 Đọc [kế hoạch](docs/PLAN.md) và [tiến độ](docs/TIEN_DO.md). Quy định gốc nằm ở [README của kit](kit/README.md) và [tài liệu API](VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.0.md).

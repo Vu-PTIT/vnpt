@@ -7,6 +7,7 @@ from harbor.agents.terminus_2.terminus_2 import Terminus2
 from harness.gateway import connect
 
 from harness.loop import solve
+from harness.budget import SECONDS
 
 
 class TeamAgent(BaseAgent):
@@ -18,7 +19,7 @@ class TeamAgent(BaseAgent):
         return "vnpt-team"
 
     def version(self):
-        return "0.2.0"
+        return "0.3.0"
 
     async def setup(self, environment):
         self.logs_dir.mkdir(parents=True, exist_ok=True)
@@ -26,7 +27,7 @@ class TeamAgent(BaseAgent):
     async def run(self, instruction, environment, context):
         conn = self.model_connection
         async with connect(conn.resolved_base_url, conn.api_key, retries=0) as client:
-            async with asyncio.timeout(560):
+            async with asyncio.timeout(SECONDS):
                 models = [m.strip() for m in os.environ.get("VNPTAI_MODELS", "").split(",") if m.strip()]
                 await solve(client, models or [conn.model_id], environment, instruction,
                             self.logs_dir, context=context)

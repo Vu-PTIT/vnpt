@@ -19,7 +19,7 @@ class ExampleTools(unittest.IsolatedAsyncioTestCase):
 
     async def test_scope(self):
         names = lambda **kw: {s["function"]["name"] for s in schemas_for(**kw)}
-        self.assertEqual(names(web=True, sales=True)-names(), {"read_tables", "sales_summary"})
+        self.assertEqual(names(web=True, sales=True)-names(), {"read_tables", "sales_summary", "web_forms"})
         self.assertNotIn("screen", names())
         with self.assertRaises(ValueError):
             await read_tables(None, "http://shop.local:8080@example.org/admin")
@@ -112,3 +112,25 @@ class ExampleTools(unittest.IsolatedAsyncioTestCase):
             {"lines":[dict(sku="ABC",quantity=2,unitPrice=1000)]}])
         self.scope["fetch"] = lambda url: json.dumps(next(pages))
         self.assertEqual(self.scope["run"]("mot-trang","2026-01",5,"","")["net"],1800)
+
+    def test_price_coverage(self):
+        answer = {"da_doi_gia_ban": ["SP1"], "giu_gia_ban": []}
+        files = {"answer.json": answer}
+        family = "cap-nhat-gia-hang-loat"
+        self.assertFalse(self.check(family, files, ["SP1", "SP2"]))
+        answer["giu_gia_ban"].append({"ma_hang": "SP2", "ma_ly_do": "KEEP"})
+        self.assertTrue(self.check(family, files, ["SP1", "SP2"]))
+        answer["da_doi_gia_ban"].append("SP2")
+        self.assertFalse(self.check(family, files, ["SP1", "SP2"]))
+
+    def test_refused_amount(self):
+        refund = {"status": "REFUSED", "reason_code": "EXPIRED", "refund_vnd": 0}
+        self.assertTrue(self.check("hoan-tien", {"answer.json": refund}))
+        refund["refund_vnd"] = 100
+        self.assertFalse(self.check("hoan-tien", {"answer.json": refund}))
+
+    def test_gui_tools_scope(self):
+        for enabled in (True, False):
+            names = {s["function"]["name"] for s in schemas_for(desktop=enabled)}
+            self.assertEqual("gui_step" in names, enabled)
+            self.assertEqual("screen" in names, enabled)

@@ -11,6 +11,9 @@ import sys
 from threading import Lock, Thread
 
 from .catalog import KIT, ROOT
+from .diagnostics import summarize, flags
+from .outcomes import audit_effects
+from functools import lru_cache
 
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
 GROUP = re.compile(r"^(d[1-6])\.")
@@ -88,6 +91,20 @@ def _expected_tasks(cfg: dict) -> list[str]:
 
 
 def _trial_summary(trial_dir: Path) -> dict:
+    # Completed Harbor trials are immutable. Keep only the sanitized summary.
+    try:
+        stat = (trial_dir / "result.json").stat()
+    except OSError:
+        return _read_trial(trial_dir)
+    return dict(_completed_trial(trial_dir, stat.st_mtime_ns, stat.st_size))
+
+
+@lru_cache(maxsize=512)
+def _completed_trial(trial_dir, mtime_ns, size):
+    return _read_trial(trial_dir)
+
+
+def _read_trial(trial_dir: Path) -> dict:
     folder = trial_dir.name
     task = folder.split("__", 1)[0]
     res = _read_json(trial_dir / "result.json")
@@ -95,11 +112,13 @@ def _trial_summary(trial_dir: Path) -> dict:
     has_traj = traj_file.is_file()
     limits = _read_json(trial_dir / "agent" / "rate_limits.json")
     metrics = {"rate_limits": len(limits) if isinstance(limits, list) else 0,
-               "tokens": 0, "models": []}
+               "tokens": 0, "models": [], "model_calls": {}}
     report = _read_json(trial_dir / "verifier" / "checks.json")
     metrics["failed_gates"] = []
     metrics["failed_checks"] = []
-    metrics["step_limit"] = (trial_dir / "agent" / "termination.json").is_file()
+    end = _read_json(trial_dir / "agent" / "termination.json")
+    metrics["step_limit"] = isinstance(end,dict) and end.get("reason")=="step_limit"
+    metrics["time_limit"] = isinstance(end,dict) and end.get("reason")=="time_limit"
     if isinstance(report, dict):
         for item in report.get("gates") or []:
             if isinstance(item, dict) and item.get("ok") is False:
@@ -113,14 +132,18 @@ def _trial_summary(trial_dir: Path) -> dict:
         traj = _read_json(traj_file)
         if isinstance(traj, list):
             steps = len(traj)
+            metrics["diagnostics"] = summarize(traj)
             for item in traj:
                 if not isinstance(item, dict):
                     continue
                 if isinstance(item.get("tokens"), int):
                     metrics["tokens"] += item["tokens"]
                 name = str(item.get("model", "")).split("/")[-1]
-                if name in ("v-flash", "v-swift", "v-pro") and name not in metrics["models"]:
-                    metrics["models"].append(name)
+                if name in ("v-flash", "v-swift", "v-pro"):
+                    calls = metrics["model_calls"]
+                    calls[name] = calls.get(name, 0) + 1
+                    if name not in metrics["models"]:
+                        metrics["models"].append(name)
         elif isinstance(traj, dict) and isinstance(traj.get("steps"), list):
             steps = len(traj["steps"])
     if not isinstance(res, dict):
@@ -144,6 +167,7 @@ def _trial_summary(trial_dir: Path) -> dict:
     raw_task = res.get("task_name")
     if isinstance(raw_task, str) and raw_task:
         task = raw_task.split("/")[-1]
+    metrics["effects"] = audit_effects(trial_dir, task)
     exc = res.get("exception_info")
     err_type = exc.get("exception_type", "") if isinstance(exc, dict) else ""
     err_msg = _sanitize_error(exc.get("exception_message", "")) if isinstance(exc, dict) else ""
@@ -221,7 +245,11 @@ def job_detail(name: str):
     groups = {}
     rewards = []
 
+    model_calls = {}
     for item in trials:
+        item["flags"] = flags(item)
+        for key, count in item.get("model_calls", {}).items():
+            model_calls[key] = model_calls.get(key, 0) + count
         st = item["status"]
         counts[st] = counts.get(st, 0) + 1
         if item["error_type"]:
@@ -264,6 +292,7 @@ def job_detail(name: str):
         "avg_reward": round(sum(rewards) / len(rewards), 3) if rewards else None,
         "exceptions": exceptions,
         "groups": groups_out,
+        "model_calls": model_calls,
         "trials": trials,
     }, 200
 

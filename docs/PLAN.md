@@ -1,5 +1,13 @@
 # Kế hoạch phát triển Track 2
 
+## Mốc hiện tại · TeamAgent 0.3
+
+1. Đã hoàn thành lượt kiểm tra không dùng token và [đối chiếu b0003](B0003_REVIEW.md).
+2. Chưa chạy phiên bản này qua VNPT. Khi có quyền dùng token, đo 6 ví dụ bằng verifier và so từng điều kiện với bản trước. Ghi số lỗi 429, thời gian, token, giao dịch lặp và tỉ lệ qua từng lần.
+3. Trước lần nộp tiếp theo, kiểm tra các cảnh báo của job mới. Không sửa bài làm đã chạy. Mục tiêu 90/100 chỉ được xác nhận bằng điểm ban tổ chức.
+
+Các phần dưới lưu lại kế hoạch của những phiên bản trước.
+
 ## 1. Nền tảng cục bộ — đã xong
 
 Tách môi trường Python, agent, bộ kiểm tra và React TSX. Kiểm tra 6 ví dụ và 100 bài public từ bản phát hành public-100. Phát hiện lỗi theo từng bài và chạy lại được.

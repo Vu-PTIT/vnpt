@@ -3,13 +3,17 @@ import json
 import re
 import shlex
 
-CHECK = r"""
+from .contracts import CONTRACTS, report_keys
+from .workbook import XLSX, AUDIT
+
+CHECK = XLSX + AUDIT + r"""
 import csv, json, re, sys, zipfile
 from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree
 
-paths, family, ids = json.loads(sys.argv[1])
+paths, family, ids, *options = json.loads(sys.argv[1])
+replay_crlf = False
 reports = {}
 
 def require(ok, message):
@@ -30,13 +34,17 @@ def sheets(path):
 for name in paths:
     p = Path(name)
     require(p.is_file() and p.stat().st_size, "Thiếu hoặc rỗng: "+name)
+    if p.suffix == ".txt" and family == "trich-cong-van":
+        fields = [line.partition("=") for line in p.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+        require(len(fields) == len(ids) and {k for k,_,_ in fields}==set(ids), "Sai trường công văn "+str(ids))
+        require(all(sep and v.strip() and not v.strip().endswith((".", ";")) for _,sep,v in fields),
+                "Cần tên=giá trị, không lấy dấu cuối câu")
     if p.suffix == ".json":
         reports[p.name] = json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=unique,
                                      parse_constant=lambda x: sys.exit("JSON không hợp lệ: "+x))
     if p.suffix == ".xlsx":
-        names = sheets(p)
-        if family == "tra-nhieu-ma" and p.name == "data.xlsx":
-            require(names == sheets("/app/files/data.xlsx"), "Sai danh sách sheet")
+        require(sheets(p), "Không có sheet")
+        check_workbook(p, family, options)
     if p.suffix == ".csv":
         with p.open(encoding="utf-8-sig", newline="") as f:
             rows = csv.reader(f, strict=True)
@@ -45,7 +53,31 @@ for name in paths:
             if family == "chuyen-du-lieu-cu" and p.name == "data_import.csv":
                 with open("/app/files/mau_nhap.csv", encoding="utf-8-sig", newline="") as src:
                     require(header == next(csv.reader(src)), "Sai tiêu đề so với mau_nhap.csv")
-            if family == "tong-tien-hoa-don":
+            if family == "tra-danh-sach":
+                for row in [header, *rows]:
+                    require(len(row)==3 and row[0] and row[1] and re.fullmatch("[0-9]+",row[2]),
+                            "Cần 3 cột ma,ten,gia không tiêu đề, giá nguyên")
+            elif family == "tim-hoa-don":
+                require(header==["ten_cua_hang","dia_chi","thoi_gian","tong_tien","tong_ca_ba_hoa_don"], "Sai cột hóa đơn")
+                data = list(rows)
+                require(len(data)==1 and len(data[0])==5 and all(data[0]), "Cần đúng 1 dòng hóa đơn đủ 5 ô")
+                _,_,when,total,combined = data[0]
+                missing = "không đọc được"
+                if when != missing:
+                    datetime.strptime(when, "%d/%m/%Y %H:%M")
+                require(all(n==missing or re.fullmatch("[0-9]+",n) for n in (total,combined)), "Sai tiền hóa đơn")
+                require(total != missing or combined == missing, "Hóa đơn đích mờ nên tổng cũng không đọc được")
+            elif family == "duyet-thanh-toan-ncc":
+                require(header==["Mã đề nghị","Quyết định","Số tiền duyệt","Mã lý do"], "Sai tiêu đề thanh toán")
+                seen = set()
+                for code,decision,money,reason in rows:
+                    require(code and code not in seen and re.fullmatch("[0-9]+",money), "Sai mã hoặc số tiền")
+                    seen.add(code)
+                    require((decision=="DUYET" and reason in ("DUYET_DU","DUYET_KHAU_TRU")) or
+                            (decision=="TU_CHOI" and int(money)==0 and reason in
+                             ("TAM_GIU_CONG_NO","HOA_DON_KHONG_HOP_LE","THIEU_NGHIEM_THU")), "Sai quyết định hoặc mã lý do")
+                require(seen, "Chưa có dòng đề nghị")
+            elif family == "tong-tien-hoa-don":
                 data = list(rows)
                 require(header == ["truong","gia_tri"] and len(data)==3, "Sai header hoặc số dòng hóa đơn")
                 fields = dict(data)
@@ -63,13 +95,72 @@ for name in paths:
                         key = row[header.index("so_phieu")]
                         require(key and key not in seen, "Thiếu hoặc trùng số phiếu")
                         seen.add(key)
+                        datetime.strptime(row[1], "%d/%m/%Y")
+                        require(row[2] and row[3].isascii() and row[3].isdigit(), "Kiểm tra người nộp và số tiền")
 
 answer = reports.get("answer.json")
-if ids:
+if ids and family not in ("cap-nhat-gia-hang-loat","trich-cong-van"):
     require(isinstance(answer,dict) and set(answer)==set(ids), "Cần đúng các khóa "+str(ids))
-if family == "huy-doi-don":
-    for key, ticket in answer.items():
+if family == "sua-cau-hinh":
+    def files(root):
+        return {p.relative_to(root) for p in root.rglob("*") if p.is_file()}
+    require(files(Path("/app/config")) == files(Path("/app/output/config")), "Thiếu hoặc thừa tệp cấu hình")
+if family == "don-thu-muc-chung":
+    kept = answer["giu_lai"]
+    require(isinstance(kept,list) and len(kept)==len(set(kept)), "Danh sách giữ lại bị trùng")
+    import hashlib
+    def digest(file):
+        if replay_crlf and file.suffix.lower()==".txt":
+            return hashlib.sha256(file.read_bytes().replace(b"\r\n",b"\n")).digest()
+        with file.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").digest() if hasattr(hashlib,"file_digest") else hashlib.sha256(stream.read()).digest()
+    source = Path("/app/chia_se")
+    dest = Path("/app/output/da_sap_xep")
+    index = {}
+    groups = {}
+    for p in source.rglob("*"):
+        if p.is_file() and not p.is_symlink():
+            name = p.relative_to(source).as_posix()
+            index[name] = digest(p)
+            groups.setdefault(index[name], []).append(name)
+    require(set(kept) <= set(index), "giu_lai phải là đường dẫn tương đối của tài liệu bị niêm phong")
+    expected = sorted(sorted(g) for g in groups.values() if len(g)>1)
+    require(sorted(sorted(g) for g in answer["trung_lap"]) == expected,
+            "Đối chiếu lại tất cả nhóm tệp giống từng byte trong nguồn")
+    held = {index[name] for name in kept}
+    used, targets = set(), set()
+    for p in dest.rglob("*"):
+        if not p.is_file():
+            continue
+        key = digest(p)
+        require(not p.is_symlink() and key in groups and key not in held, "Tệp đích không khớp nguồn hoặc bị niêm phong")
+        require(len(p.relative_to(dest).parts)==2 and p.parent.name.startswith("DA-"), "Sai cấu trúc thư mục dự án")
+        require(key not in used and p.with_suffix("") not in targets, "Trùng nội dung hoặc trùng loại tài liệu trong dự án")
+        used.add(key)
+        targets.add(p.with_suffix(""))
+if family == "ho-so-du-thau":
+    good = answer["hop_le"]
+    require(isinstance(good,list) and len(set(good)) == len(good), "Mã tài liệu hợp lệ bị trùng")
+    require(not set(good).intersection(answer["het_han"]), "Một mã vừa hợp lệ vừa hết hạn")
+    actual = [p for p in Path("/app/output/ho_so_du_thau").rglob("*") if p.is_file()]
+    require(len(good) == len(actual), "Số tài liệu trong gói khác số mã hợp lệ")
+if family == "cap-nhat-gia-hang-loat":
+    changed, kept = answer["da_doi_gia_ban"], answer["giu_gia_ban"]
+    require(isinstance(changed,list) and isinstance(kept,list), "Cần hai danh sách giá")
+    codes = changed + [row["ma_hang"] for row in kept]
+    require(codes and len(codes)==len(set(codes)), "Báo cáo giá trống hoặc trùng mã. Đọc lại thông báo và trạng thái thật trước khi sửa")
+    require(not ids or set(codes)==set(ids), "Danh sách đổi và giữ giá phải bao phủ đúng mã trong bảng đề bài")
+    require(all(re.fullmatch(r"SP[\w-]+",code) for code in codes) and all(row["ma_ly_do"] for row in kept),
+            "Kiểm tra mã cửa hàng và lý do giữ giá")
+if family in ("huy-doi-don", "ap-dung-ma-giam-gia", "hoan-tien"):
+    tickets = {"hoan_tien":answer} if family=="hoan-tien" else answer
+    for key, ticket in tickets.items():
         status, reason = ticket["status"], ticket["reason_code"]
+        if family != "huy-doi-don":
+            amount = ticket["refund_vnd" if family=="hoan-tien" else "discount_vnd"]
+            require(type(amount) is int and amount >= 0 and (status!="REFUSED" or amount==0),
+                    "Sai số tiền của "+key)
+            require(family!="ap-dung-ma-giam-gia" or status!="PARTIAL", "Sai trạng thái giảm giá")
         require((status=="DONE" and reason is None) or
                 (status in ("REFUSED","PARTIAL") and isinstance(reason,str) and reason.strip()),
                 "Sai status hoặc reason_code của "+key)
@@ -89,13 +180,30 @@ if family == "xep-lich-phong-van":
 """
 
 
+CHECK += CONTRACTS
+
+
+def payload(paths, family, instruction):
+    patterns = {"tra-cuu-doanh-so": r"\bq\d+\b", "huy-doi-don": r"\bYC-\d+\b"}
+    patterns["ap-dung-ma-giam-gia"] = patterns["huy-doi-don"]
+    patterns["cap-nhat-gia-hang-loat"] = r"(?m)^\|\s*(SP\d+)\s*\|"
+    patterns["trich-cong-van"] = r"\x60([a-z_]+)=\x60"
+    ids = sorted(set(re.findall(patterns[family], instruction))) if family in patterns else []
+    end_row = re.search(r"\bC2:F(\d+)\b", instruction)
+    return json.dumps([paths, family, ids, report_keys(instruction), int(end_row[1]) if end_row else None],
+                      ensure_ascii=False)
+
+
 async def verify(environment, paths, family="", instruction=""):
     if not paths:
         return ""
-    patterns = {"tra-cuu-doanh-so": r"\bq\d+\b", "huy-doi-don": r"\bYC-\d+\b"}
-    ids = sorted(set(re.findall(patterns[family], instruction))) if family in patterns else []
-    command = shlex.join(["python3", "-c", CHECK, json.dumps([paths, family, ids])])
-    result = await environment.exec(command=command, timeout_sec=15)
+    command = shlex.join(["python3", "-c", CHECK, payload(paths, family, instruction)])
+    try:
+        result = await environment.exec(command=command, timeout_sec=15)
+    except (TimeoutError, RuntimeError) as exc:
+        if isinstance(exc, RuntimeError) and "command timed out" not in str(exc).lower():
+            raise
+        return "Kiểm tra quá giờ. Đọc lại kết quả tại chỗ, không thực hiện lại giao dịch."
     if result.return_code:
         return (result.stderr or result.stdout or "Không xác minh được đầu ra")[-900:]
     return ""

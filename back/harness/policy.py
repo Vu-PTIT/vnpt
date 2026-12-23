@@ -36,9 +36,13 @@ def classify(text):
 
 def choose(models, domain, step, failed=False, visual=False):
     available = {m.rsplit("/", 1)[-1]: m for m in models}
-    if failed or domain in ("d5", "d6") or (step == 0 and domain in ("d1", "d3")):
+    if visual:
+        target = "v-swift"
+    elif failed or (step == 0 and domain in ("d1", "d3", "d5", "d6")):
         target = "v-pro"
-    elif not visual and domain == "d2":
+    elif domain in ("d5", "d6") and step > 2:
+        target = "v-pro"
+    elif domain == "d2" or (domain == "d3" and step >= 2):
         target = "v-flash"
     else:
         target = "v-swift"
