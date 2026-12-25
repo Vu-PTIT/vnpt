@@ -1,0 +1,14 @@
+{"seq": 1, "t": 34.439, "action": {"type": "click", "x": 274, "y": 300, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 158.901, "action": {"type": "click", "x": 405, "y": 414, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 3, "t": 238.176, "action": {"type": "key", "keys": ["alt", "left"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 4, "t": 333.535, "action": {"type": "click", "x": 118, "y": 20, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 5, "t": 334.075, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 6, "t": 339.74, "action": {"type": "click", "x": 169, "y": 20, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 7, "t": 397.99, "action": {"type": "click", "x": 208, "y": 338, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 8, "t": 409.948, "action": {"type": "key", "keys": ["alt", "left"]}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 9, "t": 452.641, "action": {"type": "click", "x": 209, "y": 527, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 10, "t": 511.367, "action": {"type": "click", "x": 268, "y": 526, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 11, "t": 512.411, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 12, "t": 532.488, "action": {"type": "click", "x": 16, "y": 60, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 13, "t": 533.627, "action": {"type": "click", "x": 150, "y": 450, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"_end": true, "n": 13}

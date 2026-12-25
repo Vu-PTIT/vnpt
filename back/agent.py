@@ -19,7 +19,7 @@ class TeamAgent(BaseAgent):
         return "vnpt-team"
 
     def version(self):
-        return "0.5.0"
+        return "1.2.1"
 
     async def setup(self, environment):
         self.logs_dir.mkdir(parents=True, exist_ok=True)

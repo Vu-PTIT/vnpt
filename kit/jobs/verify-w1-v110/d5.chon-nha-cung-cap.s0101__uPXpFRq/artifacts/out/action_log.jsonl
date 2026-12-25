@@ -1,0 +1,30 @@
+{"seq": 1, "t": 10.954, "action": {"type": "click", "x": 277, "y": 302, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 16.006, "action": {"type": "click", "x": 409, "y": 414, "button": "left"}, "ok": true, "window": "mail.local:8080/tep/quy_che_mua_sam.pdf - Chromium"}
+{"seq": 3, "t": 59.336, "action": {"type": "key", "keys": ["pageup"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 4, "t": 70.067, "action": {"type": "click", "x": 155, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 5, "t": 75.138, "action": {"type": "key", "keys": ["alt", "left"]}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 6, "t": 78.607, "action": {"type": "click", "x": 277, "y": 363, "button": "left"}, "ok": true, "window": "Thư M-505 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 7, "t": 81.959, "action": {"type": "click", "x": 18, "y": 60, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 8, "t": 138.489, "action": {"type": "click", "x": 277, "y": 414, "button": "left"}, "ok": true, "window": "Thư M-504 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 9, "t": 147.137, "action": {"type": "click", "x": 18, "y": 60, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 10, "t": 150.403, "action": {"type": "click", "x": 277, "y": 467, "button": "left"}, "ok": true, "window": "Thư M-503 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 11, "t": 158.45, "action": {"type": "click", "x": 18, "y": 60, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 12, "t": 160.22, "action": {"type": "click", "x": 277, "y": 527, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 13, "t": 198.393, "action": {"type": "click", "x": 155, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 14, "t": 200.164, "action": {"type": "click", "x": 277, "y": 302, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 15, "t": 207.568, "action": {"type": "click", "x": 222, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 16, "t": 214.454, "action": {"type": "click", "x": 251, "y": 21, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 17, "t": 216.426, "action": {"type": "click", "x": 277, "y": 302, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 18, "t": 260.397, "action": {"type": "click", "x": 128, "y": 21, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 19, "t": 262.275, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 20, "t": 267.703, "action": {"type": "click", "x": 110, "y": 21, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 21, "t": 269.89, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 22, "t": 273.195, "action": {"type": "click", "x": 241, "y": 21, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 23, "t": 319.926, "action": {"type": "click", "x": 251, "y": 21, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 24, "t": 323.635, "action": {"type": "click", "x": 21, "y": 21, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 25, "t": 329.395, "action": {"type": "click", "x": 60, "y": 705, "button": "left"}, "ok": true, "window": "Desktop"}
+{"seq": 26, "t": 332.247, "action": {"type": "click", "x": 28, "y": 705, "button": "left"}, "ok": true, "window": "Untitled 2 — LibreOffice Calc"}
+{"seq": 27, "t": 385.427, "action": {"type": "click", "x": 240, "y": 707, "button": "left"}, "ok": true, "window": "Untitled 1 — LibreOffice Writer"}
+{"seq": 28, "t": 389.706, "action": {"type": "key", "keys": ["alt", "shift", "down"]}, "ok": true, "window": "Untitled 1 — LibreOffice Writer"}
+{"seq": 29, "t": 532.058, "action": {"type": "key", "keys": ["alt", "tab"]}, "ok": true, "window": "Untitled 2 — LibreOffice Calc"}
+{"_end": true, "n": 29}

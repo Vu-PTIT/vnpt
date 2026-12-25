@@ -1,0 +1,5 @@
+{"table": "form_dap_an", "op": "update", "row": {"id": 1, "truong": "ten_cua_hang", "nhan": "Tên cửa hàng", "gia_tri": "Quán cơm Kim Quỳnh", "dinh_dang": "chu"}, "old": {"id": 1, "truong": "ten_cua_hang", "nhan": "Tên cửa hàng", "gia_tri": "", "dinh_dang": "chu"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 2, "truong": "dia_chi", "nhan": "Địa chỉ cửa hàng", "gia_tri": "số 08 Nguyễn Chí Thanh, Phường 18, Thanh Hóa", "dinh_dang": "chu"}, "old": {"id": 2, "truong": "dia_chi", "nhan": "Địa chỉ cửa hàng", "gia_tri": "", "dinh_dang": "chu"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 3, "truong": "thoi_gian", "nhan": "Thời gian bán (dd/mm/yyyy hh:mm)", "gia_tri": "01/10/2026 15:50", "dinh_dang": "ngay_gio"}, "old": {"id": 3, "truong": "thoi_gian", "nhan": "Thời gian bán (dd/mm/yyyy hh:mm)", "gia_tri": "", "dinh_dang": "ngay_gio"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 4, "truong": "tong_tien", "nhan": "Tổng tiền thanh toán (số nguyên đồng)", "gia_tri": "370000", "dinh_dang": "so"}, "old": {"id": 4, "truong": "tong_tien", "nhan": "Tổng tiền thanh toán (số nguyên đồng)", "gia_tri": "", "dinh_dang": "so"}}
+{"_end": true, "n": 4}

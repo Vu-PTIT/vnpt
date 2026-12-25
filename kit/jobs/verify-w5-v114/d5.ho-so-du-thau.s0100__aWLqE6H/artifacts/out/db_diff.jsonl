@@ -1,0 +1,3 @@
+{"table": "outbox", "op": "insert", "row": {"id": 1, "to_addr": "moi.thau@dautu-khach.vn", "subject": "Re: Thư mời nộp hồ sơ dự thầu gói G-100", "body": "Kính gửi Ban mời thầu gói G-100,\n\nCông ty Cổ phần Thương mại Hòa Bình xin nộp hồ sơ dự thầu.\n\nSố tài liệu hợp lệ: 5\nTài liệu hết hạn hoặc thiếu: BCTC\n\nTrân trọng.", "in_reply_to": "M-401", "sent_at": "2026-12-25T09:58:42"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "mail.send", "detail": "{\"outbox_id\": 1, \"to\": \"moi.thau@dautu-khach.vn\", \"in_reply_to\": \"M-401\"}", "created_at": "2026-12-25T09:58:42"}}
+{"_end": true, "n": 2}

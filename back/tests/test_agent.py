@@ -20,6 +20,9 @@ def reply(number, calls=None):
 
 class AgentTests(unittest.IsolatedAsyncioTestCase):
     async def test_loop(self):
+        from harness.gateway import connect
+        async with connect("http://mock.local", "k", retries=0) as real_client:
+            self.assertEqual(real_client.timeout.read, 25.0)
         self.assertFalse(inspect.isabstract(TeamAgent))
         client = Mock()
         tool = dict(id="one", type="function", function=dict(name="shell", arguments='{"command":"pwd"}'))

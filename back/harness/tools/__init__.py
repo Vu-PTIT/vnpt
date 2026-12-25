@@ -6,7 +6,7 @@ from copy import deepcopy
 
 from .documents import rules
 from .evidence import PAGES, view_pages
-from .gui import GUI_ACT, gui_act
+from .gui import GUI_ACT, GUI_ZOOM, gui_act, gui_zoom
 from .legacy import candidates
 from .shell import SHELL, shell
 from .verify import verify
@@ -46,6 +46,7 @@ async def gui_step(environment, command):
 
 TOOLS = {
     "gui_act": (GUI_ACT, gui_act),
+    "gui_zoom": (GUI_ZOOM, gui_zoom),
     "gui_step": (GUI_STEP, gui_step),
     "x11_fill": (X11_FILL, x11_fill),
     "view_pages": (PAGES, view_pages),
@@ -59,7 +60,7 @@ TOOLS = {
 
 
 def schemas_for(desktop=False, web=False, sales=False, pages=False, form=False):
-    enabled = {"gui_act": desktop, "x11_fill": desktop and form, "view_pages": pages, "gui_step": desktop, "screen": desktop, "web_forms": web, "read_tables": web, "sales_summary": sales}
+    enabled = {"gui_act": desktop, "gui_zoom": desktop, "x11_fill": desktop and form, "view_pages": pages, "gui_step": desktop, "screen": desktop, "web_forms": web, "read_tables": web, "sales_summary": sales}
     result = [deepcopy(entry[0]) for key, entry in TOOLS.items() if enabled.get(key, True)]
     for schema in result:
         schema["function"]["parameters"]["properties"]["note"] = {
@@ -80,7 +81,7 @@ async def dispatch(environment, call):
             try:
                 validate_actions(args.get("actions"))
             except ValueError as exc:
-                return f"Chưa thực thi GUI. {exc}. Chia thành tối đa 6 thao tác. click cần x,y. key cần key. type cần text. Không dùng triple_click."
+                return f"Chưa thực thi GUI. {exc}. Chia thành tối đa 12 thao tác. click cần x,y. key cần key. type cần text."
         return await handler(environment, **args)
     except (KeyError, TypeError, ValueError):
         if call.function.name == "screen":
@@ -90,7 +91,9 @@ async def dispatch(environment, call):
 
 __all__ = [
     "GUI_ACT",
+    "GUI_ZOOM",
     "gui_act",
+    "gui_zoom",
     "gui_step",
     "x11_fill",
     "web_forms",

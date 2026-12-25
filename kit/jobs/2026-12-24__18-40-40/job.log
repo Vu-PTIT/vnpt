@@ -1,0 +1,57 @@
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__145cefb0c4264f84496a27279e167e42: docker inspect returned 1
+Skipping image OS validation for hb__526c04acaf6ba9a0c18b72a00e910d0f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0047873018e46af8367e4cdee76e9624: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__58abc784eed11461b2391094b75f046d: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__e87cbc9067b3944b81ede3f74b05316e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__b4a06452e9ea4e43036db76aebbd8e1a: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed

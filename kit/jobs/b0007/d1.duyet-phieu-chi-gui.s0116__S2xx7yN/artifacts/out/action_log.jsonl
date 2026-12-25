@@ -1,0 +1,23 @@
+{"seq": 1, "t": 6.459, "action": {"type": "click", "x": 50, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 2, "t": 14.203, "action": {"type": "click", "x": 50, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 3, "t": 19.374, "action": {"type": "click", "x": 180, "y": 240, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 4, "t": 23.067, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 5, "t": 99.556, "action": {"type": "click", "x": 180, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 6, "t": 107.169, "action": {"type": "click", "x": 300, "y": 30, "button": "left"}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 7, "t": 115.525, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 8, "t": 129.889, "action": {"type": "click", "x": 150, "y": 240, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 9, "t": 142.643, "action": {"type": "click", "x": 300, "y": 30, "button": "left"}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 10, "t": 152.297, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 11, "t": 220.656, "action": {"type": "click", "x": 150, "y": 300, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 12, "t": 226.941, "action": {"type": "click", "x": 300, "y": 30, "button": "left"}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 13, "t": 232.705, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 14, "t": 239.505, "action": {"type": "click", "x": 150, "y": 240, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 15, "t": 248.577, "action": {"type": "click", "x": 300, "y": 30, "button": "left"}, "ok": true, "window": "start.duckduckgo.com - Chromium"}
+{"seq": 16, "t": 256.241, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 17, "t": 261.176, "action": {"type": "click", "x": 250, "y": 220, "button": "left"}, "ok": true, "window": "Quy chế duyệt phiếu chi - Chromium"}
+{"seq": 18, "t": 275.732, "action": {"type": "click", "x": 150, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 19, "t": 284.224, "action": {"type": "click", "x": 50, "y": 400, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 20, "t": 292.798, "action": {"type": "click", "x": 1000, "y": 400, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 21, "t": 450.499, "action": {"type": "drag", "x": 1265, "y": 150, "to_x": 1265, "to_y": 600, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 22, "t": 464.647, "action": {"type": "click", "x": 50, "y": 600, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4526 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"_end": true, "n": 22}

@@ -54,11 +54,56 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
     @patch("harness.pacing.asyncio.sleep", new_callable=AsyncMock)
     async def test_timeout(self, pause):
         exc = APITimeoutError(request=httpx.Request("POST", "https://example.org"))
-        create = AsyncMock(side_effect=[exc, 42])
-        self.assertEqual(await Gate().request(create, []), 42)
-        self.assertEqual(create.await_count, 2)
+        create = AsyncMock(side_effect=[exc, exc, exc, 42])
+        self.assertEqual(await Gate(max_net_retries=4).request(create, []), 42)
+        self.assertEqual(create.await_count, 4)
+        # Default survives 7 consecutive timeouts (2-3 min gateway blip)
+        create8 = AsyncMock(side_effect=[exc] * 7 + [77])
+        self.assertEqual(await Gate().request(create8, []), 77)
+        self.assertEqual(create8.await_count, 8)
+        # Also retry mid-stream httpx.ReadTimeout
+        rt = httpx.ReadTimeout("stream stalled")
+        self.assertEqual(await Gate().request(AsyncMock(side_effect=[rt, 99]), []), 99)
         with self.assertRaises(APITimeoutError):
             await Gate().request(AsyncMock(side_effect=exc), [])
+
+    async def test_edf_priority_order(self):
+        import asyncio
+        g = Gate(slots=4, rpm=19, tpm=195_000)
+        g.spacing = 0
+        order = []
+        await g.lock.acquire((0, 0.0))
+        async def worker(name, prio):
+            await g.lock.acquire(prio)
+            order.append(name)
+            g.lock.release()
+        # Two normal-tier tasks preserve strict FIFO (no starvation), while urgent tier jumps ahead
+        t_norm1 = asyncio.create_task(worker("norm1", (1, 10.0)))
+        t_norm2 = asyncio.create_task(worker("norm2", (1, 11.0)))
+        t_urg = asyncio.create_task(worker("urgent", (0, 12.0)))
+        await asyncio.sleep(0.01)
+        g.lock.release()
+        await asyncio.gather(t_norm1, t_norm2, t_urg)
+        self.assertEqual(order, ["urgent", "norm1", "norm2"])
+
+    @patch("harness.pacing.asyncio.sleep", new_callable=AsyncMock)
+    async def test_rpm_tpm_window_pacing(self, pause):
+        from types import SimpleNamespace
+        from harness.pacing import _estimate_tokens
+        # Image URL base64 must NOT explode token estimate
+        est = _estimate_tokens({"messages": [{"role": "user", "content": [
+            {"type": "text", "text": "hello"},
+            {"type": "image_url", "image_url": {"url": "data:image/png;base64," + "A" * 200_000}},
+        ]}]})
+        self.assertLess(est, 5000)
+        # Rolling RPM/TPM gate stays bounded, updates completion timestamp, and does NOT double-throttle spacing
+        g = Gate(slots=4, rpm=19, tpm=194_000)
+        resp = SimpleNamespace(usage=SimpleNamespace(total_tokens=15_000))
+        out = await g.request(AsyncMock(return_value=resp), [], messages=[{"role": "user", "content": "hi"}])
+        self.assertIs(out, resp)
+        self.assertEqual(g.tok_log[-1][1], 15_000)
+        # Smooth uniform pacing (~3.03s at 19 RPM) must NOT inflate to 4.8s+ on a single 15k-token response
+        self.assertLessEqual(g.spacing, 3.2)
 
     async def test_image(self):
         env = AsyncMock()

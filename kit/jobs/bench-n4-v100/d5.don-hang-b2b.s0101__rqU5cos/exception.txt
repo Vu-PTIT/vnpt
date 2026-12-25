@@ -1,0 +1,74 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/anyio/streams/tls.py", line 203, in _call_sslobject_method
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/ssl.py", line 858, in read
+    v = self._sslobj.read(len)
+        ^^^^^^^^^^^^^^^^^^^^^^
+ssl.SSLWantReadError: The operation did not complete (read) (_ssl.c:2580)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/trial.py", line 616, in run
+    await self._run()
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/single_step.py", line 41, in _run
+    await self._run_agent()
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/trial.py", line 784, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/agent.py", line 32, in run
+    await solve(client, models or [conn.model_id], environment, instruction,
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/loop.py", line 138, in solve
+    response = await gate().request(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/pacing.py", line 179, in request
+    timing["queue_s"] = round(timing.get("queue_s", 0) + started - queued, 3)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/loop.py", line 131, in generate
+    return await collect(client.chat.completions.create, live, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/streaming.py", line 15, in collect
+    async for chunk in stream:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_streaming.py", line 196, in __aiter__
+    async for item in self._iterator:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_streaming.py", line 223, in __stream__
+    async for sse in iterator:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_streaming.py", line 206, in _iter_events
+    async for sse in events:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_streaming.py", line 493, in aiter_bytes
+    async for chunk in iterator:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_models.py", line 1021, in aiter_bytes
+    async for raw_stream_bytes in stream:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 160, in __aiter__
+    async for chunk in stream:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py", line 267, in __aiter__
+    async for part in self._httpcore_stream:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 317, in __aiter__
+    raise exc
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 309, in __aiter__
+    async for chunk in iterator:
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 194, in _receive_response_body
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 206, in _receive_event
+    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 41, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/anyio/streams/tls.py", line 268, in receive
+    data = await self._call_sslobject_method(self._ssl_object.read, max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/anyio/streams/tls.py", line 209, in _call_sslobject_method
+    data = await self.transport_stream.receive()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1431, in receive
+    await self._protocol.read_event.wait()
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError

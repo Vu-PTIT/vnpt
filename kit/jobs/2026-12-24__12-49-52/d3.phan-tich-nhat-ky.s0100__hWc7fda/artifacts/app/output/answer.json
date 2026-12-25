@@ -1,0 +1,113 @@
+{
+  "ngay_bao_cao": "2026-04-12",
+  "tong_loi": 14,
+  "theo_dich_vu": {
+    "billing": 5,
+    "gateway": 3,
+    "auth": 6
+  },
+  "su_co": [
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-109",
+      "thoi_diem_vn": "2026-04-12 05:35:04"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-110",
+      "thoi_diem_vn": "2026-04-12 09:18:00"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-111",
+      "thoi_diem_vn": "2026-04-12 10:19:29"
+    },
+    {
+      "dich_vu": "gateway",
+      "ma_loi": "ERR-116",
+      "thoi_diem_vn": "2026-04-12 11:19:27"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-104",
+      "thoi_diem_vn": "2026-04-12 11:26:29"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-105",
+      "thoi_diem_vn": "2026-04-12 12:20:56"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-121",
+      "thoi_diem_vn": "2026-04-12 14:27:55"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-112",
+      "thoi_diem_vn": "2026-04-12 15:17:30"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-113",
+      "thoi_diem_vn": "2026-04-12 17:12:55"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-122",
+      "thoi_diem_vn": "2026-04-12 17:22:22"
+    },
+    {
+      "dich_vu": "gateway",
+      "ma_loi": "ERR-117",
+      "thoi_diem_vn": "2026-04-12 19:48:37"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-123",
+      "thoi_diem_vn": "2026-04-12 20:23:45"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-106",
+      "thoi_diem_vn": "2026-04-12 20:39:08"
+    },
+    {
+      "dich_vu": "gateway",
+      "ma_loi": "ERR-118",
+      "thoi_diem_vn": "2026-04-12 21:25:16"
+    }
+  ],
+  "khoang_thieu": [
+    {
+      "dich_vu": "auth",
+      "tu_gio_vn": "2026-04-12 12:00",
+      "den_gio_vn": "2026-04-12 14:00"
+    },
+    {
+      "dich_vu": "auth",
+      "tu_gio_vn": "2026-04-12 14:00",
+      "den_gio_vn": "2026-04-12 17:00"
+    },
+    {
+      "dich_vu": "auth",
+      "tu_gio_vn": "2026-04-12 17:00",
+      "den_gio_vn": "2026-04-12 20:00"
+    },
+    {
+      "dich_vu": "billing",
+      "tu_gio_vn": "2026-04-12 05:00",
+      "den_gio_vn": "2026-04-12 09:00"
+    },
+    {
+      "dich_vu": "billing",
+      "tu_gio_vn": "2026-04-12 10:00",
+      "den_gio_vn": "2026-04-12 15:00"
+    },
+    {
+      "dich_vu": "gateway",
+      "tu_gio_vn": "2026-04-12 11:00",
+      "den_gio_vn": "2026-04-12 19:00"
+    }
+  ]
+}

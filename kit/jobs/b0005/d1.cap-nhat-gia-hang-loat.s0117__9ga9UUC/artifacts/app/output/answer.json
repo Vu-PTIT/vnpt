@@ -1,0 +1,25 @@
+{
+  "da_doi_gia_ban": [
+    "SP423262",
+    "SP427674",
+    "SP568051",
+    "SP778050",
+    "SP790337",
+    "SP837460",
+    "SP874946"
+  ],
+  "giu_gia_ban": [
+    {
+      "ma_hang": "SP443985",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    },
+    {
+      "ma_hang": "SP668121",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    },
+    {
+      "ma_hang": "SP839453",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    }
+  ]
+}

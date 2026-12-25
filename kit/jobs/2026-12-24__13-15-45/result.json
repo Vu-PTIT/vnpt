@@ -1,0 +1,39 @@
+{
+    "schema_version": 1,
+    "id": "115b1fac-88f6-4330-b496-75d8bdc7d21d",
+    "started_at": "2026-12-24T13:15:47.564041",
+    "updated_at": "2026-12-24T13:39:54.084212",
+    "finished_at": "2026-12-24T13:39:54.084212",
+    "n_total_trials": 7,
+    "stats": {
+        "n_completed_trials": 7,
+        "n_errored_trials": 6,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 6,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "d5.cap-nhat-thong-tin-khach.s010__pxYbKAq",
+                        "d5.chon-nha-cung-cap.s0101__hDCPrD4",
+                        "d5.doi-chieu-ba-ben.s0101__YsVgdbQ",
+                        "d5.tra-cuu-bao-hanh.s0101__ha2cBKM",
+                        "d6.duyet-nghi-phep.s0100__neZvedK",
+                        "d6.han-muc-cong-no.s0100__NHBDfGt"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 2978408,
+        "n_cache_tokens": null,
+        "n_output_tokens": 51965,
+        "cost_usd": null
+    }
+}

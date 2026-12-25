@@ -1,0 +1,39 @@
+{"seq": 1, "t": 3.164, "action": {"type": "click", "x": 850, "y": 180, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 2, "t": 6.186, "action": {"type": "click", "x": 850, "y": 180, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 3, "t": 10.298, "action": {"type": "click", "x": 340, "y": 380, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40061 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 4, "t": 14.627, "action": {"type": "click", "x": 100, "y": 220, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40061 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 5, "t": 18.495, "action": {"type": "click", "x": 80, "y": 110, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 6, "t": 22.742, "action": {"type": "click", "x": 240, "y": 300, "button": "left"}, "ok": true, "window": "Đơn đặt hàng · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 7, "t": 27.812, "action": {"type": "click", "x": 420, "y": 160, "button": "left"}, "ok": true, "window": "Đơn đặt hàng · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 8, "t": 35.931, "action": {"type": "click", "x": 420, "y": 160, "button": "left"}, "ok": true, "window": "Đơn đặt hàng · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 9, "t": 56.592, "action": {"type": "click", "x": 540, "y": 110, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 10, "t": 60.445, "action": {"type": "click", "x": 350, "y": 220, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 11, "t": 63.696, "action": {"type": "click", "x": 350, "y": 380, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40061 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 12, "t": 66.756, "action": {"type": "click", "x": 80, "y": 220, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40061 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 13, "t": 69.638, "action": {"type": "click", "x": 80, "y": 220, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40061 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 14, "t": 72.417, "action": {"type": "click", "x": 20, "y": 110, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 15, "t": 76.478, "action": {"type": "click", "x": 240, "y": 320, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 16, "t": 79.999, "action": {"type": "click", "x": 240, "y": 320, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 17, "t": 101.532, "action": {"type": "click", "x": 540, "y": 111, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 18, "t": 107.963, "action": {"type": "click", "x": 340, "y": 220, "button": "left"}, "ok": true, "window": "erp.local:8080/api/v1/attachments/quy_che_ban_chiu.pdf#view=FitH - Chromium"}
+{"seq": 19, "t": 112.706, "action": {"type": "click", "x": 200, "y": 40, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 20, "t": 118.101, "action": {"type": "click", "x": 340, "y": 340, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40060 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 21, "t": 122.153, "action": {"type": "click", "x": 30, "y": 110, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 22, "t": 126.831, "action": {"type": "click", "x": 240, "y": 320, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 23, "t": 132.414, "action": {"type": "click", "x": 240, "y": 320, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 24, "t": 138.096, "action": {"type": "click", "x": 240, "y": 320, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 25, "t": 218.082, "action": {"type": "click", "x": 410, "y": 250, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 26, "t": 224.362, "action": {"type": "click", "x": 350, "y": 250, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 27, "t": 225.631, "action": {"type": "click", "x": 350, "y": 300, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 28, "t": 231.733, "action": {"type": "click", "x": 350, "y": 250, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 29, "t": 233.003, "action": {"type": "click", "x": 350, "y": 350, "button": "left"}, "ok": true, "window": "Khách hàng KH-1626 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 30, "t": 248.476, "action": {"type": "click", "x": 300, "y": 20, "button": "left"}, "ok": true, "window": "Quy chế bán chịu - Chromium"}
+{"seq": 31, "t": 252.673, "action": {"type": "click", "x": 180, "y": 20, "button": "left"}, "ok": true, "window": "Khách hàng KH-1626 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 32, "t": 261.49, "action": {"type": "click", "x": 420, "y": 160, "button": "left"}, "ok": true, "window": "Khách hàng KH-1626 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 33, "t": 271.947, "action": {"type": "click", "x": 390, "y": 110, "button": "left"}, "ok": true, "window": "Đơn đặt hàng · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 34, "t": 280.249, "action": {"type": "click", "x": 540, "y": 110, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 35, "t": 288.434, "action": {"type": "click", "x": 390, "y": 180, "button": "left"}, "ok": true, "window": "Duyệt công nợ · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 36, "t": 292.006, "action": {"type": "click", "x": 390, "y": 380, "button": "left"}, "ok": true, "window": "Đơn bán chịu DH-40061 · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 37, "t": 296.11, "action": {"type": "click", "x": 80, "y": 110, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"seq": 38, "t": 302.37, "action": {"type": "click", "x": 240, "y": 320, "button": "left"}, "ok": true, "window": "Bắt đầu · Phần mềm bán hàng Đông Hưng - Chromium"}
+{"_end": true, "n": 38}

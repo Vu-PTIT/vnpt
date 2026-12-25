@@ -1,0 +1,4 @@
+Skipping image OS validation for hb__fe2d2afa92f6ff7a8eb6617b49d551f8: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trial d5.don-hang-b2b.s0104__28Ldsit cancelled
+Collecting main service artifacts

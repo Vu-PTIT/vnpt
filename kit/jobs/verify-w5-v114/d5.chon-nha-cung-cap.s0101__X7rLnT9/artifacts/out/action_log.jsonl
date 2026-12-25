@@ -1,0 +1,21 @@
+{"seq": 1, "t": 39.77, "action": {"type": "click", "x": 275, "y": 301, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 48.909, "action": {"type": "click", "x": 405, "y": 415, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 3, "t": 75.883, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 4, "t": 76.926, "action": {"type": "key", "keys": ["home"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 5, "t": 87.38, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 6, "t": 139.845, "action": {"type": "click", "x": 120, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 7, "t": 146.182, "action": {"type": "click", "x": 187, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 8, "t": 157.537, "action": {"type": "click", "x": 155, "y": 20, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 9, "t": 228.225, "action": {"type": "click", "x": 45, "y": 62, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 10, "t": 251.324, "action": {"type": "click", "x": 291, "y": 110, "button": "left"}, "ok": true, "window": "Tổng quan · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 11, "t": 271.633, "action": {"type": "click", "x": 273, "y": 192, "button": "left"}, "ok": true, "window": "Thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 12, "t": 282.086, "action": {"type": "click", "x": 276, "y": 525, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 13, "t": 338.28, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 14, "t": 350.444, "action": {"type": "key", "keys": ["pageup"]}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 15, "t": 375.17, "action": {"type": "click", "x": 106, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 16, "t": 376.312, "action": {"type": "click", "x": 273, "y": 192, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 17, "t": 377.452, "action": {"type": "click", "x": 276, "y": 471, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 18, "t": 449.031, "action": {"type": "click", "x": 140, "y": 21, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 19, "t": 450.17, "action": {"type": "click", "x": 273, "y": 192, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 20, "t": 451.308, "action": {"type": "click", "x": 276, "y": 471, "button": "left"}, "ok": true, "window": "Thư M-502 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"_end": true, "n": 20}

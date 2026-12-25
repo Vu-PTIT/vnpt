@@ -1,0 +1,19 @@
+{
+ "dieu_chinh": [
+  {
+   "ma_hang": "DAU-DEN",
+   "so_luong": -10,
+   "phan_loai": "TRONG_DINH_MUC"
+  },
+  {
+   "ma_hang": "MUOI-HAT",
+   "so_luong": -29,
+   "phan_loai": "CHO_XU_LY"
+  },
+  {
+   "ma_hang": "DA-AD50",
+   "so_luong": -3,
+   "phan_loai": "CHO_XU_LY"
+  }
+ ]
+}

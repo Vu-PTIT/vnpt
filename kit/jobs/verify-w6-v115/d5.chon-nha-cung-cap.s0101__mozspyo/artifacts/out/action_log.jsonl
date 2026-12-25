@@ -1,0 +1,9 @@
+{"seq": 1, "t": 8.178, "action": {"type": "click", "x": 276, "y": 305, "button": "left"}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 133.038, "action": {"type": "key", "keys": ["pageup"]}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 3, "t": 133.58, "action": {"type": "key", "keys": ["home"]}, "ok": true, "window": "Thư M-501 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 4, "t": 143.449, "action": {"type": "click", "x": 413, "y": 414, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 5, "t": 187.745, "action": {"type": "click", "x": 450, "y": 160, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 6, "t": 259.857, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 7, "t": 295.207, "action": {"type": "click", "x": 619, "y": 155, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 8, "t": 356.659, "action": {"type": "click", "x": 150, "y": 60, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"_end": true, "n": 8}

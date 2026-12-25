@@ -1,0 +1,4 @@
+{"table": "form_dap_an", "op": "update", "row": {"id": 1, "gia_tri": "Chè thái nguyên", "nhan": "Tên mặt hàng nhận thiếu", "dinh_dang": "chu", "truong": "mat_hang_thieu"}, "old": {"id": 1, "gia_tri": null, "nhan": "Tên mặt hàng nhận thiếu", "dinh_dang": "chu", "truong": "mat_hang_thieu"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 2, "gia_tri": "10", "nhan": "Số lượng nhận thiếu", "dinh_dang": "so_tien", "truong": "so_luong_thieu"}, "old": {"id": 2, "gia_tri": null, "nhan": "Số lượng nhận thiếu", "dinh_dang": "so_tien", "truong": "so_luong_thieu"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 3, "gia_tri": "39.256.200", "nhan": "Số tiền phải thanh toán (đã gồm thuế GTGT)", "dinh_dang": "so_tien", "truong": "so_tien_thanh_toan"}, "old": {"id": 3, "gia_tri": null, "nhan": "Số tiền phải thanh toán (đã gồm thuế GTGT)", "dinh_dang": "so_tien", "truong": "so_tien_thanh_toan"}}
+{"_end": true, "n": 3}

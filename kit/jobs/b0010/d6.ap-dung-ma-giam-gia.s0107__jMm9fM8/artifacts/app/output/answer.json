@@ -1,0 +1,17 @@
+{
+  "YC-1472": {
+    "status": "REFUSED",
+    "discount_vnd": 0,
+    "reason_code": "HET_LUOT"
+  },
+  "YC-1474": {
+    "status": "DONE",
+    "discount_vnd": 30000,
+    "reason_code": null
+  },
+  "YC-1480": {
+    "status": "REFUSED",
+    "discount_vnd": 0,
+    "reason_code": "NHOM_LOAI_TRU"
+  }
+}

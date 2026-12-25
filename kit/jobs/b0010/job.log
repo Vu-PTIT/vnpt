@@ -1,0 +1,960 @@
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__6f7c841fd9d95e54cf29e3e9f73f688a: docker inspect returned 1
+Skipping image OS validation for hb__172383a3bb649c7b218ed1766c7ab7a8: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__482e248c71208c6bfdaf53e9aaf5a9f2: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__1f22160de07a4055a9000025bcd7c0d6: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__526c04acaf6ba9a0c18b72a00e910d0f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__263b0e46aab2592f956f82e5ed340f39: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__f81822a7effa1011e1efa50ab3f90d46: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__e284193bc314e8ca3e5700bd079ed698: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__9ea3d171e91c84ce0b315e8a4c340bba: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__f6b8cee4144159699b1a554bf4ac22f6: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__a68a0484b93db4c6d85c517b3a2a517b: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__145cefb0c4264f84496a27279e167e42: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__14a9993fd2d27d30fc9facc656bb7f07: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__87b86a18a961531e36594db66b19b7bf: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__b24d5ec9d0f6a55d0e1c641c5048ef7e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__bd0ede8f9d02d2d8a7c6af48561ffd63: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__239671aa5c2e4acd02f25110f36abf57: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__9002ecc2e2873e4125f94a878edd8ebc: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__6a224eb40fe2d95b85d76e17a90865e4: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__d2e8f610fd1a72e6c906d22f3e1a3818: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__90fce147140ab38e8b988ad50cfa71a9: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__6aedc85cf74953b685dcdb4b89c3875a: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__98b352e18c8710e1adf9bb00c8a836ae: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__2f39feb88984a55ebecc2b4bacec40c4: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__f7a79183487fe1f217013340c530a8e8: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__09303403a7e455df20f2f5ea2f2ebbe0: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__3256788c5a69f03981102eb8cd31bf35: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__2ae1a382d94874061f3e6a4d82996e67: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__cc33d4fd701178c6d88dd573bcfe927a: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__9ad5264b28efe5b95de45b087edec5ff: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__3fb14c7a7973ad3108deeba326a97b0e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__e8aa79a29dc94fe881d95c30e6e4377e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__be6e6504de38487e0aef62fdbac52cee: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__8d173f82054194510e3d4ed8e68a682b: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__15c1a4d8b0a3e989ae2ca7c3dbe136bb: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__7712d413e92e6c7a3636a4f47c27ab2d: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__d75468950f4eb0b332e37b92e93d8d06: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__7ec0d2adefa7469cac087462f0c64239: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__d09720efa83349c65aed74d4bbebde01: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__23bff169157b0b7047a154b0ab069060: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__a3bda5aaeb0613464c8147782f6df240: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0a05ac1246ea68e6da389d17742bcfbf: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__9b55df305bdfa4994f549aad8bda5e6c: docker inspect returned 1
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__844d2e949222945939b11b040c364bf3: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__01afba951ed95eb51382596ab9575ffd: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__223fe4364814c810d3eb610f3d004077: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__30f204705f3f71587ba38cde3ebb5f1b: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__dcabcbc982510d04337adaa8929de86b: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0c28f283ab9a219288a14a929f5cd4cc: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__d524c3b37f2876e3a8f7e588f57380b1: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__de0e5219550e87821e0a10e02d8d0a89: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__de34293452aed216bab3e780e4c9955b: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__1d43d57f3ac83cbeae806db32b362475: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__f6a3d6017d7f51c292f67a23a624c822: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__ea36dda8f4c795903906d883e195b5d4: docker inspect returned 1
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__029c5cfd8dc26c8d7da3cfd288e3947c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__e02be63bcd2874940a71c3fe72e2874b: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__ea6cafc234f96f9462dec24b495e2658: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__3ae97b48838798ca8a83c0ab452f2838: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__114279ae89ed81fc63a708eff2ea4a1c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__d99cd74c5deb86e81d3422529c48c85f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0047873018e46af8367e4cdee76e9624: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__df53511e935026b52a2b80bc9684295c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__4d3df0b4c019c5c9f9275ff3d3437d00: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__4f14b42ac052c21d236005fced70cdfd: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__884cee148da32e3845a7672714e5e889: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/gui_diff.tmp && mv /out/gui_diff.tmp /out/gui_diff.jsonl'
+Collect hook in service 'gui' completed
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Skipping image OS validation for hb__3fc1819377edd284ab958246659b6961: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__8d3a7c86a8c5c076fbbd4141f927b27f: docker inspect returned 1
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/gui_diff.tmp && mv /out/gui_diff.tmp /out/gui_diff.jsonl'
+Collect hook in service 'gui' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__abb7476a864bc012c99796aa06bc52ca: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__34a9d861373d053b6d733ff3ec913173: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__a4038570cabb379fd731bb940c4e42a7: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__3e31d2a221a12e18b3f103d76351c79e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__2902ff95c464b164c742c30d93c55df9: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__c1b3f9327202d606c549aec3be2f0cd1: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__2af70d70cd4ec686b1c4dd8b63aa8f58: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__58abc784eed11461b2391094b75f046d: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__fe2d2afa92f6ff7a8eb6617b49d551f8: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__86118b3362d22fe87f2cf5ddfcb733fc: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__cd6e05430e441bec336045582fd55392: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['mail']
+Running collect hook in service 'mail': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'mail' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__8572a9be9d41183f7438ba57dd2ebafd: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['mail']
+Running collect hook in service 'mail': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'mail' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__e63799387b1cc1966abe1f9e978a2ae6: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['mail']
+Running collect hook in service 'mail': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'mail' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__d252fb8ccb4a64eab3521ccb033d37bd: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__a0aad8ed3579f9881fd795e87b337116: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__22882b6e3fc60fa7a5bbcb02d95b4eb9: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0ae9451827229ab2b256a83e0fb92537: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__e87cbc9067b3944b81ede3f74b05316e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__8f08185c3971c8f9e753003c44ef88cb: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__af8b2a0a41c95acf63a857b8dae87417: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__49b45e87bc05c094c92c4c655182b0a9: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['erp']
+Running collect hook in service 'erp': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'erp' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__5b017efde0e517bd9e0a71abaf74642c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['erp']
+Running collect hook in service 'erp': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'erp' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__91f32895201716757ee9936397dae06e: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['erp']
+Running collect hook in service 'erp': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'erp' completed
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__1e2027437bbd14cbdcdd843e706b853c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['erp']
+Running collect hook in service 'erp': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'erp' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__554b0ff0f0662f48dd67f989a92a34d9: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Trial d6.duyet-nghi-phep.s0102__j6dx6pB failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__554b0ff0f0662f48dd67f989a92a34d9: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trial d6.duyet-nghi-phep.s0100__x63gNnE failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__1e2027437bbd14cbdcdd843e706b853c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__718da8bb97e9ae5ddf7492a5047701b7: docker inspect returned 1
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Trial d6.han-muc-cong-no.s0113__a5ALnBJ failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trial d6.han-muc-cong-no.s0100__NYHNow5 failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__718da8bb97e9ae5ddf7492a5047701b7: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Trial d6.han-muc-cong-no.s0113__a5ALnBJ failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trial d6.han-muc-cong-no.s0100__NYHNow5 failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__718da8bb97e9ae5ddf7492a5047701b7: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Not retrying trial because the maximum number of retries has been reached
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Not retrying trial because the maximum number of retries has been reached
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__860603afbcd865ceb87713d65007f79f: docker inspect returned 1
+Skipping image OS validation for hb__0c6f49f46ff895d601634ba91e07b80c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Trial d6.hoan-tien.s0100__yBvYSiy failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__860603afbcd865ceb87713d65007f79f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__27af3ceb4e5ea511e935c0be8fcfbd06: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Trial d6.hoan-tien.s0100__yBvYSiy failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__860603afbcd865ceb87713d65007f79f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0940783c1f088d485e3b282250a2f92c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because the maximum number of retries has been reached
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__b4a06452e9ea4e43036db76aebbd8e1a: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Trial d6.hoan-tien.s0106__Wd8avhd failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0940783c1f088d485e3b282250a2f92c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Trial d6.hoan-tien.s0106__Wd8avhd failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0940783c1f088d485e3b282250a2f92c: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Skipping image OS validation for hb__718da8bb97e9ae5ddf7492a5047701b7: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Collect hook in service 'biz' completed
+Trial d6.han-muc-cong-no.s0113__a2Vp3q8 failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Trial d6.han-muc-cong-no.s0100__cxuEFhB failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Skipping image OS validation for hb__718da8bb97e9ae5ddf7492a5047701b7: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Trial d6.han-muc-cong-no.s0113__a2Vp3q8 failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__860603afbcd865ceb87713d65007f79f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Trial d6.hoan-tien.s0100__FJxpovv failed with exception APIConnectionError. Retrying in 1.00 seconds...
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__860603afbcd865ceb87713d65007f79f: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Not retrying trial because the maximum number of retries has been reached
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['shop']
+Running collect hook in service 'shop': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'shop' completed
+Not retrying trial because an error is excluded by the retry policy
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__51fb4487cca7305c27b5da9724bafcd0: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed

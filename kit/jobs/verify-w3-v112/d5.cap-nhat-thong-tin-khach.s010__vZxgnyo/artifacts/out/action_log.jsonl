@@ -1,0 +1,35 @@
+{"seq": 1, "t": 13.203, "action": {"type": "click", "x": 64, "y": 94, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 2, "t": 24.541, "action": {"type": "click", "x": 55, "y": 94, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 3, "t": 37.325, "action": {"type": "click", "x": 48, "y": 100, "button": "left"}, "ok": true, "window": "Yêu cầu hỗ trợ · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 4, "t": 67.043, "action": {"type": "click", "x": 37, "y": 224, "button": "left"}, "ok": true, "window": "Yêu cầu YC-601 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 5, "t": 89.564, "action": {"type": "key", "keys": ["alt", "left"]}, "ok": true, "window": "Yêu cầu hỗ trợ · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 6, "t": 90.209, "action": {"type": "click", "x": 34, "y": 244, "button": "left"}, "ok": true, "window": "Yêu cầu YC-602 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 7, "t": 102.366, "action": {"type": "key", "keys": ["alt", "left"]}, "ok": true, "window": "Yêu cầu hỗ trợ · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 8, "t": 103.005, "action": {"type": "click", "x": 34, "y": 264, "button": "left"}, "ok": true, "window": "Yêu cầu YC-602 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 9, "t": 123.312, "action": {"type": "click", "x": 48, "y": 100, "button": "left"}, "ok": true, "window": "Yêu cầu hỗ trợ · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 10, "t": 132.478, "action": {"type": "click", "x": 34, "y": 284, "button": "left"}, "ok": true, "window": "Yêu cầu YC-603 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 11, "t": 144.265, "action": {"type": "click", "x": 213, "y": 102, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 12, "t": 178.925, "action": {"type": "click", "x": 55, "y": 254, "button": "left"}, "ok": true, "window": "Thư M-602 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 13, "t": 245.997, "action": {"type": "click", "x": 17, "y": 65, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 14, "t": 258.517, "action": {"type": "click", "x": 30, "y": 273, "button": "left"}, "ok": true, "window": "Thư M-601 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 15, "t": 303.392, "action": {"type": "click", "x": 17, "y": 65, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 16, "t": 304.537, "action": {"type": "click", "x": 30, "y": 182, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 17, "t": 320.897, "action": {"type": "click", "x": 27, "y": 227, "button": "left"}, "ok": true, "window": "Thư M-603 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 18, "t": 371.678, "action": {"type": "click", "x": 48, "y": 100, "button": "left"}, "ok": true, "window": "Yêu cầu hỗ trợ · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 19, "t": 372.816, "action": {"type": "click", "x": 34, "y": 264, "button": "left"}, "ok": true, "window": "Yêu cầu YC-602 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 20, "t": 381.597, "action": {"type": "click", "x": 42, "y": 356, "button": "left"}, "ok": true, "window": "Yêu cầu YC-602 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 21, "t": 389.177, "action": {"type": "click", "x": 17, "y": 65, "button": "left"}, "ok": true, "window": "Yêu cầu YC-602 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 22, "t": 427.692, "action": {"type": "click", "x": 50, "y": 103, "button": "left"}, "ok": true, "window": "Yêu cầu hỗ trợ · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 23, "t": 438.483, "action": {"type": "click", "x": 33, "y": 281, "button": "left"}, "ok": true, "window": "Yêu cầu YC-603 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 24, "t": 439.627, "action": {"type": "click", "x": 42, "y": 356, "button": "left"}, "ok": true, "window": "Yêu cầu YC-603 · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 25, "t": 446.82, "action": {"type": "click", "x": 166, "y": 103, "button": "left"}, "ok": true, "window": "Đơn hàng · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 26, "t": 482.727, "action": {"type": "click", "x": 213, "y": 102, "button": "left"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 27, "t": 505.192, "action": {"type": "double_click", "x": 150, "y": 526}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 28, "t": 505.864, "action": {"type": "type", "text": "admin@minhhanh.vn"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 29, "t": 506.585, "action": {"type": "double_click", "x": 390, "y": 526}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 30, "t": 507.246, "action": {"type": "type", "text": "Re: De nghi cap nhat dia chi doanh nghiep - KH-601"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 31, "t": 507.966, "action": {"type": "double_click", "x": 660, "y": 526}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 32, "t": 508.625, "action": {"type": "type", "text": "M-601"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 33, "t": 509.354, "action": {"type": "double_click", "x": 912, "y": 515}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 34, "t": 510.017, "action": {"type": "type", "text": "Kết quả cập nhật: TU_CHOI\nMã khách hàng: KH-601\nMã lý do: THIEU_DAU\nĐịa chỉ mới: Không"}, "ok": true, "window": "Hộp thư đến · Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"_end": true, "n": 34}

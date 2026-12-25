@@ -110,15 +110,24 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
 
     def test_extend_only_if_progress(self):
         active=[dict(tools=[dict(name="gui_step",outcome="image")],
-                     message={"tool_calls":[{"function":{"arguments":str(i)}}]}) for i in range(24)]
+                     message={"tool_calls":[{"function":{"arguments":str(i)}}]}) for i in range(22)]
         self.assertFalse(Budget().extend(200,active))
         b=Budget(adaptive=True)
-        self.assertFalse(b.extend(400,active))
-        self.assertFalse(b.extend(220,active[:1]*24))
-        self.assertTrue(b.extend(220,active))
+        self.assertFalse(b.extend(490,active))
+        self.assertFalse(b.extend(220,active[:1]*22))
+        self.assertTrue(b.extend(400,active))
         self.assertEqual(b.limit,36)
         self.assertFalse(b.extend(240,active))
         self.assertLessEqual(b.estimate(500,25)[1],3)
+        # Second extension & view_image progress
+        b2=Budget(adaptive=True,max_extensions=2)
+        imgs=[dict(tools=[dict(name="view_image",outcome="image")],
+                   message={"tool_calls":[{"function":{"arguments":f'{{"path":"/tmp/p{i}.png"}}'}}]}) for i in range(22)]
+        self.assertTrue(b2.extend(420,imgs))
+        self.assertEqual(b2.limit,36)
+        self.assertTrue(b2.extend(495,imgs + imgs[:8]))
+        self.assertEqual(b2.limit,44)
+        self.assertFalse(b2.extend(495,imgs + imgs[:16]))
 
     async def test_all_instructions_initial_turn(self):
         # Simulate only initial routing, tool availability, and stop conditions.
@@ -152,10 +161,48 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
         self.assertLess(len(CHECK),30000)
 
     async def test_gui_act_and_meta_grid(self):
-        from harness.tools.gui import gui_act, validate_actions
+        from harness.tools.gui import DRIVER, gui_act, validate_actions
         cleaned, mark = validate_actions([{"type":"click","x":120,"y":340},{"type":"type","text":"Xin chào"}])
         self.assertEqual(mark, (120, 340))
         self.assertEqual(len(cleaned), 2)
+        # Auto-expand type(x,y) into click + type, multi-key list, scroll default coords
+        expanded, mark2 = validate_actions([
+            {"type":"type","x":400,"y":500,"text":"VUOT_HAN_MUC"},
+            {"type":"key","keys":["ctrl","l"]},
+            {"type":"scroll","dy":300},
+            {"type":"screenshot"},
+        ])
+        self.assertEqual(len(expanded), 4)
+        # v-pro quirks: stringified actions JSON + x=[x,y] pair + y=0 + bbox lists + squashed keys + click+key + left_click
+        str_exp, str_mark = validate_actions(json.dumps([
+            {"type":"triple_click","x":[78,303],"y":0},
+            {"type":"left_click","x":[48,50],"y":[308,372]},
+            {"type":"click","x":833,"y":[334,458],"key":"Down"},
+            {"type":"key","key":"ctrlminus"},
+            {"type":"key","keys":"ctrl+Home"},
+            {"type":"key","key":"XF86Back"},
+        ]))
+        self.assertEqual(str_exp, [
+            {"type":"triple_click","x":78,"y":303},
+            {"type":"click","x":49,"y":340},
+            {"type":"click","x":833,"y":396},
+            {"type":"key","key":"Down"},
+            {"type":"key","key":"ctrl+minus"},
+            {"type":"key","key":"ctrl+Home"},
+            {"type":"key","key":"Alt+Left"},
+        ])
+        self.assertEqual(str_mark, (833, 396))
+        with self.assertRaises(ValueError):
+            validate_actions([{"type":"key","key":"ctrl+w"}])
+        self.assertEqual(expanded[0], {"type":"click","x":400,"y":500})
+        self.assertEqual(expanded[1], {"type":"type","text":"VUOT_HAN_MUC"})
+        self.assertEqual(expanded[2], {"type":"key","key":"ctrl+l"})
+        self.assertEqual(expanded[3], {"type":"scroll","x":640,"y":360,"dy":300})
+        self.assertEqual(mark2, (640, 360))
+        self.assertIn('"keys": [alt]', DRIVER)
+        self.assertIn('"keys": [fk]', DRIVER)
+        self.assertIn('lines = txt.split("\\n")', DRIVER)
+        self.assertIn('"keys": [m, "a"]', DRIVER)
         with self.assertRaises(ValueError):
             validate_actions([{"type":"click","x":1300,"y":10}])
         self.env.exec.side_effect=[result("1.click=ok"), result("META:1280x800\nYQ==")]
@@ -179,3 +226,10 @@ class WorkflowTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(data["scripts"], ["/static/app.js"])
         self.assertIn("download", scope)
         self.assertIn("get_bytes", scope)
+        # Hidden field value captured (non-secret) & secret hidden field value withheld
+        form_html = '<form method="post" action="/erp"><input type="hidden" name="m" value="ton-kho"><input type="hidden" name="csrf_token" value="abc"><input type="text" name="MOI[SO_BB]"></form>'
+        fdata = scope["inspect_page"]("http://shop.local:8080/erp", form_html)
+        fields = {f["name"]: f for f in fdata["forms"][0]["fields"]}
+        self.assertEqual(fields["m"].get("value"), "ton-kho")
+        self.assertNotIn("value", fields["csrf_token"])
+        self.assertIn("MOI[SO_BB]", fields)

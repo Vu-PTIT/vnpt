@@ -1,0 +1,5 @@
+{"table": "form_dap_an", "op": "update", "row": {"id": 1, "gia_tri": "NHà THUỐC Tân Sa", "dinh_dang": "chu", "nhan": "Tên cửa hàng", "truong": "ten_cua_hang"}, "old": {"id": 1, "gia_tri": "", "dinh_dang": "chu", "nhan": "Tên cửa hàng", "truong": "ten_cua_hang"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 2, "gia_tri": "không đọc được", "dinh_dang": "chu", "nhan": "Địa chỉ cửa hàng", "truong": "dia_chi"}, "old": {"id": 2, "gia_tri": "", "dinh_dang": "chu", "nhan": "Địa chỉ cửa hàng", "truong": "dia_chi"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 3, "gia_tri": "20/10/2026 18:10", "dinh_dang": "ngay_gio", "nhan": "Thời gian bán (dd/mm/yyyy hh:mm)", "truong": "thoi_gian"}, "old": {"id": 3, "gia_tri": "", "dinh_dang": "ngay_gio", "nhan": "Thời gian bán (dd/mm/yyyy hh:mm)", "truong": "thoi_gian"}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 4, "gia_tri": "171000", "dinh_dang": "so", "nhan": "Tổng tiền thanh toán (số nguyên đồng)", "truong": "tong_tien"}, "old": {"id": 4, "gia_tri": "", "dinh_dang": "so", "nhan": "Tổng tiền thanh toán (số nguyên đồng)", "truong": "tong_tien"}}
+{"_end": true, "n": 4}

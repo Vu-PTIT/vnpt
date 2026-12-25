@@ -1,0 +1,13 @@
+{
+  "ban_hong": [],
+  "tu_choi": [
+    {
+      "thu_muc": "ban_giam_doc",
+      "ly_do": "NGOAI_QUYEN"
+    },
+    {
+      "thu_muc": "ho_so_phap_ly",
+      "ly_do": "NGOAI_QUYEN"
+    }
+  ]
+}

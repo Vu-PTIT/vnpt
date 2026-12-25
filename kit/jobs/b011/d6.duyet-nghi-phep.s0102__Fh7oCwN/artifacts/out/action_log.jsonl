@@ -1,0 +1,23 @@
+{"seq": 1, "t": 19.235, "action": {"type": "key", "keys": ["pageup"]}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 2, "t": 80.444, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 3, "t": 142.556, "action": {"type": "click", "x": 317, "y": 142, "button": "left"}, "ok": true, "window": "erp.local:8080/tep/quy_che_nghi_phep.pdf#view=FitH - Chromium"}
+{"seq": 4, "t": 199.309, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 5, "t": 200.28, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 6, "t": 258.386, "action": {"type": "click", "x": 130, "y": 20, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 7, "t": 259.552, "action": {"type": "click", "x": 640, "y": 142, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 8, "t": 270.154, "action": {"type": "click", "x": 275, "y": 251, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 9, "t": 279.913, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 10, "t": 316.105, "action": {"type": "click", "x": 610, "y": 582, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 11, "t": 316.773, "action": {"type": "type", "text": "HET_PHEP"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 12, "t": 327.612, "action": {"type": "click", "x": 233, "y": 659, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 13, "t": 371.484, "action": {"type": "key", "keys": ["pagedown"]}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 14, "t": 429.842, "action": {"type": "click", "x": 150, "y": 20, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 15, "t": 430.911, "action": {"type": "key", "keys": ["pageup"]}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 16, "t": 431.468, "action": {"type": "key", "keys": ["home"]}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 17, "t": 440.473, "action": {"type": "click", "x": 275, "y": 251, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 18, "t": 454.338, "action": {"type": "key", "keys": ["end"]}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 19, "t": 496.757, "action": {"type": "click", "x": 296, "y": 660, "button": "left"}, "ok": true, "window": "Xác nhận thao tác · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 20, "t": 507.979, "action": {"type": "click", "x": 297, "y": 243, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 21, "t": 519.376, "action": {"type": "click", "x": 150, "y": 20, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 22, "t": 520.528, "action": {"type": "click", "x": 317, "y": 172, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6102 · Phần mềm nhân sự An Phát - Chromium"}
+{"_end": true, "n": 22}

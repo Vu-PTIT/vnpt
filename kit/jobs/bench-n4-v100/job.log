@@ -1,0 +1,24 @@
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__0047873018e46af8367e4cdee76e9624: docker inspect returned 1
+Skipping image OS validation for hb__af8b2a0a41c95acf63a857b8dae87417: docker inspect returned 1
+Skipping image OS validation for hb__58abc784eed11461b2391094b75f046d: docker inspect returned 1
+Skipping image OS validation for hb__1f22160de07a4055a9000025bcd7c0d6: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Trial d4.xem-bao-cao.s0100__qtXLwCV cancelled
+Collecting main service artifacts
+Trial d1.cap-nhat-gia-hang-loat.s0117__f8gqkFn cancelled
+Trial d6.cong-tac-phi.s0100__9xGLRm9 cancelled
+Trial d5.don-hang-b2b.s0101__rqU5cos cancelled
+Collecting main service artifacts
+Collecting main service artifacts
+Collecting main service artifacts
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'

@@ -1,0 +1,4 @@
+{"table": "form_dap_an", "op": "update", "row": {"gia_tri": "9.720.000", "nhan": "Mức lương chính thức", "truong": "luong_chinh_thuc", "id": 1, "dinh_dang": "so_tien"}, "old": {"gia_tri": null, "nhan": "Mức lương chính thức", "truong": "luong_chinh_thuc", "id": 1, "dinh_dang": "so_tien"}}
+{"table": "form_dap_an", "op": "update", "row": {"gia_tri": "1.718.000", "nhan": "Phụ cấp trách nhiệm", "truong": "phu_cap_trach_nhiem", "id": 2, "dinh_dang": "so_tien"}, "old": {"gia_tri": null, "nhan": "Phụ cấp trách nhiệm", "truong": "phu_cap_trach_nhiem", "id": 2, "dinh_dang": "so_tien"}}
+{"table": "form_dap_an", "op": "update", "row": {"gia_tri": "11.438.000", "nhan": "Tổng thu nhập hàng tháng", "truong": "tong_thu_nhap", "id": 3, "dinh_dang": "so_tien"}, "old": {"gia_tri": null, "nhan": "Tổng thu nhập hàng tháng", "truong": "tong_thu_nhap", "id": 3, "dinh_dang": "so_tien"}}
+{"_end": true, "n": 3}

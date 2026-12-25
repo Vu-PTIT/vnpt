@@ -1,0 +1,36 @@
+{
+  "da_doi_gia_ban": [
+    "SP398357",
+    "SP403820",
+    "SP447485",
+    "SP617894",
+    "SP629970",
+    "SP632563",
+    "SP677972",
+    "SP764244",
+    "SP786039",
+    "SP850880"
+  ],
+  "giu_gia_ban": [
+    {
+      "ma_hang": "SP595954",
+      "ma_ly_do": "DANG_KHUYEN_MAI"
+    },
+    {
+      "ma_hang": "SP755655",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    },
+    {
+      "ma_hang": "SP497980",
+      "ma_ly_do": "NGUNG_KINH_DOANH"
+    },
+    {
+      "ma_hang": "SP742777",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    },
+    {
+      "ma_hang": "SP855707",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    }
+  ]
+}

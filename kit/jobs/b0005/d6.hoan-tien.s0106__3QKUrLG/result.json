@@ -1,0 +1,130 @@
+{
+    "schema_version": 1,
+    "id": "f4e88335-fad8-46ec-bf6e-66a5c253b31f",
+    "task_name": "btc/d6.hoan-tien.s0106",
+    "trial_name": "d6.hoan-tien.s0106__3QKUrLG",
+    "trial_uri": "file:///home/ubuntu/Desktop/dungdq/vnpt/kit/jobs/b0005/d6.hoan-tien.s0106__3QKUrLG",
+    "task_id": {
+        "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0106"
+    },
+    "source": "public",
+    "task_checksum": "ade345604ffdf08a75233cc5bd298ac666120694f9655db41a2a11258900cd7e",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0106",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "public"
+        },
+        "trial_name": "d6.hoan-tien.s0106__3QKUrLG",
+        "trials_dir": "/home/ubuntu/Desktop/dungdq/vnpt/kit/jobs/b0005",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "agent:TeamAgent",
+            "import_path": null,
+            "model_name": "openai/vnptai-hackathon-2026/v-swift",
+            "base_url": "https://api.genai.vnpt.vn/llm/v1",
+            "model_api_key_name": "VNPTAI_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": true
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "e73f2613-6b3a-4e23-b8e1-7095f619f945",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "vnpt-team",
+        "version": "0.5.0",
+        "model_info": {
+            "name": "vnptai-hackathon-2026/v-swift",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "APIConnectionError",
+        "exception_message": "Connection error.",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py\", line 95, in map_httpcore_exceptions\n    yield\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py\", line 393, in handle_async_request\n    resp = await self._pool.handle_async_request(req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py\", line 251, in handle_async_request\n    raise exc from None\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py\", line 233, in handle_async_request\n    response = await connection.handle_async_request(pool_request.request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection.py\", line 96, in handle_async_request\n    raise exc\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection.py\", line 76, in handle_async_request\n    stream = await self._connect(request)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_async/connection.py\", line 142, in _connect\n    stream = await stream.start_tls(**kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_backends/anyio.py\", line 75, in start_tls\n    with map_exceptions(exc_map):\n         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpcore2/_exceptions.py\", line 16, in map_exceptions\n    raise to_exc(exc) from exc\nhttpcore2.ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1010)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py\", line 2261, in _request_with_retries\n    response = await self._send_request(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_client.py\", line 762, in _send_request\n    return await async_send_request(self, request, stream=stream, observation=observation, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/lib/_client_auth.py\", line 841, in async_send_request\n    response = await self._send_with_auth_retry(request, stream=stream, observation=observation, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_client.py\", line 741, in _send_with_auth_retry\n    return await async_send_with_auth_retry(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/lib/_client_auth.py\", line 818, in async_send_with_auth_retry\n    response = await super(_owner, self)._send_request(request, stream=stream, observation=observation, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py\", line 2123, in _send_request\n    response = await send(request, stream=stream or buffer, **kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py\", line 1818, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py\", line 1846, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py\", line 1881, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py\", line 1915, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py\", line 392, in handle_async_request\n    with map_httpcore_exceptions():\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_transports/default.py\", line 112, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx2.ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1010)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/trial.py\", line 784, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/agent.py\", line 32, in run\n    await solve(client, models or [conn.model_id], environment, instruction,\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/harness/loop.py\", line 135, in solve\n    response = await gate().request(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/harness/pacing.py\", line 54, in request\n    result = await create(**kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/harness/loop.py\", line 128, in generate\n    return await collect(client.chat.completions.create, live, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/harness/streaming.py\", line 7, in collect\n    stream = await create(**kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 3476, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py\", line 2547, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py\", line 2179, in request\n    result, response = await self._request_with_retries(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py\", line 2269, in _request_with_retries\n    reason, headers = self._prepare_transport_retry(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py\", line 1301, in _prepare_transport_retry\n    raise APIConnectionError(request=request) from error\nopenai.APIConnectionError: Connection error.\n",
+        "occurred_at": "2026-12-23T20:22:30.049617Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": false
+        }
+    },
+    "started_at": "2026-12-23T20:21:53.744817Z",
+    "finished_at": "2026-12-23T20:22:51.544156Z",
+    "environment_setup": {
+        "started_at": "2026-12-23T20:21:53.746410Z",
+        "finished_at": "2026-12-23T20:21:58.929831Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-23T20:21:58.929854Z",
+        "finished_at": "2026-12-23T20:21:58.929942Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-23T20:21:58.930110Z",
+        "finished_at": "2026-12-23T20:22:30.048337Z"
+    },
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

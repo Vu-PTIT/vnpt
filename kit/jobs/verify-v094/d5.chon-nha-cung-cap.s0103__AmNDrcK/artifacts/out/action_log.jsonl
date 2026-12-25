@@ -1,0 +1,23 @@
+{"seq": 1, "t": 6.567, "action": {"type": "click", "x": 70, "y": 350, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 2, "t": 9.753, "action": {"type": "click", "x": 100, "y": 350, "button": "left"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 3, "t": 19.88, "action": {"type": "click", "x": 20, "y": 55, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 4, "t": 73.151, "action": {"type": "click", "x": 60, "y": 350, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 5, "t": 84.895, "action": {"type": "click", "x": 50, "y": 350, "button": "left"}, "ok": true, "window": "Hộp thư · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 6, "t": 126.49, "action": {"type": "click", "x": 150, "y": 350, "button": "left"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 7, "t": 251.127, "action": {"type": "key", "keys": ["ctrl", "home"]}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 8, "t": 251.804, "action": {"type": "key", "keys": ["pageup"]}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 9, "t": 352.119, "action": {"type": "click", "x": 100, "y": 150, "button": "left"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 10, "t": 358.229, "action": {"type": "click", "x": 80, "y": 220, "button": "left"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 11, "t": 382.306, "action": {"type": "click", "x": 375, "y": 62, "button": "left"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 12, "t": 382.99, "action": {"type": "key", "keys": ["ctrl", "a"]}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 13, "t": 383.784, "action": {"type": "type", "text": "mail.local:8080/#/mails/M-501"}, "ok": true, "window": "Báo giá thiết bị văn phòng - Công ty Cổ phần Giải pháp Đông Á · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 14, "t": 384.458, "action": {"type": "key", "keys": ["enter"]}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 15, "t": 389.318, "action": {"type": "click", "x": 180, "y": 350, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 16, "t": 392.205, "action": {"type": "click", "x": 210, "y": 20, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 17, "t": 433.314, "action": {"type": "click", "x": 35, "y": 470, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 18, "t": 449.261, "action": {"type": "click", "x": 348, "y": 364, "button": "left"}, "ok": true, "window": "Quy chế mua sắm nội bộ - Chromium"}
+{"seq": 19, "t": 483.323, "action": {"type": "click", "x": 50, "y": 20, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 20, "t": 490.136, "action": {"type": "click", "x": 100, "y": 220, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 21, "t": 497.824, "action": {"type": "click", "x": 50, "y": 220, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"seq": 22, "t": 502.0, "action": {"type": "click", "x": 40, "y": 220, "button": "left"}, "ok": true, "window": "Yêu cầu tổng hợp báo giá ngày 20/07/2026 · Hộp thư Mua sắm Hòa Bình - Chromium"}
+{"_end": true, "n": 22}

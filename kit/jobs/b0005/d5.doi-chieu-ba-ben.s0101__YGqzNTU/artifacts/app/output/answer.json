@@ -1,0 +1,56 @@
+{
+  "phieu_chi": {
+    "PC-2100": {
+      "status": "Từ chối",
+      "reason_code": "SAI_MST",
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2101": {
+      "status": "Từ chối",
+      "reason_code": "TRUNG_HOA_DON",
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2102": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2103": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2104": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2105": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2106": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 0,
+      "but_toan": []
+    },
+    "PC-2107": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 0,
+      "but_toan": []
+    }
+  },
+  "hoa_don_lech": [
+    "0000801",
+    "0000802"
+  ]
+}

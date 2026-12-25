@@ -1,0 +1,11 @@
+{"seq": 1, "t": 7.298, "action": {"type": "click", "x": 200, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 2, "t": 11.438, "action": {"type": "click", "x": 200, "y": 280, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 3, "t": 66.837, "action": {"type": "click", "x": 183, "y": 217, "button": "left"}, "ok": true, "window": "Quy chế duyệt phiếu chi - Chromium"}
+{"seq": 4, "t": 76.171, "action": {"type": "click", "x": 100, "y": 50, "button": "left"}, "ok": true, "window": "Quy chế duyệt phiếu chi - Chromium"}
+{"seq": 5, "t": 84.998, "action": {"type": "click", "x": 100, "y": 30, "button": "left"}, "ok": true, "window": "Phiếu chi - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 6, "t": 91.325, "action": {"type": "click", "x": 50, "y": 450, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4527 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 7, "t": 121.485, "action": {"type": "click", "x": 1000, "y": 650, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4527 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 8, "t": 131.537, "action": {"type": "click", "x": 1000, "y": 650, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4527 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 9, "t": 139.247, "action": {"type": "click", "x": 800, "y": 650, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4527 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"seq": 10, "t": 230.784, "action": {"type": "click", "x": 100, "y": 50, "button": "left"}, "ok": true, "window": "Phiếu chi PC-4527 - Duyệt phiếu chi Đông Đô - Chromium"}
+{"_end": true, "n": 10}

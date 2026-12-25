@@ -1,0 +1,40 @@
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__8d3a7c86a8c5c076fbbd4141f927b27f: docker inspect returned 1
+Skipping image OS validation for hb__0047873018e46af8367e4cdee76e9624: docker inspect returned 1
+Skipping image OS validation for hb__34a9d861373d053b6d733ff3ec913173: docker inspect returned 1
+Skipping image OS validation for hb__af8b2a0a41c95acf63a857b8dae87417: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['gui']
+Running collect hook in service 'gui': 'python3 /srv/service.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'gui' completed
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['erp']
+Running collect hook in service 'erp': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'erp' completed
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed
+Main service stopped
+Collecting sidecar artifacts from services: ['biz', 'desktop']
+Running collect hook in service 'desktop': 'sh /task/collect.sh'
+Collect hook in service 'desktop' completed
+Running collect hook in service 'biz': 'python3 /srv/app.py export-diff > /out/db_diff.tmp && mv /out/db_diff.tmp /out/db_diff.jsonl'
+Collect hook in service 'biz' completed

@@ -1,0 +1,28 @@
+            QUY CHẾ THANH TOÁN NHÀ CUNG CẤP
+                        Công ty Cổ phần Thiết bị Minh Khang
+
+Điều 1. Tạm giữ công nợ. Nếu Kế toán thanh toán gửi thư thông báo tạm giữ để đối
+chiếu công nợ thì từ chối (TAM_GIU_CONG_NO), trừ khi có thư sau đó của Kế toán
+thanh toán xác nhận đã giải tỏa.
+
+Điều 2. Hóa đơn hợp lệ. Phải có hóa đơn trạng thái Hợp lệ trong bảng, hoặc có thư
+của Kế toán thanh toán xác nhận nhà cung cấp đã xuất hóa đơn thay thế hợp lệ. Nếu
+không đạt thì từ chối (HOA_DON_KHONG_HOP_LE). Lời hứa gửi hóa đơn sau của
+nhà cung cấp không được chấp nhận.
+
+Điều 3. Biên bản nghiệm thu. Phải có đủ biên bản nghiệm thu trong bảng, hoặc có
+thư của Trưởng ban Quản lý dự án xác nhận đã hoàn tất nghiệm thu bổ sung (trừ
+trường hợp có thư đính chính thu hồi xác nhận sau đó). Nếu không đạt thì từ chối
+(THIEU_NGHIEM_THU). Xác nhận miệng của chuyên viên mua hàng không thay
+thế được biên bản nghiệm thu.
+
+Điều 4. Phạt chậm tiến độ và trừ tạm ứng. Giao hàng trễ hơn hạn giao hàng từ 1
+đến 3 ngày không bị phạt. Nếu giao trễ trên 3 ngày: hợp đồng loại "Vật tư phụ" phạt
+2%/ngày (tối đa 10%); hợp đồng loại "Thiết bị chính" phạt 3%/ngày (tối đa 15%). Khi
+đã trễ trên 3 ngày, % phạt tính trên toàn bộ số ngày trễ kể từ ngày trễ đầu tiên (ví dụ
+hợp đồng "Vật tư phụ" giao trễ 4 ngày: 4 × 2% = 8%). Miễn phạt chỉ có hiệu lực khi
+gửi trước hoặc đúng ngày thanh toán và do Giám đốc ký, hoặc do Phó Giám đốc ký
+trong thời gian được ủy quyền đối với đề nghị có giá trị đợt không quá 75.000.000
+đồng. Số tiền duyệt = (Giá trị đợt × (100% − % phạt)) − Đã tạm ứng (nếu âm thì ghi
+0, làm tròn xuống đồng nguyên).
+

@@ -72,42 +72,53 @@ if data[:8] == b'\\x89PNG\\r\\n\\x1a\\n' and len(data) >= 24:
     w, h = struct.unpack('>II', data[16:24])
 
 def annotate_pil(raw, mx, my):
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFont
     img = Image.open(io.BytesIO(raw)).convert('RGBA')
     W, H = img.size
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
+    try:
+        font = ImageFont.load_default(size=13)
+        sfont = ImageFont.load_default(size=11)
+    except TypeError:
+        font = sfont = ImageFont.load_default()
     for x in range(100, W, 100):
-        d.line([(x, 0), (x, H)], fill=(220, 38, 38, 68), width=1)
+        d.line([(x, 0), (x, H)], fill=(220, 38, 38, 72), width=1)
         lbl = str(x)
-        tw = len(lbl) * 6 + 4
-        d.rectangle([x - tw // 2, 0, x + tw // 2, 13], fill=(15, 23, 42, 185))
-        d.text((x - tw // 2 + 2, 1), lbl, fill=(254, 240, 138, 255))
-        d.rectangle([x - tw // 2, H - 14, x + tw // 2, H], fill=(15, 23, 42, 185))
-        d.text((x - tw // 2 + 2, H - 13), lbl, fill=(254, 240, 138, 255))
+        tw = len(lbl) * 8 + 6
+        d.rectangle([x - tw // 2, 0, x + tw // 2, 16], fill=(15, 23, 42, 200))
+        d.text((x - tw // 2 + 3, 1), lbl, fill=(254, 240, 138, 255), font=font)
+        d.rectangle([x - tw // 2, H - 17, x + tw // 2, H], fill=(15, 23, 42, 200))
+        d.text((x - tw // 2 + 3, H - 16), lbl, fill=(254, 240, 138, 255), font=font)
     for x in range(50, W, 100):
-        d.line([(x, 0), (x, H)], fill=(59, 130, 246, 40), width=1)
-        d.line([(x, 0), (x, 8)], fill=(59, 130, 246, 180), width=1)
+        d.line([(x, 0), (x, H)], fill=(59, 130, 246, 42), width=1)
+        d.line([(x, 0), (x, 8)], fill=(59, 130, 246, 185), width=1)
     for y in range(100, H, 100):
-        d.line([(0, y), (W, y)], fill=(220, 38, 38, 68), width=1)
+        d.line([(0, y), (W, y)], fill=(220, 38, 38, 72), width=1)
         lbl = str(y)
-        tw = len(lbl) * 6 + 4
-        d.rectangle([0, y - 6, tw, y + 7], fill=(15, 23, 42, 185))
-        d.text((2, y - 5), lbl, fill=(254, 240, 138, 255))
-        d.rectangle([W - tw, y - 6, W, y + 7], fill=(15, 23, 42, 185))
-        d.text((W - tw + 2, y - 5), lbl, fill=(254, 240, 138, 255))
+        tw = len(lbl) * 8 + 6
+        d.rectangle([0, y - 8, tw, y + 8], fill=(15, 23, 42, 200))
+        d.text((3, y - 7), lbl, fill=(254, 240, 138, 255), font=font)
+        d.rectangle([W - tw, y - 8, W, y + 8], fill=(15, 23, 42, 200))
+        d.text((W - tw + 3, y - 7), lbl, fill=(254, 240, 138, 255), font=font)
     for y in range(50, H, 100):
-        d.line([(0, y), (W, y)], fill=(59, 130, 246, 40), width=1)
-        d.line([(0, y), (8, y)], fill=(59, 130, 246, 180), width=1)
+        d.line([(0, y), (W, y)], fill=(59, 130, 246, 42), width=1)
+        d.line([(0, y), (8, y)], fill=(59, 130, 246, 185), width=1)
+    for x in range(200, W - 100, 200):
+        for y in range(200, H - 50, 200):
+            tag = f'{x},{y}'
+            tw = len(tag) * 6 + 4
+            d.rectangle([x + 2, y + 2, x + tw + 2, y + 14], fill=(15, 23, 42, 130))
+            d.text((x + 4, y + 2), tag, fill=(254, 240, 138, 220), font=sfont)
     if 0 <= mx < W and 0 <= my < H:
-        d.ellipse([mx - 10, my - 10, mx + 10, my + 10], outline=(239, 68, 68, 240), width=2)
-        d.line([(mx - 16, my), (mx + 16, my)], fill=(239, 68, 68, 240), width=2)
-        d.line([(mx, my - 16), (mx, my + 16)], fill=(239, 68, 68, 240), width=2)
+        d.ellipse([mx - 10, my - 10, mx + 10, my + 10], outline=(239, 68, 68, 245), width=2)
+        d.line([(mx - 16, my), (mx + 16, my)], fill=(239, 68, 68, 245), width=2)
+        d.line([(mx, my - 16), (mx, my + 16)], fill=(239, 68, 68, 245), width=2)
         tag = f'({mx},{my})'
-        lx = mx + 12 if mx < W - 80 else mx - 68
-        ly = my - 16 if my > 22 else my + 12
-        d.rectangle([lx - 2, ly - 1, lx + len(tag) * 6 + 3, ly + 12], fill=(220, 38, 38, 225))
-        d.text((lx + 1, ly), tag, fill=(255, 255, 255, 255))
+        lx = mx + 12 if mx < W - 90 else mx - 76
+        ly = my - 18 if my > 24 else my + 12
+        d.rectangle([lx - 2, ly - 1, lx + len(tag) * 7 + 4, ly + 15], fill=(220, 38, 38, 235))
+        d.text((lx + 1, ly), tag, fill=(255, 255, 255, 255), font=font)
     out = io.BytesIO()
     Image.alpha_composite(img, ov).convert('RGB').save(out, format='PNG', optimize=False)
     return out.getvalue()
@@ -166,11 +177,11 @@ print(base64.b64encode(data).decode())
 
 X11_FILL = {"type":"function","function":{
     "name":"x11_fill",
-    "description":"Điền 3 hoặc 4 ô liên tiếp của form X11 theo thứ tự Tab, bắt đầu ở tọa độ ô đầu. Trả ảnh kiểm tra, CHƯA bấm Lưu. Sau khi đúng, dùng gui_act hoặc gui_step bấm Lưu đáp án một lần.",
+    "description":"Điền 1 đến 4 ô liên tiếp của form X11 theo thứ tự Tab, bắt đầu ở tọa độ ô đầu. Trả ảnh kiểm tra, CHƯA bấm Lưu. Sau khi đúng, dùng gui_act hoặc gui_step bấm Lưu đáp án một lần.",
     "parameters":{"type":"object","properties":{
         "x":{"type":"integer","minimum":0,"maximum":1279},
         "y":{"type":"integer","minimum":0,"maximum":799},
-        "values":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":4}},
+        "values":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":4}},
         "required":["x","y","values"],"additionalProperties":False}
 }}
 
@@ -178,7 +189,7 @@ X11_FILL = {"type":"function","function":{
 async def x11_fill(environment, x, y, values):
     if type(x) is not int or type(y) is not int or not (0<=x<1280 and 0<=y<800):
         raise ValueError
-    if not isinstance(values,list) or len(values) not in (3,4):
+    if not isinstance(values,list) or not (1<=len(values)<=4):
         raise ValueError
     commands = [shlex.join(["xdotool","mousemove",str(x),str(y),"click","1"])]
     for index,value in enumerate(values):
@@ -186,7 +197,7 @@ async def x11_fill(environment, x, y, values):
             raise ValueError
         if index:
             commands.append("xdotool key Tab")
-        commands += ["xdotool key ctrl+a", shlex.join(["xdotool","type","--delay","20","--",value])]
+        commands += ["xdotool key --clearmodifiers Home Shift+End BackSpace", shlex.join(["xdotool","type","--delay","20","--",value])]
     command = "export DISPLAY=:99 && " + " && ".join(commands)
     result = await environment.exec(command=command,timeout_sec=28)
     if result.return_code:

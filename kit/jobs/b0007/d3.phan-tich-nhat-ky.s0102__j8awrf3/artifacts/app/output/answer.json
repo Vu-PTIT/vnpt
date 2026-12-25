@@ -1,0 +1,57 @@
+{
+  "ngay_bao_cao": "2026-02-15",
+  "tong_loi": 9,
+  "theo_dich_vu": {
+    "auth": 3,
+    "billing": 3,
+    "notify": 3
+  },
+  "su_co": [
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-109",
+      "thoi_diem_vn": "2026-02-15 08:12:56"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-110",
+      "thoi_diem_vn": "2026-02-15 09:47:18"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-111",
+      "thoi_diem_vn": "2026-02-15 10:45:51"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-103",
+      "thoi_diem_vn": "2026-02-15 12:43:10"
+    },
+    {
+      "dich_vu": "notify",
+      "ma_loi": "ERR-115",
+      "thoi_diem_vn": "2026-02-15 13:40:44"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-104",
+      "thoi_diem_vn": "2026-02-15 15:23:18"
+    },
+    {
+      "dich_vu": "notify",
+      "ma_loi": "ERR-116",
+      "thoi_diem_vn": "2026-02-15 15:29:50"
+    },
+    {
+      "dich_vu": "notify",
+      "ma_loi": "ERR-117",
+      "thoi_diem_vn": "2026-02-15 19:36:46"
+    },
+    {
+      "dich_vu": "auth",
+      "ma_loi": "ERR-105",
+      "thoi_diem_vn": "2026-02-15 20:42:52"
+    }
+  ],
+  "khoang_thieu": []
+}

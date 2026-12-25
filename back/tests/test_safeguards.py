@@ -88,7 +88,25 @@ class SiteTests(unittest.IsolatedAsyncioTestCase):
                     post("/erp",fields,"first")
                 with self.assertRaisesRegex(ValueError,"Đã thử"):
                     post("/erp",fields,"new-key")
-            self.assertEqual(opener.open.call_count,2)
+            # 2-step mail confirmation should use separate mail-confirm/ key
+            confirm_mail = {**mail, "xac_nhan": "1"}
+            with self.assertRaises(TimeoutError):
+                post("/erp", confirm_mail, "confirm-key")
+            with self.assertRaisesRegex(ValueError, "Đã thử"):
+                post("/erp", confirm_mail, "confirm-key-2")
+            # SPA camelCase inReplyTo should also deduplicate on mail/<id>
+            spa_mail = {"inReplyTo": "M-107", "body": "hello"}
+            with self.assertRaises(TimeoutError):
+                post("/api/v1/mails", spa_mail, "spa-1", True)
+            with self.assertRaisesRegex(ValueError, "Đã thử"):
+                post("/api/v1/mails", spa_mail, "spa-2", True)
+            # /quan-ly Vietnamese tra_loi should also deduplicate on mail/<id>
+            ql_mail = {"tra_loi": "M-401", "noi_dung": "hello"}
+            with self.assertRaises(TimeoutError):
+                post("/quan-ly/thu/gui", ql_mail, "ql-1")
+            with self.assertRaisesRegex(ValueError, "Đã thử"):
+                post("/quan-ly/thu/gui", ql_mail, "ql-2-fix")
+            self.assertEqual(opener.open.call_count,5)
 
     def test_guard(self):
         guard=RefundGuard("Áp dụng YC-123")
@@ -96,10 +114,40 @@ class SiteTests(unittest.IsolatedAsyncioTestCase):
             data={"ma_don":"DH-99","ma_hang":"SP-1","so_tien":amount,"ghi_chu":note}
             return "python3 - <<'PY'\npost('/hoan-tien/lap',"+repr(data)+")\nPY"
         self.assertIn("không dương",guard.inspect(cmd(0)))
+        self.assertIn("không dương",guard.inspect("python3 -c \"d={'m':'tra-hang','SO_DH':'DH-1','MA_VT':'A','TIEN':'0'}\""))
+        # Raw urllib/urlencode heredoc with amount=0 must also be blocked
+        raw_zero = "python3 - <<'PY'\nimport urllib.parse\nd={'order_id':'DH-1','sku':'MS-H10','amount':0}\nurllib.parse.urlencode(d)\nPY"
+        self.assertIn("không dương", guard.inspect(raw_zero))
         self.assertIn("sai mã",guard.inspect(cmd(5,"YC-124")))
         self.assertEqual(guard.inspect(cmd(5)),"")
         self.assertIn("Đã có",guard.inspect(cmd(6)))
         self.assertEqual(guard.inspect("python3 - <<'PY'\nprint(1)\nPY"),"")
+
+    async def test_shell_tool_error_prevention(self):
+        from harness.tools.shell import shell
+        env = AsyncMock()
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="ok", stderr="")
+        # Comment-only command rejected without calling container
+        r1 = await shell(env, "# Wait - let me think\n# Maybe X")
+        self.assertIn("chú thích", r1)
+        env.exec.assert_not_awaited()
+        # view_image called as bash command rejected cleanly
+        r2 = await shell(env, "view_image /app/files/a.png")
+        self.assertIn("công cụ riêng", r2)
+        env.exec.assert_not_awaited()
+        # Pipe into pdftotext -layout - auto-adds second dash
+        r3 = await shell(env, "cat /app/files/a.pdf | pdftotext -layout -")
+        self.assertTrue(r3.startswith("exit=0\n"))
+        self.assertIn("| pdftotext -layout - -", env.exec.call_args.kwargs["command"])
+        # sitekit/sheetkit auto-exports PYTHONPATH including /tmp/web_* /tmp/xlsx_*
+        r4 = await shell(env, "python3 -c 'import sheetkit'")
+        self.assertTrue(r4.startswith("exit=0\n"))
+        self.assertIn("/tmp/xlsx_*", env.exec.call_args.kwargs["command"])
+        # .gui_token + urllib/curl blocked immediately without container exec
+        env.exec.reset_mock()
+        r5 = await shell(env, "python3 -c \"import urllib.request; open('/app/.gui_token')\"")
+        self.assertIn("gui_act", r5)
+        env.exec.assert_not_awaited()
 
     def test_report_keys(self):
         self.assertEqual(report_keys('/app/output/answer.json ' + chr(96)*3 +

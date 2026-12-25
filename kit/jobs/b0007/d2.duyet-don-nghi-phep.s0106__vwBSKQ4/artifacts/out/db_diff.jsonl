@@ -1,0 +1,2 @@
+{"table": "don_nghi_phep", "op": "update", "row": {"den_ngay": "30/12/2026", "nguoi_id": 4, "so_ngay": 1, "phong": "Marketing", "id": 1, "tu_ngay": "30/12/2026", "trang_thai": "tu_choi", "ma_ly_do": "THU_VIEC_CHUA_DUYET", "ngay_nop": "17/12/2026"}, "old": {"den_ngay": "30/12/2026", "nguoi_id": 4, "so_ngay": 1, "phong": "Marketing", "id": 1, "tu_ngay": "30/12/2026", "trang_thai": "cho_xu_ly", "ma_ly_do": null, "ngay_nop": "17/12/2026"}}
+{"_end": true, "n": 1}

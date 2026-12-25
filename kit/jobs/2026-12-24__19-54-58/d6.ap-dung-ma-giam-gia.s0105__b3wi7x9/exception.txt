@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/trial.py", line 784, in _run_agent_phase
+    await asyncio.wait_for(
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/agent.py", line 29, in run
+    async with connect(conn.resolved_base_url, conn.api_key, retries=0) as client:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/Desktop/dungdq/vnpt/back/harness/gateway.py", line 8, in connect
+    return AsyncOpenAI(base_url=url, api_key=key, timeout=timeout, max_retries=retries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_client.py", line 876, in __init__
+    return async__init__(
+           ^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 752, in async__init__
+    super(_owner, self).__init__(
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 2067, in __init__
+    self._client = http_client or AsyncHttpxClientWrapper(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/openai/_base_client.py", line 1969, in __init__
+    super().__init__(**kwargs)
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 1473, in __init__
+    super().__init__(
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_client.py", line 198, in __init__
+    self._timeout = Timeout(timeout)
+                    ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/httpx2/_config.py", line 132, in __init__
+    raise TypeError(
+TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.Timeout`, got <class 'httpx.Timeout'>.

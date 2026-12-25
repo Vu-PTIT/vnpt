@@ -1,0 +1,45 @@
+{
+ "da_doi_gia_ban": [],
+ "giu_gia_ban": [
+  {
+   "ma_hang": "SP839453",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP790337",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP423262",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP837460",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP874946",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP668121",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP443985",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP568051",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP778050",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  },
+  {
+   "ma_hang": "SP427674",
+   "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+  }
+ ]
+}

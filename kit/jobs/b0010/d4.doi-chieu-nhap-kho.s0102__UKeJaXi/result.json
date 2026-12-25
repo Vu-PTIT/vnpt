@@ -1,0 +1,120 @@
+{
+    "schema_version": 1,
+    "id": "e49df4c0-b36b-4478-af64-e94913801739",
+    "task_name": "btc/d4.doi-chieu-nhap-kho.s0102",
+    "trial_name": "d4.doi-chieu-nhap-kho.s0102__UKeJaXi",
+    "trial_uri": "file:///home/ubuntu/Desktop/dungdq/vnpt/kit/jobs/b0010/d4.doi-chieu-nhap-kho.s0102__UKeJaXi",
+    "task_id": {
+        "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.doi-chieu-nhap-kho.s0102"
+    },
+    "source": "public",
+    "task_checksum": "effc72bbee9158ce6137b30b925a694e38778532e918a1e49600735f6790d57a",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.doi-chieu-nhap-kho.s0102",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "public"
+        },
+        "trial_name": "d4.doi-chieu-nhap-kho.s0102__UKeJaXi",
+        "trials_dir": "/home/ubuntu/Desktop/dungdq/vnpt/kit/jobs/b0010",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "agent:TeamAgent",
+            "import_path": null,
+            "model_name": "openai/vnptai-hackathon-2026/v-swift",
+            "base_url": "https://api.genai.vnpt.vn/llm/v1",
+            "model_api_key_name": "VNPTAI_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": true
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9b03bb78-c7ec-4ff3-8a20-d3e8c7c6970a",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "vnpt-team",
+        "version": "0.9.7",
+        "model_info": {
+            "name": "vnptai-hackathon-2026/v-swift",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 176865,
+        "n_cache_tokens": null,
+        "n_output_tokens": 4595,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-24T17:39:58.821121Z",
+    "finished_at": "2026-12-24T17:43:14.999989Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T17:39:58.822161Z",
+        "finished_at": "2026-12-24T17:40:04.033761Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T17:40:04.033783Z",
+        "finished_at": "2026-12-24T17:40:04.033868Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T17:40:04.034020Z",
+        "finished_at": "2026-12-24T17:42:53.555481Z"
+    },
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

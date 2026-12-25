@@ -1,0 +1,58 @@
+{
+    "schema_version": 1,
+    "id": "e96fac00-9088-4e20-9ca8-82354a90ca2a",
+    "started_at": "2026-12-25T10:45:26.428105",
+    "updated_at": "2026-12-25T14:01:47.549906",
+    "finished_at": "2026-12-25T14:01:47.549906",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 25,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 25,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "d2.duyet-chi-quy.s0101__xhXDeJw",
+                        "d2.duyet-thanh-toan-ncc.s0101__p2iiAUj",
+                        "d2.duyet-thanh-toan-ncc.s0102__RAvoM8c",
+                        "d3.don-thu-muc-chung.s0102__MDQkbjY",
+                        "d3.ra-soat-du-lieu-ca-nhan.s0100__WFmMc3q",
+                        "d3.ra-soat-du-lieu-ca-nhan.s0106__hvZ7vEo",
+                        "d3.sua-cau-hinh.s0101__Rj4hArW",
+                        "d4.xem-tim-hoa-don.s0100__jVdNjoo",
+                        "d5.cap-nhat-thong-tin-khach.s010__YxxUWXk",
+                        "d5.chon-nha-cung-cap.s0101__g8MbU42",
+                        "d5.chon-nha-cung-cap.s0103__8c67MkT",
+                        "d5.doi-chieu-ba-ben.s0100__CznWedw",
+                        "d5.doi-chieu-ba-ben.s0101__nLz4Zok",
+                        "d5.doi-chieu-ba-ben.s0102__kCjgDYT",
+                        "d5.don-hang-b2b.s0100__2wJWfwK",
+                        "d5.don-hang-b2b.s0101__BSgdVRe",
+                        "d5.don-hang-b2b.s0104__tjaMLsA",
+                        "d5.ho-so-du-thau.s0100__vvvVXZw",
+                        "d5.ho-so-du-thau.s0101__ssnWBhQ",
+                        "d5.tra-cuu-bao-hanh.s0101__os9qQty",
+                        "d5.tra-cuu-bao-hanh.s0102__y4XghMy",
+                        "d6.ap-dung-ma-giam-gia.s0104__pqkxzaH",
+                        "d6.cong-tac-phi.s0101__T7Q5TFv",
+                        "d6.cong-tac-phi.s0102__GeFCvPw",
+                        "d6.han-muc-cong-no.s0113__VgAp8K6"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 20667600,
+        "n_cache_tokens": null,
+        "n_output_tokens": 674928,
+        "cost_usd": null
+    }
+}

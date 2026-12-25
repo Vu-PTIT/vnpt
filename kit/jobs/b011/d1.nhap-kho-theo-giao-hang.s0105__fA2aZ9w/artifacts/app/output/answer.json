@@ -1,0 +1,47 @@
+{
+ "chenh_lech": [
+  {
+   "phieu_giao": "0451/26/GH-HN",
+   "ma_hang": "CT-1C",
+   "loai": "GIAO_THUA",
+   "so_luong": 60
+  },
+  {
+   "phieu_giao": "0451/26/GH-HN",
+   "ma_hang": "OC-DOI-3C",
+   "loai": "GIAO_THIEU",
+   "so_luong": 20
+  },
+  {
+   "phieu_giao": "0455/26/GH-HN",
+   "ma_hang": "QH-30",
+   "loai": "HONG",
+   "so_luong": 1
+  },
+  {
+   "phieu_giao": "0455/26/GH-HN",
+   "ma_hang": "QH-30",
+   "loai": "GIAO_THIEU",
+   "so_luong": 1
+  },
+  {
+   "phieu_giao": "0455/26/GH-HN",
+   "ma_hang": "CTO-1P",
+   "loai": "HONG",
+   "so_luong": 3
+  },
+  {
+   "phieu_giao": "0455/26/GH-HN",
+   "ma_hang": "CTO-1P",
+   "loai": "GIAO_THIEU",
+   "so_luong": 3
+  }
+ ],
+ "tu_choi": [
+  {
+   "phieu_giao": "3312/26/GH-BT",
+   "ma_ly_do": "SAI_NCC"
+  }
+ ],
+ "tong_gia_tri_nhap": 153097000
+}

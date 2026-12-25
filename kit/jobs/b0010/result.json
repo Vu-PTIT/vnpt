@@ -1,0 +1,61 @@
+{
+    "schema_version": 1,
+    "id": "9b03bb78-c7ec-4ff3-8a20-d3e8c7c6970a",
+    "started_at": "2026-12-24T21:58:09.196146",
+    "updated_at": "2026-12-25T04:40:52.717282",
+    "finished_at": "2026-12-25T04:40:52.717282",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 24,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 14,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 24,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "d5.don-hang-b2b.s0101__88Dgiwn",
+                        "d4.xem-bao-cao.s0100__zMBnatT",
+                        "d6.cong-tac-phi.s0100__eqhD2p4",
+                        "d5.tra-cuu-bao-hanh.s0101__DnhpA4y",
+                        "d5.chon-nha-cung-cap.s0103__vq9pW4z",
+                        "d3.khoi-phuc-sao-luu.s0105__Cx7EU2n",
+                        "d5.don-hang-b2b.s0100__XzTBihW",
+                        "d2.duyet-chi-quy.s0101__gGwscmC",
+                        "d5.ho-so-du-thau.s0101__RMXtJeL",
+                        "d5.doi-chieu-ba-ben.s0101__25RNcXg",
+                        "d4.xem-bao-cao.s0101__RHinJyX",
+                        "d6.cong-tac-phi.s0103__hckChzd",
+                        "d1.dieu-chinh-ton-kho.s0106__HfgLKqv"
+                    ],
+                    "APITimeoutError": [
+                        "d6.hoan-tien.s0100__FJxpovv",
+                        "d6.han-muc-cong-no.s0100__cxuEFhB",
+                        "d6.hoan-tien.s0115__8UGYj4Z",
+                        "d6.duyet-nghi-phep.s0102__j6dx6pB",
+                        "d6.hoan-tien.s0101__bkhsVRW",
+                        "d6.hoan-tien.s0105__huu3et8",
+                        "d6.hoan-tien.s0106__Wd8avhd",
+                        "d6.duyet-nghi-phep.s0100__x63gNnE"
+                    ],
+                    "RuntimeError": [
+                        "d3.ra-soat-du-lieu-ca-nhan.s0100__CAnjZ2G",
+                        "d2.duyet-thanh-toan-ncc.s0102__ib8orPX",
+                        "d1.dieu-chinh-ton-kho.s0105__tuPNeZG"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 24541045,
+        "n_cache_tokens": null,
+        "n_output_tokens": 869320,
+        "cost_usd": null
+    }
+}

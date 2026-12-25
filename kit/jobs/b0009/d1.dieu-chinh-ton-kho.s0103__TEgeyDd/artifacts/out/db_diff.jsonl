@@ -1,0 +1,45 @@
+{"table": "stock", "op": "insert", "row": {"warehouse_id": "KHO-HK", "sku": "CF-TT20", "qty": -250}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "BOT-MI", "qty": 2027}, "old": {"warehouse_id": "KHO-HK", "sku": "BOT-MI", "qty": 1495}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "DAU-DEN", "qty": 2147}, "old": {"warehouse_id": "KHO-HK", "sku": "DAU-DEN", "qty": 1430}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "DUONG-VANG", "qty": 460}, "old": {"warehouse_id": "KHO-HK", "sku": "DUONG-VANG", "qty": 859}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "KDR-NT18", "qty": -20}, "old": {"warehouse_id": "KHO-HK", "sku": "KDR-NT18", "qty": 88}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "MUOI-HAT", "qty": 651}, "old": {"warehouse_id": "KHO-HK", "sku": "MUOI-HAT", "qty": 945}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "NM-PS50", "qty": -245}, "old": {"warehouse_id": "KHO-HK", "sku": "NM-PS50", "qty": 44}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "NRC-SV75", "qty": 251}, "old": {"warehouse_id": "KHO-HK", "sku": "NRC-SV75", "qty": 236}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "NT-KN50", "qty": -176}, "old": {"warehouse_id": "KHO-HK", "sku": "NT-KN50", "qty": 115}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "NXV-MM16", "qty": 136}, "old": {"warehouse_id": "KHO-HK", "sku": "NXV-MM16", "qty": 237}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HK", "sku": "TX-SV24", "qty": 200}, "old": {"warehouse_id": "KHO-HK", "sku": "TX-SV24", "qty": 223}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0004", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0005", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0006", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0007", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0008", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0009", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0010", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0011", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HK", "order_id": null, "ref_slip": null, "slip_date": "2026-12-08", "note": "Điều chỉnh kiểm kê theo biên bản BBKK-2611-HK", "ref_doc": "BBKK-2611-HK"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "MUOI-HAT", "qty": -294}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "NT-KN50", "qty": -291}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "DAU-DEN", "qty": 717}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0004", "sku": "NXV-MM16", "qty": -101}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0005", "sku": "TX-SV24", "qty": -23}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0006", "sku": "NM-PS50", "qty": -289}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0007", "sku": "NRC-SV75", "qty": 15}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0008", "sku": "BOT-MI", "qty": 532}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0009", "sku": "CF-TT20", "qty": -250}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0010", "sku": "DUONG-VANG", "qty": -399}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0011", "sku": "KDR-NT18", "qty": -108}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"MUOI-HAT\", \"qty\": -294, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 10, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0010\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"DUONG-VANG\", \"qty\": -399, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 11, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0011\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"KDR-NT18\", \"qty\": -108, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"NT-KN50\", \"qty\": -291, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"DAU-DEN\", \"qty\": 717, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0004\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"NXV-MM16\", \"qty\": -101, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 5, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0005\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"TX-SV24\", \"qty\": -23, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 6, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0006\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"NM-PS50\", \"qty\": -289, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 7, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0007\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"NRC-SV75\", \"qty\": 15, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 8, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0008\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"BOT-MI\", \"qty\": 532, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 9, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0009\", \"warehouse_id\": \"KHO-HK\", \"sku\": \"CF-TT20\", \"qty\": -250, \"count_ref\": \"BBKK-2611-HK\"}", "created_at": "2026-12-08T19:27:28"}}
+{"_end": true, "n": 44}

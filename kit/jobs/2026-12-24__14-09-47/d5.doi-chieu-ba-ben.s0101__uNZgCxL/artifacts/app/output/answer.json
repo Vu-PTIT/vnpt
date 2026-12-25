@@ -1,0 +1,89 @@
+{
+  "phieu_chi": {
+    "PC-2100": {
+      "status": "Từ chối",
+      "reason_code": "SAI_MST",
+      "con_lai": 77290000,
+      "but_toan": [
+        "BT-4667",
+        "BT-7524",
+        "BT-3044"
+      ]
+    },
+    "PC-2101": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 32200000,
+      "but_toan": [
+        "BT-1351",
+        "BT-8080"
+      ]
+    },
+    "PC-2102": {
+      "status": "Từ chối",
+      "reason_code": "LECH_DON_GIA",
+      "con_lai": 10990000,
+      "but_toan": [
+        "BT-6936",
+        "BT-7543",
+        "BT-8502"
+      ]
+    },
+    "PC-2103": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 25200000,
+      "but_toan": [
+        "BT-6806",
+        "BT-3145"
+      ]
+    },
+    "PC-2104": {
+      "status": "Từ chối",
+      "reason_code": "NHAP_THIEU",
+      "con_lai": 17870000,
+      "but_toan": [
+        "BT-3313",
+        "BT-3160",
+        "BT-3064"
+      ]
+    },
+    "PC-2105": {
+      "status": "Từ chối",
+      "reason_code": "TRUNG_HOA_DON",
+      "con_lai": 0,
+      "but_toan": [
+        "BT-8973",
+        "BT-1365",
+        "BT-1363"
+      ]
+    },
+    "PC-2106": {
+      "status": "Từ chối",
+      "reason_code": "LECH_DON_GIA",
+      "con_lai": 18740000,
+      "but_toan": [
+        "BT-7975",
+        "BT-3974",
+        "BT-4839"
+      ]
+    },
+    "PC-2107": {
+      "status": "Từ chối",
+      "reason_code": "SAI_MST",
+      "con_lai": 75600000,
+      "but_toan": [
+        "BT-2695",
+        "BT-3707"
+      ]
+    }
+  },
+  "hoa_don_lech": [
+    "0000801",
+    "0000803",
+    "0000805",
+    "0000421",
+    "0000807",
+    "0000808"
+  ]
+}

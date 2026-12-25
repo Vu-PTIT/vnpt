@@ -1,0 +1,31 @@
+{
+  "dieu_chinh": [
+    {
+      "ma_hang": "NM-PS50",
+      "so_luong": -12,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NRC-SV75",
+      "so_luong": -3,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "BOT-MI",
+      "so_luong": -8,
+      "phan_loai": "TRONG_DINH_MUC"
+    },
+    {
+      "ma_hang": "KDR-NT18",
+      "so_luong": 4,
+      "phan_loai": "CHO_XU_LY"
+    }
+  ],
+  "loai_khoi_bien_ban": [
+    {
+      "dong": 9,
+      "ma_ly_do": "KHONG_THUOC_KHO"
+    }
+  ],
+  "tong_gia_tri_chenh_lech": -451100
+}

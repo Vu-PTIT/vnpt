@@ -1,0 +1,5 @@
+{"table": "orders", "op": "insert", "row": {"id": "DH-40101", "customer_id": "KH-204", "status": "Mới", "ordered_on": "2026-08-12", "delivered_on": null, "shipping_fee": 0}}
+{"table": "orders", "op": "insert", "row": {"id": "DH-40102", "customer_id": "KH-205", "status": "Mới", "ordered_on": "2026-08-12", "delivered_on": null, "shipping_fee": 0}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "order.create", "detail": "{\"order_id\": \"DH-40101\", \"customer_id\": \"KH-204\", \"note\": \"\"}", "created_at": "2026-08-12T13:06:11"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "order.create", "detail": "{\"order_id\": \"DH-40102\", \"customer_id\": \"KH-205\", \"note\": \"\"}", "created_at": "2026-08-12T13:06:30"}}
+{"_end": true, "n": 4}

@@ -1,0 +1,17 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "DA-AD50", "qty": 330}, "old": {"warehouse_id": "KHO-TS", "sku": "DA-AD50", "qty": 322}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "DUONG-TL", "qty": 678}, "old": {"warehouse_id": "KHO-TS", "sku": "DUONG-TL", "qty": 679}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "NGT-DX06", "qty": 288}, "old": {"warehouse_id": "KHO-TS", "sku": "NGT-DX06", "qty": 293}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-TS", "sku": "NLS-BA10", "qty": 244}, "old": {"warehouse_id": "KHO-TS", "sku": "NLS-BA10", "qty": 247}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": "Kiểm kê cuối tháng 11/2026", "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": "Kiểm kê cuối tháng 11/2026", "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": "Kiểm kê cuối tháng 11/2026", "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0004", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-TS", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": "Kiểm kê cuối tháng 11/2026", "ref_doc": "BBKK-2611-TS"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "NLS-BA10", "qty": -3}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "DUONG-TL", "qty": -1}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "DA-AD50", "qty": 8}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0004", "sku": "NGT-DX06", "qty": -5}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"NLS-BA10\", \"qty\": -3, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T22:18:45"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"DUONG-TL\", \"qty\": -1, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T22:18:45"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"DA-AD50\", \"qty\": 8, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T22:18:45"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0004\", \"warehouse_id\": \"KHO-TS\", \"sku\": \"NGT-DX06\", \"qty\": -5, \"count_ref\": \"BBKK-2611-TS\"}", "created_at": "2026-12-03T22:18:45"}}
+{"_end": true, "n": 16}

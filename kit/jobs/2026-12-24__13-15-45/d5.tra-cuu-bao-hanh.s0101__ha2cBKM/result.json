@@ -1,0 +1,130 @@
+{
+    "schema_version": 1,
+    "id": "88d41ad5-a7e8-4aff-98bb-0326bd2f6216",
+    "task_name": "btc/d5.tra-cuu-bao-hanh.s0101",
+    "trial_name": "d5.tra-cuu-bao-hanh.s0101__ha2cBKM",
+    "trial_uri": "file:///home/ubuntu/Desktop/dungdq/vnpt/kit/jobs/2026-12-24__13-15-45/d5.tra-cuu-bao-hanh.s0101__ha2cBKM",
+    "task_id": {
+        "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.tra-cuu-bao-hanh.s0101"
+    },
+    "source": "public",
+    "task_checksum": "e964e29e54ac8fbb70d9df60b0778b87b6deb0cd8f6e0fde42ed4620c9753200",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.tra-cuu-bao-hanh.s0101",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "public"
+        },
+        "trial_name": "d5.tra-cuu-bao-hanh.s0101__ha2cBKM",
+        "trials_dir": "/home/ubuntu/Desktop/dungdq/vnpt/kit/jobs/2026-12-24__13-15-45",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "agent:TeamAgent",
+            "import_path": null,
+            "model_name": "openai/vnptai-hackathon-2026/v-swift",
+            "base_url": "https://api.genai.vnpt.vn/llm/v1",
+            "model_api_key_name": "VNPTAI_API_KEY",
+            "model_api_format": "openai_chat_completions",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": true
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "115b1fac-88f6-4330-b496-75d8bdc7d21d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "vnpt-team",
+        "version": "0.6.0",
+        "model_info": {
+            "name": "vnptai-hackathon-2026/v-swift",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 524589,
+        "n_cache_tokens": null,
+        "n_output_tokens": 11424,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Đã hết số bước, chưa xác minh được kết quả",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/ubuntu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/trial/trial.py\", line 784, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/home/ubuntu/.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/agent.py\", line 32, in run\n    await solve(client, models or [conn.model_id], environment, instruction,\n  File \"/home/ubuntu/Desktop/dungdq/vnpt/back/harness/loop.py\", line 281, in solve\n    raise RuntimeError(\"Đã hết số bước, chưa xác minh được kết quả\")\nRuntimeError: Đã hết số bước, chưa xác minh được kết quả\n",
+        "occurred_at": "2026-12-24T06:32:04.355920Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-24T06:24:12.728708Z",
+    "finished_at": "2026-12-24T06:32:26.050136Z",
+    "environment_setup": {
+        "started_at": "2026-12-24T06:24:12.735182Z",
+        "finished_at": "2026-12-24T06:24:17.918747Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-24T06:24:17.918770Z",
+        "finished_at": "2026-12-24T06:24:17.918860Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-24T06:24:17.919025Z",
+        "finished_at": "2026-12-24T06:32:04.355608Z"
+    },
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}

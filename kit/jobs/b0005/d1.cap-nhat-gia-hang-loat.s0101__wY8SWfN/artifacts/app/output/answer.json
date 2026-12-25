@@ -1,0 +1,25 @@
+{
+  "da_doi_gia_ban": [],
+  "giu_gia_ban": [
+    {
+      "ma_hang": "SP595954",
+      "ma_ly_do": "DANG_KHUYEN_MAI"
+    },
+    {
+      "ma_hang": "SP755655",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    },
+    {
+      "ma_hang": "SP497980",
+      "ma_ly_do": "NGUNG_KINH_DOANH"
+    },
+    {
+      "ma_hang": "SP742777",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    },
+    {
+      "ma_hang": "SP855707",
+      "ma_ly_do": "KHONG_GIAM_GIA_BAN"
+    }
+  ]
+}

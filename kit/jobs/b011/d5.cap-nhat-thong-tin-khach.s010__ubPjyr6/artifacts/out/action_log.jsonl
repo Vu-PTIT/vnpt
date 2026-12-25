@@ -1,0 +1,15 @@
+{"seq": 1, "t": 34.4, "action": {"type": "click", "x": 192, "y": 143, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 2, "t": 96.976, "action": {"type": "click", "x": 51, "y": 346, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu YC-601 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 3, "t": 100.752, "action": {"type": "click", "x": 55, "y": 222, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 4, "t": 155.357, "action": {"type": "click", "x": 51, "y": 378, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu YC-602 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 5, "t": 211.532, "action": {"type": "click", "x": 245, "y": 143, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 6, "t": 274.777, "action": {"type": "click", "x": 320, "y": 143, "button": "left"}, "ok": true, "window": "Thư điện tử - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 7, "t": 330.731, "action": {"type": "click", "x": 47, "y": 335, "button": "left"}, "ok": true, "window": "Thư M-601 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 8, "t": 390.521, "action": {"type": "click", "x": 46, "y": 222, "button": "left"}, "ok": true, "window": "Thư điện tử - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 9, "t": 391.161, "action": {"type": "click", "x": 47, "y": 308, "button": "left"}, "ok": true, "window": "Thư M-602 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 10, "t": 399.449, "action": {"type": "click", "x": 56, "y": 695, "button": "left"}, "ok": true, "window": "Thư M-602 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 11, "t": 399.996, "action": {"type": "key", "keys": ["d"]}, "ok": true, "window": "Untitled 1 — LibreOffice Writer"}
+{"seq": 12, "t": 515.486, "action": {"type": "click", "x": 190, "y": 710, "button": "left"}, "ok": true, "window": "Thư M-602 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 13, "t": 516.124, "action": {"type": "click", "x": 192, "y": 143, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"seq": 14, "t": 516.761, "action": {"type": "click", "x": 60, "y": 346, "button": "left"}, "ok": true, "window": "Phiếu yêu cầu YC-601 - Hồ sơ Khách hàng và Hộp thư Hòa Bình - Chromium"}
+{"_end": true, "n": 14}

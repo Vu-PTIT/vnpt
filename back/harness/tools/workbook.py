@@ -102,6 +102,10 @@ import sys, tempfile
 from pathlib import Path
 folder = Path(tempfile.mkdtemp(prefix="xlsx_"))
 (folder / "sheetkit.py").write_text(sys.argv[1],encoding="utf8")
+try:
+    (Path(tempfile.gettempdir()) / "sheetkit.py").write_text(sys.argv[1], encoding="utf8")
+except OSError:
+    pass
 print(folder)
 sys.path.insert(0,str(folder))
 from sheetkit import workbook

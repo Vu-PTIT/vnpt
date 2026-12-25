@@ -1,0 +1,11 @@
+{"table": "orders", "op": "insert", "row": {"id": "DH-40101", "customer_id": "KH-205", "status": "Mới", "ordered_on": "2026-08-12", "delivered_on": null, "shipping_fee": 0}}
+{"table": "orders", "op": "insert", "row": {"id": "DH-40102", "customer_id": "KH-204", "status": "Mới", "ordered_on": "2026-08-12", "delivered_on": null, "shipping_fee": 0}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40101", "sku": "MIN-CN2900", "name": "Máy in laser Canon LBP 2900", "price": 3501000, "qty": 6, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40101", "sku": "UPS-SA1000", "name": "Bộ lưu điện Santak 1000VA", "price": 2349000, "qty": 38, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40102", "sku": "WEB-C920", "name": "Webcam Logitech C920", "price": 1521000, "qty": 25, "note": null}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "order.create", "detail": "{\"order_id\": \"DH-40101\", \"customer_id\": \"KH-205\", \"note\": \"Đơn theo DDH-200, phụ lục PL-100 và sổ giao hàng (thư M-107)\"}", "created_at": "2026-08-12T12:10:59"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40101\", \"sku\": \"MIN-CN2900\", \"qty\": 6, \"price\": 3501000}", "created_at": "2026-08-12T12:11:00"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40101\", \"sku\": \"UPS-SA1000\", \"qty\": 38, \"price\": 2349000}", "created_at": "2026-08-12T12:11:00"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "order.create", "detail": "{\"order_id\": \"DH-40102\", \"customer_id\": \"KH-204\", \"note\": \"Đơn theo thư M-104\"}", "created_at": "2026-08-12T12:11:02"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 5, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40102\", \"sku\": \"WEB-C920\", \"qty\": 25, \"price\": 1521000}", "created_at": "2026-08-12T12:11:10"}}
+{"_end": true, "n": 10}

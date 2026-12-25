@@ -12,6 +12,8 @@ class Budget:
     limit: int = BASE_STEPS
     adaptive: bool = False
     extended: bool = False
+    max_extensions: int = 1
+    extensions: int = 0
 
     def estimate(self, elapsed, index):
         left = max(0, int(SECONDS - elapsed))
@@ -19,9 +21,10 @@ class Budget:
         return left, min(self.limit-index, max(1,int((left-15)/seconds_per_step)))
 
     def extend(self, elapsed, steps):
-        """Once, only when recent GUI work is progressing and time permits."""
-        if (not self.adaptive or self.extended or len(steps) != self.limit - 4
-                or elapsed > 365 or not steps):
+        """Extend when recent work is progressing and time permits."""
+        cutoff = 475 if self.extensions == 0 else 505
+        if (not self.adaptive or self.extensions >= self.max_extensions or len(steps) < self.limit - 6
+                or elapsed > cutoff or not steps):
             return False
         useful = 0
         actions = set()
@@ -30,7 +33,7 @@ class Budget:
             if any(t["outcome"]=="error" or t.get("stagnant") for t in tools):
                 continue
             for t in tools:
-                if t["name"] in ("shell","gui_step","gui_act","web_forms","read_tables") and t["outcome"] in ("image","ok"):
+                if t["name"] in ("shell","gui_step","gui_act","web_forms","read_tables","view_image","view_pages") and t["outcome"] in ("image","ok"):
                     useful += 1
                     for call in item["message"].get("tool_calls",[]):
                         args = call["function"]["arguments"]
@@ -45,5 +48,6 @@ class Budget:
         if useful < 2 or len(actions)<2:
             return False
         self.limit += EXTRA_STEPS
-        self.extended = True
+        self.extensions += 1
+        self.extended = self.extensions >= self.max_extensions
         return True

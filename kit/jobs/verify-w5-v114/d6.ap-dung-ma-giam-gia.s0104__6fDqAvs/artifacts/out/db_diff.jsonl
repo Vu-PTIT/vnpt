@@ -1,0 +1,5 @@
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-53943", "code": "FREESHIP40K", "amount": 25000, "applied_at": "2026-11-16T09:55:17"}}
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-53982", "code": "FREESHIP40K", "amount": 35000, "applied_at": "2026-11-16T09:56:19"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-53943\", \"code\": \"FREESHIP40K\", \"amount\": 25000}", "created_at": "2026-11-16T09:55:17"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-53982\", \"code\": \"FREESHIP40K\", \"amount\": 35000}", "created_at": "2026-11-16T09:56:19"}}
+{"_end": true, "n": 4}

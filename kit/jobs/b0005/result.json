@@ -1,0 +1,71 @@
+{
+    "schema_version": 1,
+    "id": "e73f2613-6b3a-4e23-b8e1-7095f619f945",
+    "started_at": "2026-12-24T00:22:50.638435",
+    "updated_at": "2026-12-24T03:22:51.549741",
+    "finished_at": "2026-12-24T03:22:51.549741",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 34,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 24,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 34,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "d1.dieu-chinh-ton-kho.s0105__FExMes9",
+                        "d2.duyet-chi-quy.s0100__JqNkHVs",
+                        "d3.khoi-phuc-sao-luu.s0100__KPsoZHY",
+                        "d3.phan-tich-nhat-ky.s0100__m4Ntoyw",
+                        "d4.xem-bao-cao.s0101__eLn3xfL"
+                    ],
+                    "AgentTimeoutError": [
+                        "d2.duyet-don-nghi-phep.s0106__Thoxpa4",
+                        "d3.ra-soat-du-lieu-ca-nhan.s0106__HZaywdV",
+                        "d3.sua-cau-hinh.s0102__ULwCVQa",
+                        "d4.xem-hop-dong.s0100__Eer5378",
+                        "d4.xem-tim-hoa-don.s0100__Y4Yehxq",
+                        "d5.chon-nha-cung-cap.s0101__mYmKNYq",
+                        "d5.chon-nha-cung-cap.s0103__aT7BKQc",
+                        "d5.doi-chieu-ba-ben.s0100__kgBGQP4",
+                        "d5.doi-chieu-ba-ben.s0102__2y9P6yZ",
+                        "d5.don-hang-b2b.s0101__SG7nVzm",
+                        "d5.ho-so-du-thau.s0101__f4dcwe9",
+                        "d5.tra-cuu-bao-hanh.s0101__VoumwSA",
+                        "d5.tra-cuu-bao-hanh.s0103__3UaWg6Z",
+                        "d6.ap-dung-ma-giam-gia.s0103__K7mnXeC",
+                        "d6.ap-dung-ma-giam-gia.s0104__4ZRpj92",
+                        "d6.ap-dung-ma-giam-gia.s0105__kfdxsSR",
+                        "d6.cong-tac-phi.s0101__SZbtQcJ"
+                    ],
+                    "APIConnectionError": [
+                        "d6.cong-tac-phi.s0100__LDC6dmG",
+                        "d6.cong-tac-phi.s0102__MPwxJSr",
+                        "d6.cong-tac-phi.s0103__amWLCni",
+                        "d6.duyet-nghi-phep.s0100__miDCY6x",
+                        "d6.duyet-nghi-phep.s0102__bi5kGsR",
+                        "d6.han-muc-cong-no.s0100__TDsDahv",
+                        "d6.han-muc-cong-no.s0113__3yL4t7G",
+                        "d6.hoan-tien.s0100__9RdkxCW",
+                        "d6.hoan-tien.s0101__WohmoxJ",
+                        "d6.hoan-tien.s0105__MnVSa2W",
+                        "d6.hoan-tien.s0106__3QKUrLG",
+                        "d6.hoan-tien.s0115__KrqsvHM"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 15711771,
+        "n_cache_tokens": null,
+        "n_output_tokens": 676410,
+        "cost_usd": null
+    }
+}

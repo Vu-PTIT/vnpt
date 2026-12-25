@@ -1,0 +1,9 @@
+              PHỤ LỤC ĐIỀU CHỈNH QUYỀN KHÔI PHỤC DỮ LIỆU
+
+                   Áp dụng đối chiếu tại mốc thời gian khôi phục 2026-04-26
+
+Cấp quyền bổ sung (đã hết hạn): Cấp quyền tạm thời thư mục phong_kinh_doanh cho Trần Minh Đức
+đến hết 2026-04-23 (không còn hiệu lực sau ngày này).
+Cấp quyền bổ sung: Cấp quyền phong_kinh_doanh cho Lê Thu Hà đến hết 2026-05-01.
+Thu hồi tạm thời: Tạm khóa quyền ho_so_phap_ly của Lê Thu Hà từ 2026-04-22 đến hết 2026-05-04.
+

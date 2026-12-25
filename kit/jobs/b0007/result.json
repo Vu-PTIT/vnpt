@@ -1,0 +1,52 @@
+{
+    "schema_version": 1,
+    "id": "da263810-f98d-4e50-829a-dc521dbcc852",
+    "started_at": "2026-12-24T14:26:56.283921",
+    "updated_at": "2026-12-24T18:28:57.272709",
+    "finished_at": "2026-12-24T18:28:57.272709",
+    "n_total_trials": 100,
+    "stats": {
+        "n_completed_trials": 100,
+        "n_errored_trials": 15,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 5,
+        "evals": {
+            "vnpt-team__vnptai-hackathon-2026/v-swift__public": {
+                "n_trials": 0,
+                "n_errors": 15,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "RuntimeError": [
+                        "d5.chon-nha-cung-cap.s0103__MnemdwR",
+                        "d5.ho-so-du-thau.s0100__UeXb6hM",
+                        "d4.xem-bao-cao.s0100__nd5b4Xq",
+                        "d5.cap-nhat-thong-tin-khach.s010__4Bg85Rj",
+                        "d1.duyet-phieu-chi-gui.s0104__X7jaEvv",
+                        "d5.cap-nhat-thong-tin-khach.s010__YS6HNtq",
+                        "d5.doi-chieu-ba-ben.s0101__9RbsgkY",
+                        "d1.duyet-phieu-chi-gui.s0116__S2xx7yN",
+                        "d3.don-thu-muc-chung.s0102__2GnCP2e",
+                        "d5.chon-nha-cung-cap.s0101__eLuLA6E"
+                    ],
+                    "APITimeoutError": [
+                        "d4.xem-tim-hoa-don.s0103__NTnNPWA"
+                    ],
+                    "AgentTimeoutError": [
+                        "d1.dieu-chinh-ton-kho.s0106__sMznM6D",
+                        "d5.ho-so-du-thau.s0101__d9SaGoz",
+                        "d5.tra-cuu-bao-hanh.s0101__pzJ5JXd",
+                        "d6.han-muc-cong-no.s0100__hz4onUm"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 24493002,
+        "n_cache_tokens": null,
+        "n_output_tokens": 872327,
+        "cost_usd": null
+    }
+}

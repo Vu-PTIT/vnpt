@@ -1,0 +1,26 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-DN", "sku": "CTO-1P", "qty": 80}, "old": {"warehouse_id": "KHO-DN", "sku": "CTO-1P", "qty": 50}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-DN", "sku": "CXV-3X16", "qty": 2844}, "old": {"warehouse_id": "KHO-DN", "sku": "CXV-3X16", "qty": 2250}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-DN", "sku": "LED-T8-18", "qty": 150}, "old": {"warehouse_id": "KHO-DN", "sku": "LED-T8-18", "qty": 70}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-DN", "sku": "OC-DON-3C", "qty": 650}, "old": {"warehouse_id": "KHO-DN", "sku": "OC-DON-3C", "qty": 490}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HP", "sku": "CTO-1P", "qty": 160}, "old": {"warehouse_id": "KHO-HP", "sku": "CTO-1P", "qty": 120}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HP", "sku": "CTO-3P", "qty": 239}, "old": {"warehouse_id": "KHO-HP", "sku": "CTO-3P", "qty": 130}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HP", "sku": "LED-T8-22", "qty": 500}, "old": {"warehouse_id": "KHO-HP", "sku": "LED-T8-22", "qty": 470}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3803", "kind": "Nhập kho", "warehouse_id": "KHO-DN", "order_id": null, "ref_slip": "PGH2611-4158", "slip_date": "2026-11-16", "note": null, "po_id": "DMH-6316"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3804", "kind": "Nhập kho", "warehouse_id": "KHO-HP", "order_id": null, "ref_slip": "PGH2611-4159", "slip_date": "2026-11-16", "note": null, "po_id": "DMH-6307"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "CTO-1P", "qty": 30}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "CXV-3X16", "qty": 594}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "LED-T8-18", "qty": 80}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3803", "sku": "OC-DON-3C", "qty": 160}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3804", "sku": "CTO-1P", "qty": 40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3804", "sku": "CTO-3P", "qty": 109}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3804", "sku": "LED-T8-22", "qty": 30}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6307", "sku": "CTO-1P", "qty_ordered": 65, "qty_received": 65, "price": 288000}, "old": {"po_id": "DMH-6307", "sku": "CTO-1P", "qty_ordered": 65, "qty_received": 25, "price": 288000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6307", "sku": "CTO-3P", "qty_ordered": 125, "qty_received": 124, "price": 1203000}, "old": {"po_id": "DMH-6307", "sku": "CTO-3P", "qty_ordered": 125, "qty_received": 15, "price": 1203000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6307", "sku": "LED-T8-22", "qty_ordered": 30, "qty_received": 30, "price": 91000}, "old": {"po_id": "DMH-6307", "sku": "LED-T8-22", "qty_ordered": 30, "qty_received": 0, "price": 91000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6316", "sku": "CTO-1P", "qty_ordered": 60, "qty_received": 60, "price": 296000}, "old": {"po_id": "DMH-6316", "sku": "CTO-1P", "qty_ordered": 60, "qty_received": 30, "price": 296000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6316", "sku": "CXV-3X16", "qty_ordered": 600, "qty_received": 594, "price": 122000}, "old": {"po_id": "DMH-6316", "sku": "CXV-3X16", "qty_ordered": 600, "qty_received": 0, "price": 122000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6316", "sku": "LED-T8-18", "qty_ordered": 120, "qty_received": 130, "price": 84000}, "old": {"po_id": "DMH-6316", "sku": "LED-T8-18", "qty_ordered": 120, "qty_received": 50, "price": 84000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6316", "sku": "OC-DON-3C", "qty_ordered": 235, "qty_received": 235, "price": 33000}, "old": {"po_id": "DMH-6316", "sku": "OC-DON-3C", "qty_ordered": 235, "qty_received": 75, "price": 33000}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3803\", \"po_id\": \"DMH-6316\", \"warehouse_id\": \"KHO-DN\", \"delivery_ref\": \"PGH2611-4158\", \"lines\": {\"CTO-1P\": 30, \"OC-DON-3C\": 160, \"CXV-3X16\": 594, \"LED-T8-18\": 80}}", "created_at": "2026-11-16T23:00:12"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3804\", \"po_id\": \"DMH-6307\", \"warehouse_id\": \"KHO-HP\", \"delivery_ref\": \"PGH2611-4159\", \"lines\": {\"CTO-1P\": 40, \"CTO-3P\": 109, \"LED-T8-22\": 30}}", "created_at": "2026-11-16T23:00:23"}}
+{"_end": true, "n": 25}

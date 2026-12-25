@@ -1,0 +1,27 @@
+{
+ "YC-1787": {
+  "status": "REFUSED",
+  "discount_vnd": 0,
+  "reason_code": "KHONG_CONG_DON"
+ },
+ "YC-1792": {
+  "status": "REFUSED",
+  "discount_vnd": 0,
+  "reason_code": "DUOI_TOI_THIEU"
+ },
+ "YC-1797": {
+  "status": "DONE",
+  "discount_vnd": 200000,
+  "reason_code": null
+ },
+ "YC-1804": {
+  "status": "REFUSED",
+  "discount_vnd": 0,
+  "reason_code": "DUOI_TOI_THIEU"
+ },
+ "YC-1805": {
+  "status": "DONE",
+  "discount_vnd": 190000,
+  "reason_code": null
+ }
+}

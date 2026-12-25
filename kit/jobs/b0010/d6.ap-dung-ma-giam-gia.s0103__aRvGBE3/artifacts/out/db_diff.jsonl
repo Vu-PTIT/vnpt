@@ -1,0 +1,9 @@
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57327", "code": "DONLON30K", "amount": 30000, "applied_at": "2026-11-28T02:25:14"}}
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57398", "code": "DONLON30K", "amount": 30000, "applied_at": "2026-11-28T02:26:32"}}
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57678", "code": "THANHVIEN15", "amount": 660000, "applied_at": "2026-11-28T02:25:38"}}
+{"table": "order_promotions", "op": "insert", "row": {"order_id": "DH-57704", "code": "CHAOBAN170K", "amount": 170000, "applied_at": "2026-11-28T02:25:14"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57327\", \"code\": \"DONLON30K\", \"amount\": 30000}", "created_at": "2026-11-28T02:25:14"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57704\", \"code\": \"CHAOBAN170K\", \"amount\": 170000}", "created_at": "2026-11-28T02:25:14"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57678\", \"code\": \"THANHVIEN15\", \"amount\": 660000}", "created_at": "2026-11-28T02:25:38"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "promotion.apply", "detail": "{\"order_id\": \"DH-57398\", \"code\": \"DONLON30K\", \"amount\": 30000}", "created_at": "2026-11-28T02:26:32"}}
+{"_end": true, "n": 8}

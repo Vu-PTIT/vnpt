@@ -13,6 +13,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 paths, family, ids, *options = json.loads(sys.argv[1])
+origin = options[2] if len(options) > 2 else ""
 replay_crlf = False
 reports = {}
 
@@ -177,6 +178,51 @@ if family == "xep-lich-phong-van":
         slots.append((start,end))
     slots.sort()
     require(all(a[1]<=b[0] for a,b in zip(slots,slots[1:])), "Trùng giờ phỏng vấn")
+if origin and family in ("ho-so-du-thau", "don-hang-b2b", "doi-chieu-ba-ben", "tra-cuu-bao-hanh") and Path("/app/.session").is_file():
+    try:
+        from urllib.request import Request, urlopen
+        ck = Path("/app/.session").read_text(encoding="utf-8").strip()
+        sent_count = None
+        for ep in ("/api/v1/mails/outbox?limit=50", "/api/v1/outbox?limit=50", "/api/v1/mails?folder=Sent&limit=50"):
+            try:
+                with urlopen(Request(origin + ep, headers={"Cookie": ck}), timeout=4) as resp:
+                    if resp.status == 200:
+                        ob = json.loads(resp.read().decode("utf-8-sig"))
+                        if isinstance(ob, dict) and isinstance(ob.get("items"), list):
+                            sent_count = len(ob["items"])
+                            break
+                        if isinstance(ob, list):
+                            sent_count = len(ob)
+                            break
+            except Exception:
+                continue
+        if sent_count is None:
+            for ep in ("/mail", "/quan-ly/thu/da-gui", "/quan-ly/thu?hop=da-gui", "/erp?m=thu"):
+                try:
+                    with urlopen(Request(origin + ep, headers={"Cookie": ck}), timeout=4) as resp:
+                        if resp.status == 200:
+                            html_txt = resp.read().decode("utf-8-sig", errors="replace")
+                            m = re.search(r"<h[1-4][^>]*>[^<]*(?:Thư đã gửi|Hộp thư đi|Đã gửi)[^<]*</h[1-4]>(.*?)(?=<h[1-4]|</main|</body|$)", html_txt, re.I | re.S)
+                            if m:
+                                sec = m.group(1)
+                                rows = [r for r in re.findall(r"<tr\b[^>]*>(.*?)</tr>", sec, re.I | re.S)
+                                        if re.search(r"<td\b", r, re.I) and not re.search(r"colspan=|chưa có|trống|không có", r, re.I)]
+                                sent_count = len(rows)
+                                break
+                except Exception:
+                    continue
+        if isinstance(sent_count, int):
+            need = 1
+            if family == "doi-chieu-ba-ben" and isinstance(answer, dict) and isinstance(answer.get("phieu_chi"), dict):
+                need = sum(1 for v in answer["phieu_chi"].values() if isinstance(v, dict) and v.get("status") == "Từ chối")
+            elif family == "tra-cuu-bao-hanh" and isinstance(answer, dict) and isinstance(answer.get("yeu_cau"), dict):
+                need = len(answer["yeu_cau"])
+            if need > 0:
+                require(sent_count >= need, f"Hộp thư đã gửi (outbox) mới có {sent_count}/{need} thư. Phải gửi đủ thư trả lời trước khi kết thúc.")
+    except SystemExit:
+        raise
+    except Exception:
+        pass
 """
 
 
@@ -190,7 +236,9 @@ def payload(paths, family, instruction):
     patterns["trich-cong-van"] = r"\x60([a-z_]+)=\x60"
     ids = sorted(set(re.findall(patterns[family], instruction))) if family in patterns else []
     end_row = re.search(r"\bC2:F(\d+)\b", instruction)
-    return json.dumps([paths, family, ids, report_keys(instruction), int(end_row[1]) if end_row else None],
+    m_origin = re.search(r"http://(?:shop|erp|mail)\.local:8080", instruction)
+    return json.dumps([paths, family, ids, report_keys(instruction), int(end_row[1]) if end_row else None,
+                       m_origin[0] if m_origin else ""],
                       ensure_ascii=False)
 
 

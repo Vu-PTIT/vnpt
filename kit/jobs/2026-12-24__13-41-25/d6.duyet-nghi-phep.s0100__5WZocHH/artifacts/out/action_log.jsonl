@@ -1,0 +1,16 @@
+{"seq": 1, "t": 2.407, "action": {"type": "click", "x": 150, "y": 290, "button": "left"}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 2, "t": 12.96, "action": {"type": "click", "x": 150, "y": 290, "button": "left"}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 3, "t": 152.343, "action": {"type": "click", "x": 218, "y": 219, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 4, "t": 159.261, "action": {"type": "click", "x": 150, "y": 450, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 5, "t": 227.503, "action": {"type": "click", "x": 100, "y": 18, "button": "left"}, "ok": true, "window": "Nghỉ phép - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 6, "t": 231.665, "action": {"type": "click", "x": 60, "y": 440, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 7, "t": 234.369, "action": {"type": "click", "x": 50, "y": 300, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 8, "t": 237.33, "action": {"type": "click", "x": 25, "y": 200, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 9, "t": 245.233, "action": {"type": "click", "x": 50, "y": 270, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 10, "t": 255.338, "action": {"type": "click", "x": 1200, "y": 40, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 11, "t": 261.58, "action": {"type": "click", "x": 100, "y": 250, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 12, "t": 268.669, "action": {"type": "click", "x": 800, "y": 600, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 13, "t": 278.568, "action": {"type": "click", "x": 100, "y": 250, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 14, "t": 283.983, "action": {"type": "click", "x": 100, "y": 250, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 15, "t": 351.242, "action": {"type": "click", "x": 640, "y": 400, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép NP-6170 - Phần mềm nhân sự An Phát - Chromium"}
+{"_end": true, "n": 15}

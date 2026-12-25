@@ -1,0 +1,39 @@
+{
+  "tep_du_lieu_ca_nhan": [
+    {
+      "tep": "nhan_su/tl_105_01.txt",
+      "loai": [
+        "CCCD",
+        "SDT"
+      ]
+    },
+    {
+      "tep": "hop_dong/tl_105_09.xlsx",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "tai_chinh/tl_105_08.txt",
+      "loai": [
+        "SDT"
+      ]
+    },
+    {
+      "tep": "tai_chinh/tl_105_03.xlsx",
+      "loai": [
+        "CCCD",
+        "SDT"
+      ]
+    }
+  ],
+  "khong_chuyen": [
+    "nhan_su/tl_105_10.csv",
+    "nhan_su/tl_105_04.png",
+    "nhan_su/tl_105_07.csv",
+    "kho_van/tl_105_11.docx",
+    "kho_van/tl_105_02.csv",
+    "phap_che/tl_105_05.pdf",
+    "tai_chinh/tl_105_06.pdf"
+  ]
+}

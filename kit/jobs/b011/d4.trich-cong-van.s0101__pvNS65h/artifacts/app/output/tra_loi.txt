@@ -1,0 +1,3 @@
+so_cv=60/CV-VP
+nguoi_ky=Phan Diễn Vân
+chuc_danh=Giám đốc

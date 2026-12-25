@@ -1,0 +1,18 @@
+{
+  "hop_le": [
+    "GPKD",
+    "GPKD_1",
+    "BCTC",
+    "CCNL",
+    "BCTC_1",
+    "HDTT",
+    "TDPVCN"
+  ],
+  "het_han": [],
+  "trung_lap": [
+    [
+      "GPKD.pdf",
+      "GPKD_1.pdf"
+    ]
+  ]
+}

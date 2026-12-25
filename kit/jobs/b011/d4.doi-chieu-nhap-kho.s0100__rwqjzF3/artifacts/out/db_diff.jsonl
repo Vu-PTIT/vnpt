@@ -1,0 +1,4 @@
+{"table": "form_dap_an", "op": "update", "row": {"gia_tri": "Đường cát trắng", "id": 1, "truong": "mat_hang_thieu", "nhan": "Tên mặt hàng nhận thiếu", "dinh_dang": "chu"}, "old": {"gia_tri": null, "id": 1, "truong": "mat_hang_thieu", "nhan": "Tên mặt hàng nhận thiếu", "dinh_dang": "chu"}}
+{"table": "form_dap_an", "op": "update", "row": {"gia_tri": "4", "id": 2, "truong": "so_luong_thieu", "nhan": "Số lượng nhận thiếu", "dinh_dang": "so_tien"}, "old": {"gia_tri": null, "id": 2, "truong": "so_luong_thieu", "nhan": "Số lượng nhận thiếu", "dinh_dang": "so_tien"}}
+{"table": "form_dap_an", "op": "update", "row": {"gia_tri": "26.449.200", "id": 3, "truong": "so_tien_thanh_toan", "nhan": "Số tiền phải thanh toán (đã gồm thuế GTGT)", "dinh_dang": "so_tien"}, "old": {"gia_tri": null, "id": 3, "truong": "so_tien_thanh_toan", "nhan": "Số tiền phải thanh toán (đã gồm thuế GTGT)", "dinh_dang": "so_tien"}}
+{"_end": true, "n": 3}

@@ -1,0 +1,39 @@
+{
+  "phieu_chi": {
+    "PC-2100": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 29510000,
+      "but_toan": [
+        "BT-4566"
+      ]
+    },
+    "PC-2101": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 15950000,
+      "but_toan": [
+        "BT-5624",
+        "BT-3228"
+      ]
+    },
+    "PC-2102": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 37430000,
+      "but_toan": [
+        "BT-3439"
+      ]
+    },
+    "PC-2103": {
+      "status": "Đã duyệt",
+      "reason_code": null,
+      "con_lai": 37200000,
+      "but_toan": [
+        "BT-4985",
+        "BT-4723"
+      ]
+    }
+  },
+  "hoa_don_lech": []
+}

@@ -1,0 +1,1 @@
+[{"status": 429, "delay": 5.23, "model": "v-pro", "msg": "Error code: 429 - Rate limit exceeded"}, {"status": 429, "delay": 8.5, "model": "v-pro", "msg": "Error code: 429 - Rate limit exceeded"}, {"status": 429, "delay": 12.62, "model": "v-pro", "msg": "Error code: 429 - Rate limit exceeded"}]

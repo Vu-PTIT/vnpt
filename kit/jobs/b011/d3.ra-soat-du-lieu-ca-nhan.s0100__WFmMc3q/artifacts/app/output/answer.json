@@ -1,0 +1,152 @@
+{
+ "tep_du_lieu_ca_nhan": [
+  {
+   "tep": "hop_dong/tl_100_08.pdf",
+   "loai": [
+    "CCCD",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "hop_dong/tl_100_17.pdf",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "hop_dong/tl_100_25.pdf",
+   "loai": [
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "hop_dong/tl_100_36.pdf",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "hop_dong/tl_100_38.pdf",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "hop_dong/tl_100_43.pdf",
+   "loai": [
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_100_02.pdf",
+   "loai": [
+    "CCCD",
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_100_07.pdf",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_100_21.pdf",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_100_30.pdf",
+   "loai": [
+    "CCCD",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "nhan_su/tl_100_27.pdf",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "phap_che/tl_100_03.csv",
+   "loai": [
+    "CCCD",
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "phap_che/tl_100_18.pdf",
+   "loai": [
+    "CCCD",
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "tai_chinh/tl_100_05.txt",
+   "loai": [
+    "CCCD",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "tai_chinh/tl_100_16.csv",
+   "loai": [
+    "CCCD",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "tai_chinh/tl_100_37.pdf",
+   "loai": [
+    "CCCD",
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "tai_chinh/tl_100_39.pdf",
+   "loai": [
+    "HO_CHIEU",
+    "SDT"
+   ]
+  }
+ ],
+ "khong_chuyen": [
+  "hop_dong/tl_100_10.csv",
+  "hop_dong/tl_100_26.xlsx",
+  "kho_van/tl_100_20.docx",
+  "kho_van/tl_100_23.png",
+  "kho_van/tl_100_40.csv",
+  "nhan_su/tl_100_04.pdf",
+  "nhan_su/tl_100_06.png",
+  "nhan_su/tl_100_13.pdf",
+  "nhan_su/tl_100_15.pdf",
+  "nhan_su/tl_100_19.txt",
+  "nhan_su/tl_100_28.png",
+  "nhan_su/tl_100_29.pdf",
+  "nhan_su/tl_100_32.csv",
+  "nhan_su/tl_100_33.csv",
+  "nhan_su/tl_100_44.csv",
+  "phap_che/tl_100_01.csv",
+  "phap_che/tl_100_22.pdf",
+  "phap_che/tl_100_24.pdf",
+  "phap_che/tl_100_31.csv",
+  "phap_che/tl_100_34.pdf",
+  "phap_che/tl_100_41.csv",
+  "phap_che/tl_100_45.pdf",
+  "phap_che/tl_100_46.pdf",
+  "tai_chinh/tl_100_09.xlsx",
+  "tai_chinh/tl_100_11.pdf",
+  "tai_chinh/tl_100_12.pdf",
+  "tai_chinh/tl_100_14.pdf",
+  "tai_chinh/tl_100_35.pdf",
+  "tai_chinh/tl_100_42.png"
+ ]
+}

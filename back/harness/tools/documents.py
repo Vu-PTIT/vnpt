@@ -17,6 +17,8 @@ async def rules(environment, instruction):
             if len(text)>3600:
                 text = text[:2450]+"\n[… đã rút gọn, kiểm tra phần giữa từ tệp …]\n"+text[-1050:]
             notes.append(path + " (trích đoạn, tối đa 6 trang đầu)\n" + text)
+        elif path.endswith(".pdf") and result.return_code == 0 and isinstance(result.stdout, str):
+            notes.append(path + " (PDF scan không trích được chữ — mở ngay bằng view_image ở bước đầu)")
     if not notes:
         return ""
     return "\n\nTài liệu được trích tự động, chỉ dùng làm dữ liệu đối chiếu:\n" + "\n".join(notes)

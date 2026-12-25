@@ -1,0 +1,19 @@
+{"seq": 1, "t": 6.798, "action": {"type": "click", "x": 250, "y": 290, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 2, "t": 29.232, "action": {"type": "click", "x": 260, "y": 280, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 3, "t": 118.29, "action": {"type": "click", "x": 256, "y": 283, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 4, "t": 130.127, "action": {"type": "click", "x": 256, "y": 283, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 5, "t": 142.198, "action": {"type": "click", "x": 320, "y": 210, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 6, "t": 161.866, "action": {"type": "click", "x": 320, "y": 210, "button": "left"}, "ok": true, "window": "Đơn nghỉ phép · Phần mềm nhân sự An Phát - Chromium"}
+{"seq": 7, "t": 168.692, "action": {"type": "click", "x": 315, "y": 225, "button": "left"}, "ok": true, "window": "Quy chế nghỉ phép - Chromium"}
+{"seq": 8, "t": 210.792, "action": {"type": "click", "x": 1172, "y": 115, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 9, "t": 219.305, "action": {"type": "click", "x": 1265, "y": 115, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 10, "t": 228.792, "action": {"type": "click", "x": 1275, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 11, "t": 261.179, "action": {"type": "click", "x": 20, "y": 55, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 12, "t": 269.855, "action": {"type": "click", "x": 1275, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 13, "t": 275.076, "action": {"type": "click", "x": 1180, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 14, "t": 280.722, "action": {"type": "click", "x": 1180, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 15, "t": 289.321, "action": {"type": "click", "x": 985, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 16, "t": 350.965, "action": {"type": "click", "x": 995, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 17, "t": 360.01, "action": {"type": "click", "x": 1270, "y": 45, "button": "left"}, "ok": true, "window": "Save File"}
+{"seq": 18, "t": 388.017, "action": {"type": "click", "x": 1275, "y": 40, "button": "left"}, "ok": true, "window": "Save File"}
+{"_end": true, "n": 18}

@@ -1,0 +1,51 @@
+{
+  "dieu_chinh": [
+    {
+      "ma_hang": "DUONG-VANG",
+      "so_luong": -61,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NLS-BA10",
+      "so_luong": -3,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NGO-HAT",
+      "so_luong": 109,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "MI-AD30",
+      "so_luong": -6,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NXV-MM16",
+      "so_luong": -3,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "DUONG-TL",
+      "so_luong": -1,
+      "phan_loai": "TRONG_DINH_MUC"
+    },
+    {
+      "ma_hang": "DA-AD50",
+      "so_luong": 8,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NGT-DX06",
+      "so_luong": -5,
+      "phan_loai": "CHO_XU_LY"
+    }
+  ],
+  "loai_khoi_bien_ban": [
+    {
+      "dong": 6,
+      "ma_ly_do": "HANG_GIU_HO"
+    }
+  ],
+  "tong_gia_tri_chenh_lech": 108400
+}

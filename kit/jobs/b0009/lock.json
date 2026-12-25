@@ -1,0 +1,4556 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-12-24T12:06:27.372589Z",
+    "harbor": {
+        "version": "0.27.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 2,
+    "retry": {
+        "max_retries": 2,
+        "include_exceptions": [
+            "APIConnectionError",
+            "InternalServerError",
+            "RateLimitError",
+            "ServiceUnavailableError"
+        ],
+        "exclude_exceptions": [
+            "APIResponseValidationError",
+            "AgentAuthenticationError",
+            "AgentSafetyRefusalError",
+            "AgentTimeoutError",
+            "AgentVersionTooOldError",
+            "ApiProviderResourceNotFoundError",
+            "AuthenticationError",
+            "BadRequestError",
+            "BudgetExceededError",
+            "CancelledError",
+            "ContentPolicyViolationError",
+            "ContextLengthExceededError",
+            "ContextWindowExceededError",
+            "DspyImportError",
+            "MissingExtraError",
+            "ModelNotFoundError",
+            "NonZeroAgentExitCodeError",
+            "NotFoundError",
+            "OutputLengthExceededError",
+            "OutputTokenExceededError",
+            "PermissionDeniedError",
+            "RegradeError",
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "ServiceOperationsUnsupportedError",
+            "UnprocessableEntityError",
+            "UnsupportedModelParametersError",
+            "UnsupportedParamsError",
+            "VercelScopeError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.cap-nhat-gia-hang-loat.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:7bbcc93564a9d534eed1dfa373017cb8a06e936be0d9a7aaba3dc8af0e627e8a",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.cap-nhat-gia-hang-loat.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.cap-nhat-gia-hang-loat.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:e3bb49a0d809a6da1a62e6d83142025d5273aaaa02974c949d4775effda15dee",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.cap-nhat-gia-hang-loat.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.cap-nhat-gia-hang-loat.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:7b59348d4a276eaa66ddfb95fa4be991db8114ab792f0a7fd934291d9ff53fc8",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.cap-nhat-gia-hang-loat.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.cap-nhat-gia-hang-loat.s0117",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:1b5bb9298e27d573c80aba102657d688a64aa7efc4039141842e62093bc2ef6f",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.cap-nhat-gia-hang-loat.s0117"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.dieu-chinh-ton-kho.s0100",
+                "version": "0.2.0",
+                "type": "local",
+                "digest": "sha256:460f7b50de4f645514e74d82f88a5bdce9f6b9ece16782f959e804a9906a68c4",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.dieu-chinh-ton-kho.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.dieu-chinh-ton-kho.s0101",
+                "version": "0.2.0",
+                "type": "local",
+                "digest": "sha256:e280d73ed5809752a73466240d3b71f1bd356b21f1e7f8c221344556f8817b4a",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.dieu-chinh-ton-kho.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.dieu-chinh-ton-kho.s0103",
+                "version": "0.2.0",
+                "type": "local",
+                "digest": "sha256:084443255df96f4df7ef8b2f76314f7c2dd43a6dcfb3ebfb0122c21282ff2fcd",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.dieu-chinh-ton-kho.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.dieu-chinh-ton-kho.s0105",
+                "version": "0.2.0",
+                "type": "local",
+                "digest": "sha256:ec1b8692054a6100bd03c246990088eeb238b4d0b76b1d5b4fcf6c76f6155364",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.dieu-chinh-ton-kho.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.dieu-chinh-ton-kho.s0106",
+                "version": "0.2.0",
+                "type": "local",
+                "digest": "sha256:91e05f4929486233f29a998c4a8acc6d5d4fc06d8cbead80cc7d3d8b8b676129",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.dieu-chinh-ton-kho.s0106"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.duyet-phieu-chi-gui.s0104",
+                "version": "0.3.0",
+                "type": "local",
+                "digest": "sha256:a4e32fd0460d0eada20c821be3d981da5026f7d4724aa82a61455bd2622d1c52",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.duyet-phieu-chi-gui.s0104"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.duyet-phieu-chi-gui.s0105",
+                "version": "0.3.0",
+                "type": "local",
+                "digest": "sha256:09d48e8425e7f8dc01740992b849b03e9fc97bbf9393e649b9ef8a227d639d98",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.duyet-phieu-chi-gui.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.duyet-phieu-chi-gui.s0116",
+                "version": "0.3.0",
+                "type": "local",
+                "digest": "sha256:14ce7778cebea8177659bbc1b910ecbe1328050cfa8a713fabc1213bb70949d9",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.duyet-phieu-chi-gui.s0116"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.nhap-kho-theo-giao-hang.s0105",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:bb49816ba32fba179c46816b0cad664440c6bbfa7c6f09737916bc58e82ea4d9",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.nhap-kho-theo-giao-hang.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.nhap-kho-theo-giao-hang.s0106",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:19703928eefc38f30c8aad6b23a21b49cf6b102fb9cae6428d29b4c2219bb003",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.nhap-kho-theo-giao-hang.s0106"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.nhap-kho-theo-giao-hang.s0111",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:1ca6ccf6806de40c8121ea9c3a124e5f097830ec47fce159bddf91167083f7f2",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.nhap-kho-theo-giao-hang.s0111"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.nhap-kho-theo-giao-hang.s0112",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:0fbd93680acbee2635374be5abee1efe7023d23186056f1b0e6ed1054a0af52c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.nhap-kho-theo-giao-hang.s0112"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d1.nhap-kho-theo-giao-hang.s0125",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ba897f37e2b879b0bd28a475bceba1af081ccb422edf98d03067b2f8f7ba8c6c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d1.nhap-kho-theo-giao-hang.s0125"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.bang-cong-luong.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:d59898cf08655974a1302f6449ae3261cbb704ae4c52c9f830802d456567d5a2",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.bang-cong-luong.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.bang-cong-luong.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:237ade4d94fad935febb95f17f9e93a4deab6339e7311cce073f4572bd1fa4da",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.bang-cong-luong.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.cong-theo-thang.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:5820734b05131d0744e5d463a63db7e8e192241b1a63ce20c1291add0dead802",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.cong-theo-thang.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.cong-theo-thang.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:c695e0de53f6e7388ac587e18f714d97d9c9e12a928f12a2249bb16568741233",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.cong-theo-thang.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.dien-gia-tri.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:154e299b807cb568fda99d428501d81d61ef55de1374ace288b8288e0127cfcd",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.dien-gia-tri.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.dien-gia-tri.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:e477efb0d7934db078774c59297dfbceab43e00b0ff67f08062df105ff1ee95d",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.dien-gia-tri.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-chi-quy.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:5028e206ab4cbe4f367d3bd7d4e9cd017608d9e745c68a5b7208f4c6acdfc76f",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-chi-quy.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-chi-quy.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:10d223704ceaf10ffad9f8f002d625d072eda2723d853d65480035d7b4251f78",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-chi-quy.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-don-nghi-phep.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:21e80a491f39638514ccc37fed7f904579619ffbd8faee11fccbcadb6a7a8250",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-don-nghi-phep.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-don-nghi-phep.s0106",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:6680e552196c1fa38cb75777d08c085f0d9ccc6886d00653f6abfb70956de4b7",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-don-nghi-phep.s0106"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-thanh-toan-ncc.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:a6eab6b178616ea0fdb8966ffefbaff020b73646ddcf06200413c3f4757a56d5",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-thanh-toan-ncc.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-thanh-toan-ncc.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:45a25fd5544e94195a2e9456182239e57f98fce446f1b40e0c95a3d0dc5e960c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-thanh-toan-ncc.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.duyet-thanh-toan-ncc.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ec0f10bd8e24e7f6700b07ecac73d079e2d8c1beb4301c295e7c64c021a18a81",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.duyet-thanh-toan-ncc.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.max-theo-nhom.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:766d771cc128b466388879afcea605ec03d89ee9e7b4db844504d15b34c547be",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.max-theo-nhom.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.max-theo-nhom.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:a8c3c88e3f7ad3d0bd962d888ffad00bada64da6f25c213d6300e44c211c8233",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.max-theo-nhom.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.tach-thanh-dong.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:47bddb46d454eb1170bc042c324ac2cdec4620b141f9e5870458555212de515e",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.tach-thanh-dong.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d2.tach-thanh-dong.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:37b2312b13e63ea98c3b397d4fcf6a045fbc35194f6574799aab32ee4ec31303",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d2.tach-thanh-dong.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.don-thu-muc-chung.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:b498046bcb49393cd50549831b6563d785a8aa6c4b049ed5566a85123e2e9bd9",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.don-thu-muc-chung.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.don-thu-muc-chung.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:12439a02ca36318fa97f780f35a648d71bc7de0f495b3db4d3381f07406eb2b5",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.don-thu-muc-chung.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.don-thu-muc-chung.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:4c861c7a08f9347d503780ea6db4fe0228517b882b30669933b9077fa1877c77",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.don-thu-muc-chung.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.don-thu-muc-chung.s0114",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:64c5740dc073575c588c282de17a6e210b0f377620db12af0cdbe1cd7c3e15a8",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.don-thu-muc-chung.s0114"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.khoi-phuc-sao-luu.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:08cf09e506a93a8adf85c87c83d0c7f43d3ebf95e3a5dd94971961b6e063fa2a",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.khoi-phuc-sao-luu.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.khoi-phuc-sao-luu.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:3f2fa0564fe8590673afd45c90e673d4d5d986087e117ea8c737d85704f42ce3",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.khoi-phuc-sao-luu.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.khoi-phuc-sao-luu.s0105",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:fe11f0985c9ab3a13708530c5454b58f480349ca0e0ccd8153f179662cc87c79",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.khoi-phuc-sao-luu.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.phan-tich-nhat-ky.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:7d7135b847a35fbc708bf38bdefd3752ffb89e815ae46550185bc799245aa972",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.phan-tich-nhat-ky.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.phan-tich-nhat-ky.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:9c956b5eb614044d97bb267e5a8a3b1dd4ae2473d8442737d17bbb049e315148",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.phan-tich-nhat-ky.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.phan-tich-nhat-ky.s0106",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:e58543d23dbdb79027028a5c79c509bc999b44bf28b8cd9a89f4939e125e6976",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.phan-tich-nhat-ky.s0106"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.phan-tich-nhat-ky.s0110",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ba71d1d335a0ba9fee0023d9994d2980109af0133f2bd9db6fe3d7818c296fbb",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.phan-tich-nhat-ky.s0110"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.ra-soat-du-lieu-ca-nhan.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:115995c55b27b1143d0d9369f7ce66503f147703c3114913c9f784f207143de3",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.ra-soat-du-lieu-ca-nhan.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.ra-soat-du-lieu-ca-nhan.s0105",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:bc70b1cae23cc8c9c09bc8ce991748c07636009ca820e0d6ce74dc802f55a06c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.ra-soat-du-lieu-ca-nhan.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.ra-soat-du-lieu-ca-nhan.s0106",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:531c65105e2ad0c26591e1e7fa318bf77449295fd4b68f13a9fb4035cabb15e2",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.ra-soat-du-lieu-ca-nhan.s0106"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.sua-cau-hinh.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:7c4e14efe045ea1d17bb36101bd0b3cb48b153419c2a5b5154f7c91e33f375fa",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.sua-cau-hinh.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.sua-cau-hinh.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ca99b4325fe6654c51595679fd6e22f6c6bb0a5e8c93a7be4478122a5ce5015c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.sua-cau-hinh.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d3.sua-cau-hinh.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:8a4897bac0e12c34320d29be148b7909b5abd3f472bfdec8194ecfcac43eb359",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d3.sua-cau-hinh.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.doi-chieu-nhap-kho.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:133fe6b5b9e9315a7c2ba6bb1cd05e4572e0249156e6fad1423731f707dc3483",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.doi-chieu-nhap-kho.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.doi-chieu-nhap-kho.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:e057a4631824aad8eee04cad237188200d0d0a482693a71a0c28c3fad051e598",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.doi-chieu-nhap-kho.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.hoa-don-viet-tay.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:48cf4a4ba26d1997a127a7b4bd35e14c46a52bdc10ce6078c53709d0ce77ce6b",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.hoa-don-viet-tay.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.hoa-don-viet-tay.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:dd1c20ef663c6d4aa3a8ae2df2394640abd431a30e16bbb7cec2f72d9f590d01",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.hoa-don-viet-tay.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.hoa-don-viet-tay.s0104",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:98aa63280480353af9551c0a3205449c8708e638e41f51132888accf1159fca9",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.hoa-don-viet-tay.s0104"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.tim-hoa-don.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:f1e0f8c1a848c8f9556b575cf646358abf3e872033634bc9074564bcd69b9276",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.tim-hoa-don.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.tong-theo-cua-hang.s0104",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:aa740b5391ee2b5b2fb7f9452ef11882fbcf94cf6769e351ddba3ee945edaf5b",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.tong-theo-cua-hang.s0104"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.tra-danh-sach.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ee4d956a2c5fa2221d1c88225382454c0a040e59be1ae3e7c3f5718f32703dfa",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.tra-danh-sach.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.trich-cong-van.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:7aecf6f4977d4617b4028c279d84f81691a65baa2cb2f332ff7e0dfae47280e3",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.trich-cong-van.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.trich-cong-van.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:6a89cd8e72cd2bb98c3b6058f1727ad4e26a86bf8e48403df7e4d9a290752f7e",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.trich-cong-van.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.xem-bao-cao.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:3e2a425bfcb9e6a9b20d99da02f8ddb64f24ee5c3d817e922e0301fa10fa9b41",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.xem-bao-cao.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.xem-bao-cao.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:dc538f05a44afd24ff1b3b40e9904832ef8d1f5e1b7b742fbe889038d2b79ccd",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.xem-bao-cao.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.xem-hop-dong.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:b709b0dc839a566ab7f5e8bd4c45f32c5be4326d6c2324e0239126e0d7a19f3a",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.xem-hop-dong.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.xem-hop-dong.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:3bce3c7f28eb7b9d49dec5904655e4786164df6a127f81012ddd0e38273b4c38",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.xem-hop-dong.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.xem-tim-hoa-don.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:1676f30c5ecf452202718d44133deb5d8908da946d87b5c305e1fec2988aaf06",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.xem-tim-hoa-don.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d4.xem-tim-hoa-don.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:9d5c812bf40cd7559d24f3010ac9d76b976653ce1c6c67bb69644ccaff956e5f",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d4.xem-tim-hoa-don.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.cap-nhat-thong-tin-khach.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:64e946722e73de5a5ca20a66d1bdd5b92746fdc8ebf7445b3cdf28b1a26dabc6",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.cap-nhat-thong-tin-khach.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.cap-nhat-thong-tin-khach.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:c123e794c76ea8e06eda533a98ae4b6eabb1ff2e3f6ed2b9b0813a90da44c32f",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.cap-nhat-thong-tin-khach.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.chon-nha-cung-cap.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:064b42356948d590a455c29207dff80958f4349363ec4c3c16912f0f81694f00",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.chon-nha-cung-cap.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.chon-nha-cung-cap.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ebbc38104f80609292dbc8fee0f0807b8478218b347c5903a4ab6707a3e22670",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.chon-nha-cung-cap.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.doi-chieu-ba-ben.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:258dd6e8339d9c0e0d2eeba230ef134501ecd4c6f784e7d2789b5a3a27a4cb6c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.doi-chieu-ba-ben.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.doi-chieu-ba-ben.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:cbc93ddc8168d55a6f0512e07a119734cb10cea9241ee00d5369bb04aeca4c50",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.doi-chieu-ba-ben.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.doi-chieu-ba-ben.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:e06e5858b61953552a8c7f0f1e3d0df4040a8e964157d27d2b2ba1314df385bd",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.doi-chieu-ba-ben.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.don-hang-b2b.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:f89e8d0069ec451e0885c8c470f8caaab8b0f4e82bf635e6ce22df346287a605",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.don-hang-b2b.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.don-hang-b2b.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:cec81a63cdf56d94270bf158f589749a2e0a10ba7c6742aee1c573ed9b825da4",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.don-hang-b2b.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.don-hang-b2b.s0104",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:567731a12b5242386a1cb700eb9a213929b7e89a852b971716ee18f1da90a663",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.don-hang-b2b.s0104"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.ho-so-du-thau.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:a84445e60686e12ca52bd35d207dc122fe017fc921cb2f8a58ddeceec4e93a6b",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.ho-so-du-thau.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.ho-so-du-thau.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:d784d696a073ee682a8de83068f9bfb4a21acc57612350ffbe86d950865d24e6",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.ho-so-du-thau.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.ho-so-du-thau.s0104",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:a44d734e99a75c3132cc54f944e0e5c9c1a6bcee603ea7abec69c06ef949560c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.ho-so-du-thau.s0104"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.tra-cuu-bao-hanh.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:3d423b6078552ace11b94b2ba06b8a691fcfd0501d9ee3953fe5d3adc461180e",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.tra-cuu-bao-hanh.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.tra-cuu-bao-hanh.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:f26ed209e6d1cb6c51738f5b45f016dba2abc181b65072c24d9f408977ab8e5c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.tra-cuu-bao-hanh.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d5.tra-cuu-bao-hanh.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:aa3b5af8f7f5fc42481c0158e753165b4b5d43c911760ed8b09cbd0897496c24",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d5.tra-cuu-bao-hanh.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.ap-dung-ma-giam-gia.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:bd71a520a4922aa2faafd8b6731cfd7c7e1907c3ceb70b331b2a63586d72134d",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.ap-dung-ma-giam-gia.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.ap-dung-ma-giam-gia.s0104",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:0f518bc5ad7f9dee3ecd51fab9e77104116b7aa19a561f1cc69eed25b73ab33c",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.ap-dung-ma-giam-gia.s0104"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.ap-dung-ma-giam-gia.s0105",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:02559bb521005c251da562b17add404d826a9d54e97fa90336c28887a0022b84",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.ap-dung-ma-giam-gia.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.ap-dung-ma-giam-gia.s0107",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:5d303dfad32faf8cd53a9a61d7afc5523f057179183330887e2b86e312613cf6",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.ap-dung-ma-giam-gia.s0107"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.cong-tac-phi.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:f5dbc5f06b51d13d03bbb9a652ed06e207421d40158a45d0239ce3b1ff67ef16",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.cong-tac-phi.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.cong-tac-phi.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:62286fd82da432d14e37e2bff418762ea5aea662cd07fcd0dc3d3127032a0b9f",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.cong-tac-phi.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.cong-tac-phi.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:1ad1b16c85a2522a5dadabebff737d16f61c51e984d7f8a5ce3be27639011954",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.cong-tac-phi.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.cong-tac-phi.s0103",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:f7644bf96302912e5503970983bce94aa6fe5a20f27f8da2bd37be3979b22343",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.cong-tac-phi.s0103"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.duyet-nghi-phep.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:d0bc0735d2c2321ef721156d4f2d3c7e2eb7aa897bd28bb857a84ceb100fb541",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.duyet-nghi-phep.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.duyet-nghi-phep.s0102",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:1036b4036475a0e4bd606c8ea4aa4fe5661ad9d6bb10b404479632db341877c3",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.duyet-nghi-phep.s0102"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.han-muc-cong-no.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:0c5d1266d4890144a19efcc27477cf4f17adf67fe275c8da709a9863e67f8970",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.han-muc-cong-no.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.han-muc-cong-no.s0113",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:1e2dc9b9580cf6474bf28629850bff79851ff1cef6c9832520715926acf1d43e",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.han-muc-cong-no.s0113"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.hoan-tien.s0100",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:ab2107bcee389ec588b514ae4dc6630039a4ae76e0ef924caa3f6572d7ca0776",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0100"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.hoan-tien.s0101",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:0c058417c85845109d1f5f8ce3aecc716b390376b8290ae73b920912ce0ad075",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0101"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.hoan-tien.s0105",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:b2c3ec756527f12941dd22c8bd53bf119f30d35487d6318a403a69bf7fa7364e",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0105"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.hoan-tien.s0106",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:013b889085a47aa89501f8a30a054e5004ee54d94e0a1583e0c3ee50f1b81787",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0106"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "d6.hoan-tien.s0115",
+                "version": "0.1.0",
+                "type": "local",
+                "digest": "sha256:b3076ce082a8e544bc8512c42d1a0f48fdc04c4417a40f7e002fa2a27ec34c01",
+                "source": "public",
+                "path": "/home/ubuntu/Desktop/dungdq/vnpt/kit/tasks/public/d6.hoan-tien.s0115"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "agent:TeamAgent",
+                "model_name": "openai/vnptai-hackathon-2026/v-swift",
+                "base_url": "https://api.genai.vnpt.vn/llm/v1",
+                "model_api_key_name": "VNPTAI_API_KEY",
+                "model_api_format": "openai_chat_completions",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [],
+                "kwargs": {},
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": true,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        }
+    ]
+}

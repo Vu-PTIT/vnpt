@@ -1,0 +1,51 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-CT", "sku": "CT-2C", "qty": 300}, "old": {"warehouse_id": "KHO-CT", "sku": "CT-2C", "qty": 240}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-CT", "sku": "RCBO-32", "qty": 400}, "old": {"warehouse_id": "KHO-CT", "sku": "RCBO-32", "qty": 280}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HCM", "sku": "LED-T8-22", "qty": 580}, "old": {"warehouse_id": "KHO-HCM", "sku": "LED-T8-22", "qty": 490}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HN", "sku": "CV-1.5", "qty": 40}, "old": {"warehouse_id": "KHO-HN", "sku": "CV-1.5", "qty": 60}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "HN-0001", "kind": "Hủy nhập", "warehouse_id": "KHO-HCM", "order_id": null, "ref_slip": "PN-3719", "slip_date": "2026-11-16", "note": "Hủy phiếu nhập PN-3719", "po_id": "DMH-6263"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "HN-0002", "kind": "Hủy nhập", "warehouse_id": "KHO-HCM", "order_id": null, "ref_slip": "PN-3720", "slip_date": "2026-11-16", "note": "Hủy phiếu nhập PN-3720", "po_id": "DMH-6263"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "HN-0003", "kind": "Hủy nhập", "warehouse_id": "KHO-CT", "order_id": null, "ref_slip": "PN-3721", "slip_date": "2026-11-16", "note": "Hủy phiếu nhập PN-3721", "po_id": "DMH-6250"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "HN-0004", "kind": "Hủy nhập", "warehouse_id": "KHO-HN", "order_id": null, "ref_slip": "PN-3710", "slip_date": "2026-11-16", "note": "Hủy phiếu nhập PN-3710", "po_id": "DMH-6257"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "HN-0005", "kind": "Hủy nhập", "warehouse_id": "KHO-HCM", "order_id": null, "ref_slip": "PN-3722", "slip_date": "2026-11-16", "note": "Hủy phiếu nhập PN-3722", "po_id": "DMH-6263"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3720", "kind": "Nhập kho", "warehouse_id": "KHO-HCM", "order_id": null, "ref_slip": "PGH2611-4801", "slip_date": "2026-11-16", "note": "Nhap theo phieu giao PGH2611-4801", "po_id": "DMH-6263"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3721", "kind": "Nhập kho", "warehouse_id": "KHO-CT", "order_id": null, "ref_slip": "HL-GH00872", "slip_date": "2026-11-16", "note": "Nhap theo phieu giao HL-GH00872", "po_id": "DMH-6250"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3722", "kind": "Nhập kho", "warehouse_id": "KHO-HCM", "order_id": null, "ref_slip": "PGH2611-4801", "slip_date": "2026-11-16", "note": "Nhap theo phieu giao PGH2611-4801", "po_id": "DMH-6263"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3723", "kind": "Nhập kho", "warehouse_id": "KHO-CT", "order_id": null, "ref_slip": "HL-GH00872", "slip_date": "2026-11-16", "note": "Nhap theo phieu giao HL-GH00872", "po_id": "DMH-6250"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "PN-3724", "kind": "Nhập kho", "warehouse_id": "KHO-HCM", "order_id": null, "ref_slip": "PGH2611-4801", "slip_date": "2026-11-16", "note": "Nhap theo phieu giao PGH2611-4801", "po_id": "DMH-6263"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0001", "sku": "RCBO-32", "qty": -40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0002", "sku": "LED-T8-22", "qty": -90}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0002", "sku": "RCBO-32", "qty": -40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0003", "sku": "CT-2C", "qty": -60}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0003", "sku": "RCBO-32", "qty": -120}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0004", "sku": "CV-1.5", "qty": -20}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0005", "sku": "LED-T8-22", "qty": -90}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "HN-0005", "sku": "RCBO-32", "qty": -40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3720", "sku": "LED-T8-22", "qty": 90}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3720", "sku": "RCBO-32", "qty": 40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3721", "sku": "CT-2C", "qty": 60}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3721", "sku": "RCBO-32", "qty": 120}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3722", "sku": "LED-T8-22", "qty": 90}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3722", "sku": "RCBO-32", "qty": 40}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3723", "sku": "CT-2C", "qty": 60}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3723", "sku": "RCBO-32", "qty": 120}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3724", "sku": "LED-T8-22", "qty": 90}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "PN-3724", "sku": "RCBO-32", "qty": 40}}
+{"table": "purchase_orders", "op": "update", "row": {"id": "DMH-6250", "supplier_id": "NCC-229", "warehouse_id": "KHO-CT", "ordered_on": "2026-10-14", "expected_on": "2026-10-24", "status": "Đã nhận đủ", "close_reason": null, "note": null}, "old": {"id": "DMH-6250", "supplier_id": "NCC-229", "warehouse_id": "KHO-CT", "ordered_on": "2026-10-14", "expected_on": "2026-10-24", "status": "Chờ giao", "close_reason": null, "note": null}}
+{"table": "purchase_orders", "op": "update", "row": {"id": "DMH-6257", "supplier_id": "NCC-229", "warehouse_id": "KHO-HN", "ordered_on": "2026-10-28", "expected_on": "2026-11-17", "status": "Chờ giao", "close_reason": null, "note": null}, "old": {"id": "DMH-6257", "supplier_id": "NCC-229", "warehouse_id": "KHO-HN", "ordered_on": "2026-10-28", "expected_on": "2026-11-17", "status": "Nhận một phần", "close_reason": null, "note": null}}
+{"table": "purchase_orders", "op": "update", "row": {"id": "DMH-6263", "supplier_id": "NCC-230", "warehouse_id": "KHO-HCM", "ordered_on": "2026-10-31", "expected_on": "2026-11-11", "status": "Đã đóng", "close_reason": "NHAP_XONG_PG26114801", "note": null}, "old": {"id": "DMH-6263", "supplier_id": "NCC-230", "warehouse_id": "KHO-HCM", "ordered_on": "2026-10-31", "expected_on": "2026-11-11", "status": "Nhận một phần", "close_reason": null, "note": null}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6250", "sku": "CT-2C", "qty_ordered": 60, "qty_received": 60, "price": 22000}, "old": {"po_id": "DMH-6250", "sku": "CT-2C", "qty_ordered": 60, "qty_received": 0, "price": 22000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6250", "sku": "RCBO-32", "qty_ordered": 120, "qty_received": 120, "price": 374000}, "old": {"po_id": "DMH-6250", "sku": "RCBO-32", "qty_ordered": 120, "qty_received": 0, "price": 374000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6257", "sku": "CV-1.5", "qty_ordered": 44, "qty_received": 0, "price": 524000}, "old": {"po_id": "DMH-6257", "sku": "CV-1.5", "qty_ordered": 44, "qty_received": 20, "price": 524000}}
+{"table": "purchase_order_items", "op": "update", "row": {"po_id": "DMH-6263", "sku": "LED-T8-22", "qty_ordered": 90, "qty_received": 90, "price": 92000}, "old": {"po_id": "DMH-6263", "sku": "LED-T8-22", "qty_ordered": 90, "qty_received": 0, "price": 92000}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3720\", \"po_id\": \"DMH-6263\", \"warehouse_id\": \"KHO-HCM\", \"delivery_ref\": \"PGH2611-4801\", \"lines\": {\"LED-T8-22\": 90, \"RCBO-32\": 40}}", "created_at": "2026-11-16T11:14:10"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 10, "action": "po.cancel_receipt", "detail": "{\"slip_id\": \"HN-0005\", \"receipt\": \"PN-3722\", \"po_id\": \"DMH-6263\"}", "created_at": "2026-11-16T11:18:20"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 11, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3724\", \"po_id\": \"DMH-6263\", \"warehouse_id\": \"KHO-HCM\", \"delivery_ref\": \"PGH2611-4801\", \"lines\": {\"RCBO-32\": 40, \"LED-T8-22\": 90}}", "created_at": "2026-11-16T11:18:21"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3721\", \"po_id\": \"DMH-6250\", \"warehouse_id\": \"KHO-CT\", \"delivery_ref\": \"HL-GH00872\", \"lines\": {\"RCBO-32\": 120, \"CT-2C\": 60}}", "created_at": "2026-11-16T11:15:06"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "po.close", "detail": "{\"po_id\": \"DMH-6263\", \"reason\": \"NHAP_XONG_PG26114801\"}", "created_at": "2026-11-16T11:15:52"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "po.cancel_receipt", "detail": "{\"slip_id\": \"HN-0001\", \"receipt\": \"PN-3719\", \"po_id\": \"DMH-6263\"}", "created_at": "2026-11-16T11:17:15"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 5, "action": "po.cancel_receipt", "detail": "{\"slip_id\": \"HN-0002\", \"receipt\": \"PN-3720\", \"po_id\": \"DMH-6263\"}", "created_at": "2026-11-16T11:17:15"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 6, "action": "po.cancel_receipt", "detail": "{\"slip_id\": \"HN-0003\", \"receipt\": \"PN-3721\", \"po_id\": \"DMH-6250\"}", "created_at": "2026-11-16T11:17:15"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 7, "action": "po.cancel_receipt", "detail": "{\"slip_id\": \"HN-0004\", \"receipt\": \"PN-3710\", \"po_id\": \"DMH-6257\"}", "created_at": "2026-11-16T11:17:15"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 8, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3722\", \"po_id\": \"DMH-6263\", \"warehouse_id\": \"KHO-HCM\", \"delivery_ref\": \"PGH2611-4801\", \"lines\": {\"LED-T8-22\": 90, \"RCBO-32\": 40}}", "created_at": "2026-11-16T11:17:44"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 9, "action": "po.receive", "detail": "{\"slip_id\": \"PN-3723\", \"po_id\": \"DMH-6250\", \"warehouse_id\": \"KHO-CT\", \"delivery_ref\": \"HL-GH00872\", \"lines\": {\"RCBO-32\": 120, \"CT-2C\": 60}}", "created_at": "2026-11-16T11:17:44"}}
+{"_end": true, "n": 50}

@@ -1,0 +1,19 @@
+{
+  "dieu_chinh": [
+    {
+      "ma_hang": "NG-HL36",
+      "so_luong": 4,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "SB-HD90",
+      "so_luong": 5,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "DA-AD20",
+      "so_luong": -3,
+      "phan_loai": "CHO_XU_LY"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "tep_du_lieu_ca_nhan": [
+  {
+   "tep": "hop_dong/tl_106_24.xlsx",
+   "loai": [
+    "CCCD"
+   ]
+  },
+  {
+   "tep": "hop_dong/tl_106_36.csv",
+   "loai": [
+    "SDT"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_106_05.csv",
+   "loai": [
+    "CCCD",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_106_08.docx",
+   "loai": [
+    "SDT"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_106_20.csv",
+   "loai": [
+    "CCCD"
+   ]
+  },
+  {
+   "tep": "kho_van/tl_106_23.csv",
+   "loai": [
+    "HO_CHIEU",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "nhan_su/tl_106_03.csv",
+   "loai": [
+    "HO_CHIEU"
+   ]
+  },
+  {
+   "tep": "nhan_su/tl_106_28.txt",
+   "loai": [
+    "CCCD",
+    "SDT"
+   ]
+  },
+  {
+   "tep": "tai_chinh/tl_106_02.txt",
+   "loai": [
+    "SDT"
+   ]
+  },
+  {
+   "tep": "tai_chinh/tl_106_10.xlsx",
+   "loai": [
+    "CCCD"
+   ]
+  }
+ ],
+ "khong_chuyen": [
+  "hop_dong/tl_106_06.pdf",
+  "hop_dong/tl_106_27.pdf",
+  "hop_dong/tl_106_31.pdf",
+  "hop_dong/tl_106_37.pdf",
+  "kho_van/tl_106_21.pdf",
+  "kho_van/tl_106_26.pdf",
+  "kho_van/tl_106_30.pdf",
+  "kho_van/tl_106_34.pdf",
+  "kho_van/tl_106_38.png",
+  "nhan_su/tl_106_04.pdf",
+  "nhan_su/tl_106_15.pdf",
+  "nhan_su/tl_106_17.png",
+  "nhan_su/tl_106_18.png",
+  "nhan_su/tl_106_19.csv",
+  "nhan_su/tl_106_22.pdf",
+  "nhan_su/tl_106_25.pdf",
+  "phap_che/tl_106_01.pdf",
+  "phap_che/tl_106_11.pdf",
+  "phap_che/tl_106_12.pdf",
+  "phap_che/tl_106_13.pdf",
+  "phap_che/tl_106_16.pdf",
+  "phap_che/tl_106_32.csv",
+  "tai_chinh/tl_106_07.pdf",
+  "tai_chinh/tl_106_09.pdf",
+  "tai_chinh/tl_106_14.pdf",
+  "tai_chinh/tl_106_29.pdf",
+  "tai_chinh/tl_106_33.pdf",
+  "tai_chinh/tl_106_35.png"
+ ]
+}

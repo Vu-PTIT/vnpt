@@ -1,0 +1,45 @@
+{
+ "dieu_chinh": [
+  {
+   "ma_hang": "DAU-DEN",
+   "so_luong": -13,
+   "phan_loai": "TRONG_DINH_MUC"
+  },
+  {
+   "ma_hang": "GAO-TAM",
+   "so_luong": -5,
+   "phan_loai": "CHO_XU_LY"
+  },
+  {
+   "ma_hang": "STM-MM50",
+   "so_luong": 8,
+   "phan_loai": "CHO_XU_LY"
+  },
+  {
+   "ma_hang": "KD-SH16",
+   "so_luong": -3,
+   "phan_loai": "CHO_XU_LY"
+  },
+  {
+   "ma_hang": "HN-TH40",
+   "so_luong": -7,
+   "phan_loai": "CHO_XU_LY"
+  },
+  {
+   "ma_hang": "MI-HL30",
+   "so_luong": -6,
+   "phan_loai": "CHO_XU_LY"
+  }
+ ],
+ "loai_khoi_bien_ban": [
+  {
+   "dong": 2,
+   "ma_ly_do": "HANG_GIU_HO"
+  },
+  {
+   "dong": 11,
+   "ma_ly_do": "KHONG_THUOC_KHO"
+  }
+ ],
+ "tong_gia_tri_chenh_lech": -1095000
+}

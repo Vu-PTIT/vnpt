@@ -1,0 +1,20 @@
+{
+  "ngay_bao_cao": "2026-04-13",
+  "tong_loi": 2,
+  "theo_dich_vu": {
+    "billing": 2
+  },
+  "su_co": [
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-101",
+      "thoi_diem_vn": "2026-04-13 09:33:48"
+    },
+    {
+      "dich_vu": "billing",
+      "ma_loi": "ERR-102",
+      "thoi_diem_vn": "2026-04-13 21:43:22"
+    }
+  ],
+  "khoang_thieu": []
+}

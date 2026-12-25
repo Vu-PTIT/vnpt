@@ -1,0 +1,21 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "DG-HL34", "qty": 97}, "old": {"warehouse_id": "KHO-LB", "sku": "DG-HL34", "qty": 110}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "KDR-NT18", "qty": 174}, "old": {"warehouse_id": "KHO-LB", "sku": "KDR-NT18", "qty": 177}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "LAC-NHAN", "qty": 935}, "old": {"warehouse_id": "KHO-LB", "sku": "LAC-NHAN", "qty": 943}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "NXV-MM16", "qty": 78}, "old": {"warehouse_id": "KHO-LB", "sku": "NXV-MM16", "qty": 72}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "XP-BM09", "qty": 318}, "old": {"warehouse_id": "KHO-LB", "sku": "XP-BM09", "qty": 321}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "Dieu chinh kiem ke BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "Dieu chinh kiem ke BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "Dieu chinh kiem ke BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0004", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "Dieu chinh kiem ke BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0005", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "Dieu chinh kiem ke BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "NXV-MM16", "qty": 6}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "LAC-NHAN", "qty": -8}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "KDR-NT18", "qty": -3}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0004", "sku": "DG-HL34", "qty": -13}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0005", "sku": "XP-BM09", "qty": -3}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"NXV-MM16\", \"qty\": 6, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T12:29:25"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"LAC-NHAN\", \"qty\": -8, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T12:29:25"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"KDR-NT18\", \"qty\": -3, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T12:29:25"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0004\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"DG-HL34\", \"qty\": -13, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T12:29:25"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 5, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0005\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"XP-BM09\", \"qty\": -3, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T12:29:25"}}
+{"_end": true, "n": 20}

@@ -1,0 +1,17 @@
+{
+ "YC-1472": {
+  "status": "REFUSED",
+  "discount_vnd": 0,
+  "reason_code": "HET_LUOT"
+ },
+ "YC-1474": {
+  "status": "REFUSED",
+  "discount_vnd": 0,
+  "reason_code": "MA_KHONG_TON_TAI"
+ },
+ "YC-1480": {
+  "status": "DONE",
+  "discount_vnd": 149000,
+  "reason_code": null
+ }
+}

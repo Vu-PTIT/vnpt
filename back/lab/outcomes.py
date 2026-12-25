@@ -35,6 +35,8 @@ def compare(family, answer, rows):
         for x in rows:
             if x.get("table")=="stock" and x.get("op")=="update":
                 actual[x["row"]["sku"]] += x["row"]["qty"] - x["old"]["qty"]
+            elif x.get("table")=="stock" and x.get("op")=="insert":
+                actual[x["row"]["sku"]] += x["row"]["qty"]
         for row in answer["dieu_chinh"]:
             reported[row["ma_hang"]] += row["so_luong"]
         flag(actual!=reported, "Biến động tồn kho khác số lượng báo cáo")

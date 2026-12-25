@@ -1,0 +1,14 @@
+{
+  "yeu_cau": {
+    "YC-701": {
+      "trang_thai": "CON_HAN",
+      "han_bao_hanh": "2026-08-26",
+      "dong_ticket": true
+    },
+    "YC-702": {
+      "trang_thai": "HET_HAN",
+      "han_bao_hanh": "2025-07-20",
+      "dong_ticket": true
+    }
+  }
+}

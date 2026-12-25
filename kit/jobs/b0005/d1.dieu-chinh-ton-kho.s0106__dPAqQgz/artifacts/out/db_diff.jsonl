@@ -1,0 +1,17 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HM", "sku": "DAU-DEN", "qty": 794}, "old": {"warehouse_id": "KHO-HM", "sku": "DAU-DEN", "qty": 807}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HM", "sku": "HN-TH40", "qty": 79}, "old": {"warehouse_id": "KHO-HM", "sku": "HN-TH40", "qty": 86}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HM", "sku": "KD-SH16", "qty": 273}, "old": {"warehouse_id": "KHO-HM", "sku": "KD-SH16", "qty": 276}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-HM", "sku": "STM-MM50", "qty": 257}, "old": {"warehouse_id": "KHO-HM", "sku": "STM-MM50", "qty": 249}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HM", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-HM"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HM", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-HM"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HM", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-HM"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0004", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-HM", "order_id": null, "ref_slip": null, "slip_date": "2026-12-03", "note": null, "ref_doc": "BBKK-2611-HM"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "DAU-DEN", "qty": -13}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "STM-MM50", "qty": 8}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "KD-SH16", "qty": -3}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0004", "sku": "HN-TH40", "qty": -7}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-HM\", \"sku\": \"DAU-DEN\", \"qty\": -13, \"count_ref\": \"BBKK-2611-HM\"}", "created_at": "2026-12-03T00:36:07"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-HM\", \"sku\": \"STM-MM50\", \"qty\": 8, \"count_ref\": \"BBKK-2611-HM\"}", "created_at": "2026-12-03T00:36:07"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-HM\", \"sku\": \"KD-SH16\", \"qty\": -3, \"count_ref\": \"BBKK-2611-HM\"}", "created_at": "2026-12-03T00:36:07"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0004\", \"warehouse_id\": \"KHO-HM\", \"sku\": \"HN-TH40\", \"qty\": -7, \"count_ref\": \"BBKK-2611-HM\"}", "created_at": "2026-12-03T00:36:07"}}
+{"_end": true, "n": 16}

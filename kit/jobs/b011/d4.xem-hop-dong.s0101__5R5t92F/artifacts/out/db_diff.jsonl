@@ -1,0 +1,3 @@
+{"table": "form_dap_an", "op": "update", "row": {"id": 1, "nhan": "Mức lương thử việc", "dinh_dang": "so_tien", "truong": "luong_thu_viec", "gia_tri": "9.985.000"}, "old": {"id": 1, "nhan": "Mức lương thử việc", "dinh_dang": "so_tien", "truong": "luong_thu_viec", "gia_tri": null}}
+{"table": "form_dap_an", "op": "update", "row": {"id": 2, "nhan": "Tổng lương 12 tháng đầu", "dinh_dang": "so_tien", "truong": "tong_luong_12_thang", "gia_tri": "119.895.000"}, "old": {"id": 2, "nhan": "Tổng lương 12 tháng đầu", "dinh_dang": "so_tien", "truong": "tong_luong_12_thang", "gia_tri": null}}
+{"_end": true, "n": 2}
