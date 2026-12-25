@@ -43,14 +43,17 @@ const fmt = (n: number) =>
 export function BatchSignals({
   trials,
   models,
+  modelTokens = {},
   selected,
   select,
 }: {
   trials: Diagnosis[];
   models: Record<string, number>;
+  modelTokens?: Record<string, number>;
   selected: string;
   select: (s: string) => void;
 }) {
+  const weights: Record<string, number> = { "v-flash": 1, "v-swift": 2, "v-pro": 4 };
   const counts = Object.entries(labels)
     .map(([key, label]) => ({
       key,
@@ -96,14 +99,21 @@ export function BatchSignals({
               />
             ))}
           </div>
-          {rows.map(([m, n]) => (
-            <div className="share-row" key={m}>
-              <i data-model={m} />
-              {m}
-              <strong>{fmt(n)}</strong>
-              <span>{fmt((n * 100) / total)}%</span>
-            </div>
-          ))}
+          {rows.map(([m, n]) => {
+            const tok = modelTokens[m] ?? 0;
+            const eq = tok * (weights[m] ?? 2);
+            return (
+              <div className="share-row" key={m}>
+                <i data-model={m} />
+                {m}
+                <strong>
+                  {fmt(n)}
+                  {tok > 0 ? ` · ${(eq / 1e6).toFixed(2)}M EQ` : ""}
+                </strong>
+                <span>{fmt((n * 100) / total)}%</span>
+              </div>
+            );
+          })}
         </div>
       )}
     </section>

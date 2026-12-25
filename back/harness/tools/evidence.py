@@ -33,7 +33,7 @@ PAGES = {"type":"function","function":{
 
 
 def image_folder(instruction):
-    match = re.search(r"/app/files/(phieu_thu|hoa_don|phieu_giao)/",instruction)
+    match = re.search(r"/app/files/(phieu_thu|hoa_don|phieu_giao|chung_tu|anh|hinh|bien_ban)/", instruction)
     return match[0] if match else None
 
 

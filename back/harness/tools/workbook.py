@@ -36,6 +36,15 @@ def workbook(path, cached=False):
                 if val is not None and val != "":
                     cells[c.get("r")] = val
     return book
+
+def rows(cells):
+    # Group nonempty cells without shifting sparse columns.
+    result = {}
+    for cell, value in cells.items():
+        match = re.fullmatch(r"([A-Z]+)([0-9]+)", cell)
+        if match:
+            result.setdefault(int(match[2]), {})[match[1]] = value
+    return dict(sorted(result.items()))
 """
 
 AUDIT = r"""
@@ -108,12 +117,24 @@ except OSError:
     pass
 print(folder)
 sys.path.insert(0,str(folder))
-from sheetkit import workbook
+from sheetkit import workbook, rows
 """ + r"""
-import sys
+import json
 for path in sys.argv[2:]:
     print(path, "(ngày Excel có thể là số serial)")
-    for name, cells in workbook(path).items():
+    book = workbook(path)
+    if sum(map(len,book.values())) <= 300:
+        lines = []
+        for name, cells in book.items():
+            lines.append(name)
+            for index, values in rows(cells).items():
+                lines.append(str(index)+" "+json.dumps(values,ensure_ascii=False,default=str,separators=(',',':')))
+        full = "\n".join(lines)
+        if len(full) <= 4400 and len(sys.argv)==3:
+            print("Đủ các ô có dữ liệu, theo hàng và cột (số hiển thị dạng chuỗi).")
+            print(full)
+            continue
+    for name, cells in book.items():
         print(name, len(cells), "ô có dữ liệu")
         print(" | ".join(k+"="+str(v)[:50] for k,v in list(cells.items())[:14]))
 """
@@ -126,9 +147,11 @@ async def preview(environment, instruction):
         folder, _, sample = result.stdout.partition("\n")
         if re.fullmatch(r"/tmp/xlsx_[a-z0-9_]+",folder):
             return (f"\nĐã tạo helper Excel cục bộ. Trong shell Python dùng import sys; sys.path.insert(0,{folder!r}); "
-                    "from sheetkit import workbook, patch, create. workbook(path) trả {tên_sheet:{'A1':giá_trị}}, "
+                    "from sheetkit import workbook, rows, patch, create. workbook(path) trả {tên_sheet:{'A1':giá_trị}}, "
+                    "rows(workbook(path)[tên_sheet]) trả {1:{'A':giá_trị,...},...} theo số hàng, "
                     "số là Decimal, bỏ ô trống. patch(src,dst,{'Tên sheet':{'C4':123,'D4':None}}) giữ các ô khác. "
                     "create(dst,'Tên sheet',[[tiêu_đề_1,tiêu_đề_2],[tên,123]]) tạo file một sheet. "
                     "Ghi giá trị tĩnh, chuỗi không phải công thức. Đọc lại file sau khi ghi.\n"
-                    "Mẫu dữ liệu, cần đọc đủ bảng khi tính:\n"+sample[:2200])
+                    "Dữ liệu Excel, nếu chỉ có mẫu hãy đọc đủ bằng script khi tính:\n"
+                    + (sample if "Đủ các ô có dữ liệu" in sample else sample[:2200]))
     return ""

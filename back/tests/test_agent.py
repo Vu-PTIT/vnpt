@@ -43,6 +43,28 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("không hợp lệ", await dispatch(env, call))
         env.exec.assert_not_called()
 
+    async def test_reject_ambiguous_turn_without_partial_execution(self):
+        from unittest.mock import patch
+        from harness.pacing import Gate
+        client = Mock()
+        env = AsyncMock()
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="/app", stderr="")
+        def call(key, arguments):
+            return dict(id=key, type="function", function=dict(name="shell", arguments=arguments))
+        first = call("a", '{"command":"echo first"}')
+        second = call("b", '{"command":"echo second"}')
+        client.chat.completions.create = AsyncMock(side_effect=[
+            reply(1,[first, second]), reply(2,[call("bad", "{")]),
+            reply(3,[call("ok",'{"command":"pwd"}')]), reply(4)
+        ])
+        limiter = Gate()
+        limiter.spacing = 0
+        with TemporaryDirectory() as tmp, patch("harness.loop.gate",return_value=limiter):
+            await solve(client,"fake",env,"test",Path(tmp))
+            log = json.loads((Path(tmp)/"trajectory.json").read_text("utf8"))
+        self.assertEqual([s["verification"] for s in log[:2]],["invalid_tool_call"]*2)
+        env.exec.assert_awaited_once_with(command="pwd", timeout_sec=45)
+
 
     async def test_step_limit_with_checked_artifact(self):
         client = Mock()

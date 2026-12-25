@@ -1,0 +1,5 @@
+Agent 'vnpt-team' does not declare an options_model; leftover kwargs are ignored
+Building Docker image harbor-prebuilt:harbor-docker-egress-control-sidecar--9af3dc172792cee8 from /home/tuanvu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/environments/docker/harbor-docker-egress-control-sidecar using /home/tuanvu/.venvs/vnpt-track2/lib/python3.12/site-packages/harbor/environments/docker/harbor-docker-egress-control-sidecar/Dockerfile at 2026-12-25 07:12:37.568254+00:00
+Skipping image OS validation for hb__9ad5264b28efe5b95de45b087edec5ff: docker inspect returned 1
+Agent 'vnpt-team' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts

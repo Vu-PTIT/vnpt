@@ -7,7 +7,8 @@ Tài liệu này tổng hợp đầy đủ quy trình chạy harness, đóng gó
 | Tệp / Thư mục | Mô tả |
 |---|---|
 | [kit/README.md](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/kit/README.md) | Hướng dẫn chính thức của starter kit Track 2 |
-| [VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.0.pdf](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.0.pdf) | Tài liệu tích hợp LLM API v1.0 (ngày 21/12/2026) |
+| [VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.2.md](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.2.md) | Tài liệu tích hợp LLM API v1.2 (ngày 24/12/2026 — bản mới nhất, bổ sung hạn mức 6:5:4) |
+| [HUONG_DAN_NOP_BAI_VONG_2.md](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/HUONG_DAN_NOP_BAI_VONG_2.md) | Tài liệu phương thức nộp bài Vòng 2 (Private Test — `code.zip` & `image.tar.gz`) |
 | [kit/track2.json](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/kit/track2.json) | Cấu hình chuẩn (`openai_chat_completions`, `docker`) — **không sửa** |
 | [kit/RELEASE](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/kit/RELEASE) | Tên bản phát hành (`public-100`) — **không sửa** |
 | [kit/CHECKSUMS.json](file:///c:/Users/Admin/OneDrive/Documents/Code/vnpt/kit/CHECKSUMS.json) | Checksum kiểm tra toàn vẹn các task — **không sửa** |

@@ -6,12 +6,23 @@ VIEW = {
     "type": "function",
     "function": {
         "name": "view_image",
-        "description": "Đọc trực tiếp ảnh, ảnh chụp màn hình hoặc một trang PDF từ đường dẫn tuyệt đối trong container.",
+        "description": "Đọc trực tiếp ảnh, ảnh chụp màn hình hoặc một trang PDF từ đường dẫn tuyệt đối trong container. Có thể truyền region=[x0,y0,x1,y1] theo phần trăm 0..100 để cắt phóng to vùng chữ nhỏ/mờ và enhance=true để tăng nét.",
         "parameters": {
             "type": "object",
             "properties": {
                 "path": {"type": "string"},
                 "page": {"type": "integer", "minimum": 1},
+                "region": {
+                    "type": "array",
+                    "items": {"type": "number", "minimum": 0, "maximum": 100},
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "description": "Cắt phóng to vùng [x0, y0, x1, y1] theo phần trăm 0..100 của ảnh/trang (x0<x1, y0<y1).",
+                },
+                "enhance": {
+                    "type": "boolean",
+                    "description": "Tăng tương phản và độ nét cho ảnh mờ/chữ viết tay.",
+                },
             },
             "required": ["path"],
             "additionalProperties": False,
@@ -20,32 +31,181 @@ VIEW = {
 }
 
 RENDER = """
-import sys,base64,subprocess
-path,page=sys.argv[1:]
-if path.lower().endswith('.pdf'):
-    cmd=['pdftoppm','-singlefile','-f',page,'-l',page,'-scale-to','1800','-jpeg',path]
+import sys, base64, subprocess, tempfile
+from pathlib import Path
+
+path, page, region_arg, enhance_arg = sys.argv[1:5]
+enhance = enhance_arg == "1"
+region = [float(x) for x in region_arg.split(",")] if region_arg else None
+
+if not region and not enhance:
+    if path.lower().endswith('.pdf'):
+        cmd = ['pdftoppm','-singlefile','-f',page,'-l',page,'-scale-to','1800','-jpeg',path]
+    else:
+        cmd = ['convert',path,'-thumbnail','1800x1800>','-quality','92','jpeg:-']
+    print(base64.b64encode(subprocess.check_output(cmd)).decode())
 else:
-    cmd=['convert',path,'-thumbnail','1800x1800>','-quality','92','jpeg:-']
-print(base64.b64encode(subprocess.check_output(cmd)).decode())
+    with tempfile.TemporaryDirectory() as folder:
+        if path.lower().endswith('.pdf'):
+            # Render via pdftoppm first (Debian ImageMagick policy blocks PDF coder).
+            dest = folder + '/page'
+            scale = '2400' if region else '1800'
+            subprocess.run(['pdftoppm','-singlefile','-f',page,'-l',page,'-scale-to',scale,'-png',path,dest],
+                           check=True, capture_output=True)
+            src = dest + '.png'
+        else:
+            src = path
+        cmd = ['convert', src]
+        if region:
+            dims = subprocess.check_output(['identify', '-format', '%w %h', src], text=True).strip().split()
+            w, h = int(dims[0]), int(dims[1])
+            x0, y0, x1, y1 = region
+            px = max(0, min(w - 1, int(round(w * x0 / 100.0))))
+            py = max(0, min(h - 1, int(round(h * y0 / 100.0))))
+            cw = max(16, min(w - px, int(round(w * (x1 - x0) / 100.0))))
+            ch = max(16, min(h - py, int(round(h * (y1 - y0) / 100.0))))
+            cmd += ['-crop', f'{cw}x{ch}+{px}+{py}', '+repage', '-resize', '1800x1800>']
+        else:
+            cmd += ['-thumbnail', '1800x1800>']
+        if enhance:
+            cmd += ['-auto-level', '-sharpen', '0x1.2']
+        cmd += ['-quality', '92', 'jpeg:-']
+        print(base64.b64encode(subprocess.check_output(cmd)).decode())
 """
 
 
-async def view_image(environment, path, page=1):
+async def view_image(environment, path, page=1, region=None, enhance=False):
     if not isinstance(path, str) or not path.startswith("/") or type(page) is not int or page < 1:
         raise ValueError
-    result = await environment.exec(command=shlex.join(["python3", "-c", RENDER, path, str(page)]),
-                                    timeout_sec=25)
+    if type(enhance) is not bool:
+        raise ValueError
+    region_str = ""
+    if region is not None:
+        if (not isinstance(region, list) or len(region) != 4
+                or any(type(v) not in (int, float) or v < 0 or v > 100 for v in region)
+                or region[0] >= region[2] or region[1] >= region[3]):
+            raise ValueError
+        region_str = ",".join(f"{float(v):g}" for v in region)
+    result = await environment.exec(
+        command=shlex.join(["python3", "-c", RENDER, path, str(page), region_str, "1" if enhance else "0"]),
+        timeout_sec=28,
+    )
     if result.return_code or not result.stdout:
         return "Không mở được ảnh: " + (result.stderr or "")[-500:]
     return [{"type": "image_url", "image_url": {
         "url": "data:image/jpeg;base64," + result.stdout.strip()}}]
 
 
+SCAN = {
+    "type": "function",
+    "function": {
+        "name": "scan_pages",
+        "description": "Xem cùng lúc tối đa 6 trang PDF hoặc ảnh PNG/JPEG theo thứ tự trái sang phải, trên xuống dưới (nhận trực tiếp .pdf kèm page, không cần tự pdftoppm). Chỉ tệp đề cho phép trong /app hoặc /tmp. Trang tính từ 1, ảnh chỉ có trang 1.",
+        "parameters": {
+            "type": "object", "additionalProperties": False, "required": ["pages"],
+            "properties": {"pages": {
+                "type": "array", "minItems": 1, "maxItems": 6,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "path": {"type": "string"},
+                        "page": {"type": "integer", "minimum": 1},
+                    },
+                    "required": ["path"],
+                    "additionalProperties": False,
+                },
+            }},
+        },
+    },
+}
+
+GRID = """
+import base64, subprocess, sys, tempfile
+from pathlib import Path
+with tempfile.TemporaryDirectory() as folder:
+    pairs = [(sys.argv[i], sys.argv[i+1]) for i in range(1, len(sys.argv), 2)]
+    count = len(pairs)
+    scale = '1400' if count == 1 else ('960' if count <= 4 else '840')
+    tile = '2x2' if count <= 4 else '3x2'
+    files, indexes, tags = [], [], []
+    for idx, (path, page) in enumerate(pairs):
+        src = Path(path).resolve()
+        if not src.is_file() or src.suffix.lower() not in ('.pdf','.jpg','.jpeg','.png') or not any(
+            src.is_relative_to(root) for root in ('/app','/tmp')):
+            continue
+        dest = folder + '/' + str(idx)
+        try:
+            if src.suffix.lower() == '.pdf':
+                cmd = ['pdftoppm','-singlefile','-f',page,'-l',page,'-scale-to',scale,
+                       '-jpeg',str(src),dest]
+            else:
+                cmd = ['convert',str(src),'-thumbnail',f'{scale}x{scale}>','-background','white',
+                       '-alpha','remove',dest+'.jpg']
+            subprocess.run(cmd,check=True,timeout=6,capture_output=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            continue
+        if Path(dest+'.jpg').is_file():
+            files.append(dest+'.jpg')
+            indexes.append(str(idx))
+            tags.append(f'#{len(files)} {src.name}:p{page}' if src.suffix.lower()=='.pdf' else f'#{len(files)} {src.name}')
+    if not files:
+        sys.exit('Không có trang PDF hoặc ảnh hợp lệ')
+    if len(files) == 1:
+        image = Path(files[0]).read_bytes()
+    else:
+        labeled = []
+        for f, tag in zip(files, tags):
+            labeled.extend(['-label', tag, f])
+        try:
+            image = subprocess.check_output(
+                ['montage', *labeled, '-tile', tile, '-geometry', '+4+4',
+                 '-pointsize', '14', '-quality', '88', 'jpeg:-'],
+                timeout=8, stderr=subprocess.PIPE)
+        except subprocess.CalledProcessError:
+            image = subprocess.check_output(
+                ['montage', *files, '-tile', tile, '-geometry', '+3+3',
+                 '-quality', '88', 'jpeg:-'],
+                timeout=8, stderr=subprocess.PIPE)
+    print('PAGES:'+','.join(indexes))
+    print(base64.b64encode(image).decode())
+"""
+
+
+async def scan_pages(environment, pages):
+    if not isinstance(pages, list) or not 1 <= len(pages) <= 6:
+        raise ValueError
+    args = ["python3", "-c", GRID]
+    labels = []
+    for item in pages:
+        if not isinstance(item, dict) or item.keys() - {"path", "page"}:
+            raise ValueError
+        path, page = item.get("path"), item.get("page", 1)
+        if (not isinstance(path, str) or not path.startswith(("/app/", "/tmp/"))
+                or not path.lower().endswith((".pdf", ".png", ".jpg", ".jpeg"))
+                or type(page) != int or page < 1 or (page != 1 and not path.lower().endswith(".pdf"))):
+            raise ValueError
+        args.extend([path, str(page)])
+        labels.append(f"{path} trang {page}")
+    result = await environment.exec(command=shlex.join(args), timeout_sec=35)
+    if result.return_code or not (result.stdout or "").strip():
+        return "Kiểm tra đường dẫn và số trang PDF, tách trang lỗi bằng view_image. " + (result.stderr or "")[-250:]
+    # Harbor may merge stderr into stdout. Never include a warning in the JPEG.
+    lines = result.stdout.rpartition("PAGES:")[2].splitlines()
+    if len(lines) < 2 or not lines[1].startswith("/9j"):
+        return "Thiếu dữ liệu ảnh, dùng view_image cho trang cần thiết."
+    selected = [int(i) for i in lines[0].split(",") if i.isdigit() and 0 <= int(i) < len(labels)]
+    image = lines[1].strip()
+    caption = [f"Ô {n}: {labels[i]}" for n,i in enumerate(selected, 1)]
+    caption.extend(f"Không mở được: {label}" for i,label in enumerate(labels) if i not in selected)
+    return [{"type": "text", "text": "\n".join(caption)},
+            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + image}}]
+
+
 SCREEN = {
     "type": "function",
     "function": {
         "name": "screen",
-        "description": "Chỉ chụp desktop. Gọi screen với capture=true. Mọi lệnh và thao tác chuột/phím phải dùng shell.",
+        "description": "Chỉ chụp desktop với capture=true. Dùng gui_act cho chuột và phím.",
         "parameters": {"type": "object", "properties": {"capture": {"type": "boolean", "enum": [True]}},
                        "required": ["capture"], "additionalProperties": False},
     },
@@ -160,6 +320,17 @@ if w > 0 and h > 0:
     # Hash actual pixels before adding the grid, excluding PNG timestamps.
     try:
         pixels = subprocess.check_output(["convert","png:-","-depth","8","rgb:-"],input=data,timeout=4)
+        # Xvfb may accept screenshots before the viewer has mapped its window.
+        # Retry the capture only. Never replay the action that preceded it.
+        if not token.is_file() and mx < 0:
+            import time
+            for delay in (.35, .65, 1.0):
+                if pixels.count(b'\\x00') < .999 * len(pixels):
+                    break
+                time.sleep(delay)
+                data = subprocess.check_output(['import','-window','root','png:-'],
+                                               env={**os.environ,'DISPLAY':':99'},timeout=2)
+                pixels = subprocess.check_output(["convert","png:-","-depth","8","rgb:-"],input=data,timeout=2)
     except Exception:
         pixels = data
     fingerprint = hashlib.sha256(pixels).hexdigest()

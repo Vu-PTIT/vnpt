@@ -8,9 +8,10 @@ from .documents import rules
 from .evidence import PAGES, view_pages
 from .gui import GUI_ACT, GUI_ZOOM, gui_act, gui_zoom
 from .legacy import candidates
+from .ocr import OCR_READ, ocr_available, ocr_read
 from .shell import SHELL, shell
 from .verify import verify
-from .vision import SCREEN, VIEW, X11_FILL, screen, view_image, x11_fill
+from .vision import SCAN, scan_pages, SCREEN, VIEW, X11_FILL, screen, view_image, x11_fill
 
 from .web import WEB, read_tables
 from .sales import SALES, sales_summary
@@ -54,13 +55,15 @@ TOOLS = {
     "read_tables": (WEB, read_tables),
     "sales_summary": (SALES, sales_summary),
     "shell": (SHELL, shell),
+    "ocr_read": (OCR_READ, ocr_read),
+    "scan_pages": (SCAN, scan_pages),
     "view_image": (VIEW, view_image),
     "screen": (SCREEN, screen),
 }
 
 
-def schemas_for(desktop=False, web=False, sales=False, pages=False, form=False):
-    enabled = {"gui_act": desktop, "gui_zoom": desktop, "x11_fill": desktop and form, "view_pages": pages, "gui_step": desktop, "screen": desktop, "web_forms": web, "read_tables": web, "sales_summary": sales}
+def schemas_for(desktop=False, web=False, sales=False, pages=False, form=False, pdf=False, remote=False, ocr=False):
+    enabled = {"scan_pages": pdf, "ocr_read": ocr, "gui_act": desktop, "gui_zoom": desktop, "x11_fill": desktop and form, "view_pages": pages, "gui_step": desktop and not remote, "screen": desktop, "web_forms": web, "read_tables": web, "sales_summary": sales}
     result = [deepcopy(entry[0]) for key, entry in TOOLS.items() if enabled.get(key, True)]
     for schema in result:
         schema["function"]["parameters"]["properties"]["note"] = {
@@ -69,13 +72,24 @@ def schemas_for(desktop=False, web=False, sales=False, pages=False, form=False):
     return result
 
 
-async def dispatch(environment, call):
+async def dispatch(environment, call, *, family="", origin=""):
     try:
-        _, handler = TOOLS[call.function.name]
+        schema, handler = TOOLS[call.function.name]
         args = json.loads(call.function.arguments)
         if not isinstance(args, dict):
             raise ValueError
         args.pop("note", None)
+        params = schema["function"]["parameters"]
+        missing = set(params.get("required", [])) - args.keys()
+        extra = args.keys() - params["properties"].keys()
+        if missing or extra:
+            return (f"Tham số không hợp lệ cho {call.function.name}. Thiếu {sorted(missing)}, "
+                    f"thừa {sorted(extra)}. Chấp nhận {list(params['properties'])}.")
+        if call.function.name == "web_forms":
+            args["family"] = family
+            args["origin"] = origin
+        elif call.function.name == "read_tables":
+            args["origin"] = origin
         if call.function.name=="gui_act":
             from .gui import validate_actions
             try:
@@ -86,15 +100,21 @@ async def dispatch(environment, call):
     except (KeyError, TypeError, ValueError):
         if call.function.name == "screen":
             return 'Không thao tác nào được chạy. Chụp bằng screen({"capture":true}). Muốn thao tác hãy dùng gui_act hoặc shell({"command":"..."}).'
-        return "Tên công cụ hoặc tham số không hợp lệ. Hãy sửa và gọi lại."
+        if call.function.name in TOOLS:
+            params = TOOLS[call.function.name][0]["function"]["parameters"]
+            return f"JSON hoặc tham số không hợp lệ cho {call.function.name}. Schema: {json.dumps(params,ensure_ascii=False)}"
+        return "Tên công cụ không hợp lệ. Chọn trong danh sách hiện tại."
 
 
 __all__ = [
     "GUI_ACT",
     "GUI_ZOOM",
+    "OCR_READ",
     "gui_act",
     "gui_zoom",
     "gui_step",
+    "ocr_available",
+    "ocr_read",
     "x11_fill",
     "web_forms",
     "view_pages",

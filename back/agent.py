@@ -4,10 +4,15 @@ import os
 
 from harbor.agents.base import AgentCapabilities, BaseAgent
 from harbor.agents.terminus_2.terminus_2 import Terminus2
-from harness.gateway import connect
 
-from harness.loop import solve
-from harness.budget import SECONDS
+if __package__:
+    from .harness.budget import SECONDS
+    from .harness.gateway import connect
+    from .harness.loop import solve
+else:
+    from harness.budget import SECONDS
+    from harness.gateway import connect
+    from harness.loop import solve
 
 
 class TeamAgent(BaseAgent):
@@ -19,7 +24,7 @@ class TeamAgent(BaseAgent):
         return "vnpt-team"
 
     def version(self):
-        return "1.2.1"
+        return "1.5.0"
 
     async def setup(self, environment):
         self.logs_dir.mkdir(parents=True, exist_ok=True)

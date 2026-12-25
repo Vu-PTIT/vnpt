@@ -47,6 +47,16 @@ class SiteTests(unittest.IsolatedAsyncioTestCase):
         env.exec.assert_not_awaited()
         with self.assertRaises(ValueError):
             self.scope["address"]("//other.local/test")
+        # Relative paths resolve against task origin while protocol-relative paths stay blocked
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="/tmp/web_abc\nOK", stderr="")
+        res = await web_forms(env, "/erp?m=hang-hoa", origin="http://shop.local:8080")
+        self.assertTrue(res.startswith("exit=0\n"))
+        with self.assertRaises(ValueError):
+            await web_forms(env, "//evil.local/x", origin="http://shop.local:8080")
+        from harness.tools.web import read_tables
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="/tmp/t.json 1 dòng", stderr="")
+        rt = await read_tables(env, "/erp?m=hang-hoa", origin="http://shop.local:8080")
+        self.assertTrue(rt.startswith("exit=0\n"))
 
     def test_post_deduplicates_on_ambiguous_response(self):
         opener=Mock()
@@ -68,6 +78,127 @@ class SiteTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError,"Đã thử"):
                 post("/api/v1/refunds",fields,"key2",True)
             opener.open.assert_called_once()
+
+    def test_links_belong_to_the_correct_row(self):
+        self.scope["fetch"] = lambda url: """
+            <a href="/home">Home</a><table><tr><th>ID</th></tr>
+            <tr><td><a href="a">A</a></td></tr>
+            <tr><td><a href="http://other/b">B</a></td></tr></table>"""
+        rows = self.scope["all_rows"]
+        self.assertEqual(rows("/list/"), [{"ID":"A"},{"ID":"B"}])
+        linked = rows("/list/", with_links=True)
+        self.assertEqual(linked[0]["_links"], [{"href":"/list/a","label":"A"}])
+        self.assertEqual(linked[1]["_links"], [])
+
+    def test_order_scope_and_duplicate(self):
+        self.scope["TASK_FAMILY"] = "don-hang-b2b"
+        opener = Mock()
+        opener.open.side_effect = TimeoutError()
+        self.scope["build_opener"] = lambda *args: opener
+        post = self.scope["post_once"]
+        with TemporaryDirectory() as tmp:
+            session = Path(tmp)/"session"
+            session.write_text("session=fake")
+            self.scope["Path"] = lambda p: session if p == "/app/.session" else Path(tmp)
+            fields = {"customer_id":"KH-1"}
+            for path, key in [("/admin/orders/new","probe/order"), ("/admin/orders/1/cancel","cancel")]:
+                with self.assertRaises(ValueError):
+                    post(path,fields,key)
+            opener.open.assert_not_called()
+            with self.assertRaises(TimeoutError):
+                post("/admin/orders/new",fields,"create")
+            with self.assertRaisesRegex(ValueError,"Đã thử"):
+                post("/admin/orders/new",fields,"changed_key")
+            opener.open.assert_called_once()
+
+    def test_reply_uses_real_form(self):
+        markup = """<form action="/send" method="post"><input name="to">
+            <input name="subject"><input name="in_reply_to"><textarea name="body"></textarea>
+            <input name="mode" type="hidden" value="reply"></form>"""
+        self.scope["fetch"] = lambda url: markup
+        send = self.scope["post_once"] = Mock()
+        args = ("M-1", "a@example.org", "Re", "body")
+        self.scope["reply_once"](*args)
+        send.assert_called_once_with("/send", {"to":args[1],"subject":"Re","body":"body",
+                                              "in_reply_to":"M-1","mode":"reply"}, "mail/M-1")
+        markup *= 2
+        with self.assertRaises(ValueError):
+            self.scope["reply_once"](*args)
+        send.assert_called_once()
+
+    def test_confirmation_is_recoverable_without_reposting(self):
+        opener = Mock()
+        self.scope["build_opener"] = lambda *args: opener
+        from unittest.mock import MagicMock
+        long_body = "Kính gửi khách hàng, " + ("nội dung xác nhận chi tiết " * 10)
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = (
+            '<p>Xác nhận gửi thư cho M-128</p>'
+            '<form action="/quan-ly/thu/gui" method="post">'
+            '<input type="hidden" name="xac_nhan" value="1">'
+            f'<input type="hidden" name="noi_dung" value="{long_body}">'
+            '<input type="hidden" name="tra_loi" value="M-128">'
+            '<input type="hidden" name="csrf" value="secret">'
+            '<button type="submit" name="btn" value="ok">Xác nhận</button></form>'
+        ).encode("utf-8")
+        opener.open.return_value = response
+        response.__enter__.return_value = response
+        with TemporaryDirectory() as tmp:
+            session = Path(tmp)/"session"
+            session.write_text("session=fake")
+            self.scope["Path"] = lambda p: session if p == "/app/.session" else Path(tmp)
+            self.scope["post_once"]("/quan-ly/thu/gui", {"tra_loi": "M-128", "noi_dung": long_body}, "raw-key-128")
+            rec_raw = self.scope["receipt"]("raw-key-128")
+            rec_can = self.scope["receipt"]("mail/M-128")
+            self.assertEqual(rec_raw, rec_can)
+            self.assertEqual(rec_can["forms"][0]["fields"][0]["value"], "1")
+            self.assertEqual(rec_can["forms"][0]["fields"][1]["value"], long_body)
+            self.assertEqual(rec_can["forms"][0]["fields"][4]["value"], "ok")
+            self.assertIn("Xác nhận gửi thư", rec_can["text"])
+            self.assertNotIn("secret", str(rec_can))
+            # Duplicate call reports canonical key and form count without resending
+            with self.assertRaisesRegex(ValueError, "mail/M-128.*status=200.*1 form"):
+                self.scope["post_once"]("/quan-ly/thu/gui", {"tra_loi": "M-128", "noi_dung": long_body}, "other-raw")
+            # receipts() summarizes recorded keys
+            all_rec = self.scope["receipts"]()
+            self.assertIn("mail/M-128", all_rec)
+            self.assertEqual(all_rec["mail/M-128"]["forms_count"], 1)
+            # confirm_fields refuses hidden secret without value, succeeds when no redacted hidden field
+            with self.assertRaises(ValueError):
+                self.scope["confirm_fields"](rec_can["forms"][0])
+            clean_form = dict(rec_can["forms"][0], fields=[f for f in rec_can["forms"][0]["fields"] if f["name"] != "csrf"])
+            act, data = self.scope["confirm_fields"](clean_form)
+            self.assertEqual(act, "/quan-ly/thu/gui")
+            self.assertEqual(data["xac_nhan"], "1")
+            self.assertEqual(data["noi_dung"], long_body)
+            self.assertEqual(data["btn"], "ok")
+            opener.open.assert_called_once()
+
+    def test_reply_once_supports_vietnamese_and_erp_forms(self):
+        ql_html = """<form action="/quan-ly/thu/gui" method="post">
+            <input name="nguoi_nhan"><input name="tieu_de"><input name="tra_loi">
+            <textarea name="noi_dung"></textarea></form>"""
+        self.scope["fetch"] = lambda url: ql_html
+        send = self.scope["post_once"] = Mock()
+        self.scope["reply_once"]("M-9", "a@b.vn", "Sub", "Body", page="/quan-ly/thu")
+        send.assert_called_once_with(
+            "/quan-ly/thu/gui",
+            {"nguoi_nhan": "a@b.vn", "tieu_de": "Sub", "noi_dung": "Body", "tra_loi": "M-9"},
+            "mail/M-9",
+        )
+        erp_html = """<form action="/erp" method="post">
+            <input type="hidden" name="m" value="thu">
+            <input name="MOI[NGUOI_NHAN]"><input name="MOI[TIEU_DE]">
+            <input name="MOI[TRA_LOI]"><textarea name="MOI[NOI_DUNG]"></textarea></form>"""
+        self.scope["fetch"] = lambda url: erp_html
+        send.reset_mock()
+        self.scope["reply_once"]("M-10", "x@y.vn", "S", "B", page="/erp?m=thu")
+        send.assert_called_once_with(
+            "/erp",
+            {"MOI[NGUOI_NHAN]": "x@y.vn", "MOI[TIEU_DE]": "S", "MOI[NOI_DUNG]": "B", "MOI[TRA_LOI]": "M-10", "m": "thu"},
+            "mail/M-10",
+        )
 
     def test_erp_once(self):
         opener=Mock()
@@ -148,6 +279,32 @@ class SiteTests(unittest.IsolatedAsyncioTestCase):
         r5 = await shell(env, "python3 -c \"import urllib.request; open('/app/.gui_token')\"")
         self.assertIn("gui_act", r5)
         env.exec.assert_not_awaited()
+        # import fitz / pytesseract blocked immediately without container exec
+        r6 = await shell(env, "python3 -c 'import fitz; print(1)'")
+        self.assertIn("scan_pages", r6)
+        env.exec.assert_not_awaited()
+        # Missing PIL appends helpful hint
+        env.exec.return_value = SimpleNamespace(return_code=1, stdout="", stderr="ModuleNotFoundError: No module named 'PIL'")
+        r7 = await shell(env, "python3 -c 'from PIL import Image'")
+        self.assertIn("Gợi ý", r7)
+        # sitekit.get().status, Decimal header error, and ImageMagick PDF policy hints
+        env.exec.return_value = SimpleNamespace(return_code=1, stdout="", stderr="AttributeError: 'str' object has no attribute 'status'")
+        self.assertIn("sitekit.get", await shell(env, "python3 -c 'x'"))
+        env.exec.return_value = SimpleNamespace(return_code=1, stdout="", stderr="decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]")
+        self.assertIn("Decimal", await shell(env, "python3 -c 'x'"))
+        env.exec.return_value = SimpleNamespace(return_code=1, stdout="", stderr="attempt to perform an operation not allowed by the security policy 'PDF'")
+        self.assertIn("pdftoppm", await shell(env, "convert a.pdf a.png"))
+
+    async def test_view_image_region_and_enhance_validation(self):
+        from harness.tools.vision import view_image
+        env = AsyncMock()
+        env.exec.return_value = SimpleNamespace(return_code=0, stdout="YQ==", stderr="")
+        res = await view_image(env, "/app/files/hd.png", region=[0, 50, 100, 100], enhance=True)
+        self.assertIsInstance(res, list)
+        self.assertIn("0,50,100,100", env.exec.call_args.kwargs["command"])
+        for bad in ([80, 0, 20, 100], [0, 0, 101, 50], [0, 0, 50]):
+            with self.assertRaises(ValueError):
+                await view_image(env, "/app/files/hd.png", region=bad)
 
     def test_report_keys(self):
         self.assertEqual(report_keys('/app/output/answer.json ' + chr(96)*3 +

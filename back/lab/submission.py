@@ -19,6 +19,23 @@ ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
 GROUP = re.compile(r"^(d[1-6])\.")
 SECRET = re.compile(r"(Bearer\s+\S+|sk-[A-Za-z0-9_-]{8,}|vnpt[A-Za-z0-9_-]{12,})", re.I)
 AGENT = ["--agent-import-path", "agent:TeamAgent"]
+MODEL_WEIGHTS = {"v-flash": 1, "v-swift": 2, "v-pro": 4}
+# Representative 12-task Canary suite (~12-18 min vs 3-4h full batch): covers D1-D6,
+# 4 web skins, HTTP GUI, X11 GUI, Excel, hybrid PDF scan, handwriting, B2B orders & ERP refunds.
+CANARY_12 = (
+    "d1.dieu-chinh-ton-kho.s0105",
+    "d1.duyet-phieu-chi-gui.s0105",
+    "d2.duyet-thanh-toan-ncc.s0102",
+    "d2.duyet-chi-quy.s0101",
+    "d3.ra-soat-du-lieu-ca-nhan.s0100",
+    "d3.don-thu-muc-chung.s0102",
+    "d4.xem-bao-cao.s0100",
+    "d4.hoa-don-viet-tay.s0100",
+    "d5.don-hang-b2b.s0101",
+    "d5.chon-nha-cung-cap.s0103",
+    "d6.cong-tac-phi.s0101",
+    "d6.hoan-tien.s0106",
+)
 LOCK = Lock()
 state = dict(active=False, stopping=False, action="", batch="", code=None, lines=[])
 _proc: subprocess.Popen | None = None
@@ -42,8 +59,11 @@ def _duration_s(started, finished):
     try:
         t0 = datetime.fromisoformat(started.replace("Z", "+00:00"))
         t1 = datetime.fromisoformat(finished.replace("Z", "+00:00"))
+        if (t0.tzinfo is None) != (t1.tzinfo is None):
+            t0 = t0.replace(tzinfo=None)
+            t1 = t1.replace(tzinfo=None)
         return round(max(0.0, (t1 - t0).total_seconds()), 1)
-    except ValueError:
+    except (ValueError, TypeError):
         return None
 
 
@@ -112,7 +132,7 @@ def _read_trial(trial_dir: Path) -> dict:
     has_traj = traj_file.is_file()
     limits = _read_json(trial_dir / "agent" / "rate_limits.json")
     metrics = {"rate_limits": len(limits) if isinstance(limits, list) else 0,
-               "tokens": 0, "models": [], "model_calls": {}}
+               "tokens": 0, "eq_tokens": 0, "models": [], "model_calls": {}, "model_tokens": {}}
     report = _read_json(trial_dir / "verifier" / "checks.json")
     metrics["failed_gates"] = []
     metrics["failed_checks"] = []
@@ -136,14 +156,21 @@ def _read_trial(trial_dir: Path) -> dict:
             for item in traj:
                 if not isinstance(item, dict):
                     continue
-                if isinstance(item.get("tokens"), int):
-                    metrics["tokens"] += item["tokens"]
+                tok = item.get("tokens") if isinstance(item.get("tokens"), int) else 0
+                if tok:
+                    metrics["tokens"] += tok
                 name = str(item.get("model", "")).split("/")[-1]
-                if name in ("v-flash", "v-swift", "v-pro"):
+                if name in MODEL_WEIGHTS:
                     calls = metrics["model_calls"]
                     calls[name] = calls.get(name, 0) + 1
+                    if tok:
+                        mt = metrics["model_tokens"]
+                        mt[name] = mt.get(name, 0) + tok
+                        metrics["eq_tokens"] += tok * MODEL_WEIGHTS[name]
                     if name not in metrics["models"]:
                         metrics["models"].append(name)
+                elif tok:
+                    metrics["eq_tokens"] += tok * 2
         elif isinstance(traj, dict) and isinstance(traj.get("steps"), list):
             steps = len(traj["steps"])
     if not isinstance(res, dict):
@@ -252,12 +279,27 @@ def job_detail(name: str):
     rewards = []
 
     model_calls = {}
+    model_tokens = {}
+    total_tokens = 0
+    total_eq_tokens = 0
+    total_rate_limits = 0
+    step_samples = []
+    failed_tasks = []
     for item in trials:
         item["flags"] = flags(item)
         for key, count in item.get("model_calls", {}).items():
             model_calls[key] = model_calls.get(key, 0) + count
+        for key, tok in item.get("model_tokens", {}).items():
+            model_tokens[key] = model_tokens.get(key, 0) + tok
+        total_tokens += item.get("tokens") or 0
+        total_eq_tokens += item.get("eq_tokens") or 0
+        total_rate_limits += item.get("rate_limits") or 0
+        if item.get("steps"):
+            step_samples.append(item["steps"])
         st = item["status"]
         counts[st] = counts.get(st, 0) + 1
+        if st == "error":
+            failed_tasks.append(item["task"])
         if item["error_type"]:
             exceptions[item["error_type"]] = exceptions.get(item["error_type"], 0) + 1
         if item["reward"] is not None:
@@ -287,6 +329,10 @@ def job_detail(name: str):
     else:
         status = "stopped"
 
+    wall_s = _duration_s(job_res.get("started_at"), finished_at or job_res.get("updated_at")) if isinstance(job_res, dict) else None
+    avg_steps = round(sum(step_samples) / len(step_samples), 1) if step_samples else 0.0
+    avg_eq_ok = round(total_eq_tokens / counts["ok"]) if counts["ok"] > 0 and total_eq_tokens > 0 else None
+
     return {
         "name": name,
         "status": status,
@@ -294,11 +340,19 @@ def job_detail(name: str):
         "started_at": job_res.get("started_at"),
         "updated_at": job_res.get("updated_at"),
         "finished_at": finished_at,
+        "wall_s": wall_s,
         "counts": counts,
         "avg_reward": round(sum(rewards) / len(rewards), 3) if rewards else None,
         "exceptions": exceptions,
         "groups": groups_out,
         "model_calls": model_calls,
+        "model_tokens": model_tokens,
+        "total_tokens": total_tokens,
+        "total_eq_tokens": total_eq_tokens,
+        "avg_eq_tokens_per_ok": avg_eq_ok,
+        "avg_steps": avg_steps,
+        "total_rate_limits": total_rate_limits,
+        "failed_tasks": failed_tasks,
         "trials": trials,
     }, 200
 
@@ -352,6 +406,31 @@ def arguments(data):
         if type(n) is not int or n < 1 or n > 100:
             raise ValueError("Số lượt song song từ 1 đến 100.")
         return ["batch", "run", "--batch-id", batch, *AGENT, "-n", str(n)]
+    if action == "canary":
+        n = data.get("parallel", 2)
+        if type(n) is not int or n < 1 or n > 100:
+            raise ValueError("Số lượt song song từ 1 đến 100.")
+        cmd = ["run", "-p", "tasks/public", "--job-name", batch, *AGENT, "-n", str(n)]
+        for task_name in CANARY_12:
+            cmd += ["-i", task_name]
+        return cmd
+    if action == "retry_failed":
+        n = data.get("parallel", 2)
+        if type(n) is not int or n < 1 or n > 100:
+            raise ValueError("Số lượt song song từ 1 đến 100.")
+        source_job = data.get("source_job")
+        if not isinstance(source_job, str) or not ID.fullmatch(source_job):
+            raise ValueError("Mã job nguồn không hợp lệ.")
+        detail, status = job_detail(source_job)
+        if status != 200:
+            raise ValueError(detail.get("error") or "Không tìm thấy job nguồn.")
+        failed = detail.get("failed_tasks") or []
+        if not failed:
+            raise ValueError(f"Job {source_job} không có bài lỗi nào để chạy lại.")
+        cmd = ["run", "-p", "tasks/public", "--job-name", batch, *AGENT, "-n", str(n)]
+        for task_name in failed:
+            cmd += ["-i", task_name]
+        return cmd
     if action == "resume":
         return ["batch", "resume", batch]
     if action == "pack":
@@ -489,18 +568,18 @@ def start(data):
     except ValueError as exc:
         return {"error": str(exc) or "Lệnh không hợp lệ"}, 400
     action = data["action"]
-    batch = data["batch"] if action in ("run", "resume", "pack") else ""
+    batch = data["batch"] if action in ("run", "resume", "pack", "canary", "retry_failed") else ""
     with LOCK:
         if state["active"]:
             return {"error": "CLI đang chạy"}, 409
         job = KIT / "jobs" / batch
-        if action == "run" and job.exists():
+        if action in ("run", "canary", "retry_failed") and job.exists():
             return {"error": "Batch đã tồn tại. Dùng chạy tiếp hoặc chọn mã mới."}, 409
         if action in ("resume", "pack") and not (job / "config.json").is_file():
             return {"error": "Không tìm thấy job của batch này."}, 400
         if action == "pack" and (KIT / f"batch_{batch}.zip").exists():
             return {"error": "Đã có ZIP cùng tên. Không ghi đè gói cũ."}, 409
-        if action in ("run", "resume", "agent", "pack") and not (KIT / ".env.team").is_file():
+        if action in ("run", "resume", "agent", "pack", "canary", "retry_failed") and not (KIT / ".env.team").is_file():
             return {"error": "Thiếu kit/.env.team"}, 400
         state.update(active=True, stopping=False, code=None, batch=batch, action=action, lines=["track2 " + " ".join(args)])
         Thread(target=execute, args=(args,), daemon=True).start()

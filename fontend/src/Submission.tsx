@@ -38,8 +38,10 @@ type TrialItem = Diagnosis & {
   step_limit?: boolean;
   time_limit?: boolean;
   tokens?: number;
+  eq_tokens?: number;
   models?: string[];
   model_calls?: Record<string, number>;
+  model_tokens?: Record<string, number>;
   has_trajectory: boolean;
   duration_s: number | null;
   agent: string;
@@ -55,12 +57,20 @@ type JobDetail = {
   started_at: string | null;
   updated_at: string | null;
   finished_at: string | null;
+  wall_s?: number | null;
   counts: Counts;
   avg_reward: number | null;
   exceptions: Record<string, number>;
   groups: Record<string, GroupStats>;
   trials: TrialItem[];
   model_calls?: Record<string, number>;
+  model_tokens?: Record<string, number>;
+  total_tokens?: number;
+  total_eq_tokens?: number;
+  avg_eq_tokens_per_ok?: number | null;
+  avg_steps?: number;
+  total_rate_limits?: number;
+  failed_tasks?: string[];
 };
 
 type State = {
@@ -80,11 +90,29 @@ const actions = {
   doctor: "Kiểm tra môi trường",
   oracle: "Chạy Oracle",
   agent: "Thử TeamAgent",
+  canary: "Test nhanh Canary (12 bài)",
+  retry_failed: "Chạy lại bài lỗi",
   run: "Chạy 100 bài",
   resume: "Chạy tiếp",
   pack: "Đóng gói ZIP",
 };
 type Action = keyof typeof actions;
+
+function fmtWall(sec?: number | null) {
+  if (typeof sec !== "number" || sec <= 0) return "—";
+  if (sec < 60) return `${sec.toFixed(0)}s`;
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  if (m < 60) return `${m}p ${s}s`;
+  const h = Math.floor(m / 60);
+  return `${h}h ${m % 60}p`;
+}
+
+function autoJobId(prefix: string) {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${prefix}-${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`.slice(0, 40);
+}
 
 const trialStatusLabel: Record<TrialItem["status"], string> = {
   ok: "Xong",
@@ -175,26 +203,39 @@ export default function Submission() {
     };
   }, [selectedJob]);
 
-  async function run(action: Action) {
+  async function run(action: Action, sourceJob?: string) {
     const official = ["run", "resume", "pack"].includes(action);
-    if (official && !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/.test(batch)) {
+    const targetBatch =
+      action === "canary"
+        ? batch.trim() || autoJobId("canary")
+        : action === "retry_failed"
+          ? autoJobId("retry-" + (sourceJob || "err").slice(0, 18))
+          : batch;
+    if (
+      (official || action === "canary" || action === "retry_failed") &&
+      !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/.test(targetBatch)
+    ) {
       setError(
         "Mã tối đa 40 ký tự, bắt đầu bằng chữ ASCII hoặc số, cho phép thêm - và _.",
       );
       return;
     }
-    const note = {
+    const note: Record<Action, string> = {
       doctor: "Có thể tải khoảng 1,3 GB image Docker.",
       oracle: "Chạy ví dụ đã chọn bằng Docker.",
       agent: "Chạy ví dụ đã chọn qua gateway, có dùng token.",
-      run: "Chạy batch chính thức trên 100 bài, có dùng token. Kiểm tra điểm ví dụ trước khi chạy.",
+      canary:
+        "Chạy nhanh 12 bài đại diện đủ D1–D6 (Web, Excel, PDF scan, HTTP GUI, X11 GUI), mất khoảng 12–18 phút thay vì 3–4 giờ.",
+      retry_failed: `Chỉ chạy lại các bài bị lỗi của job ${sourceJob || ""}, bỏ qua các bài đã xong.`,
+      run: "Chạy batch chính thức trên 100 bài, có dùng token. Kiểm tra điểm ví dụ và Canary trước khi chạy.",
       resume: "Chạy lại các lượt đủ điều kiện, có dùng token.",
       pack: "Tạo ZIP trong kit. Chưa tải lên cổng thi.",
     };
+    const showBatch = official || action === "canary" || action === "retry_failed";
     if (
       !confirm(
         actions[action] +
-          (official ? " · " + batch : "") +
+          (showBatch ? " · " + targetBatch : "") +
           "?\n" +
           note[action],
       )
@@ -203,16 +244,25 @@ export default function Submission() {
     setBusy(true);
     setError("");
     try {
+      const payload: Record<string, unknown> = {
+        action,
+        batch: targetBatch,
+        parallel: action === "canary" || action === "retry_failed" ? Math.max(2, parallel) : parallel,
+        domain,
+      };
+      if (action === "retry_failed" && sourceJob) {
+        payload.source_job = sourceJob;
+      }
       const r = await fetch("/api/submission", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, batch, parallel, domain }),
+        body: JSON.stringify(payload),
       });
       const data = await r.json();
       if (!r.ok) setError(data.error);
       else {
         setInfo(data);
-        if (official) setSelectedJob(batch);
+        if (showBatch) setSelectedJob(targetBatch);
       }
     } catch {
       setError("Không kết nối được với backend.");
@@ -328,6 +378,7 @@ export default function Submission() {
           </select>
           {button("oracle")}
           {button("agent")}
+          {button("canary")}
         </div>
         <h3>2. Batch chính thức</h3>
         <p>
@@ -483,6 +534,15 @@ export default function Submission() {
                       />
                       Tự cập nhật mỗi 2,5s
                     </span>
+                    {detail.counts.error > 0 && !info?.active && (
+                      <button
+                        type="button"
+                        disabled={!info || busy}
+                        onClick={() => run("retry_failed", detail.name)}
+                      >
+                        Chạy lại {detail.counts.error} bài lỗi
+                      </button>
+                    )}
                     {(info?.active || detail.counts.running > 0) && (
                       <button
                         type="button"
@@ -557,11 +617,38 @@ export default function Submission() {
                     <span>Chờ</span>
                     <strong>{detail.counts.pending}</strong>
                   </div>
+                  <div className="stat-box">
+                    <span>Tổng thời gian</span>
+                    <strong>{fmtWall(detail.wall_s)}</strong>
+                  </div>
+                  <div className="stat-box">
+                    <span>Bước TB · 429</span>
+                    <strong>
+                      {detail.avg_steps ?? 0} · {detail.total_rate_limits ?? 0}
+                    </strong>
+                  </div>
+                  <div className="stat-box">
+                    <span>Token quy đổi 1:2:4</span>
+                    <strong>
+                      {detail.total_eq_tokens
+                        ? `${(detail.total_eq_tokens / 1e6).toFixed(2)}M`
+                        : "—"}
+                    </strong>
+                  </div>
+                  <div className="stat-box">
+                    <span>EQ / bài xong</span>
+                    <strong>
+                      {detail.avg_eq_tokens_per_ok
+                        ? `${Math.round(detail.avg_eq_tokens_per_ok / 1000)}k`
+                        : "—"}
+                    </strong>
+                  </div>
                 </div>
 
                 <BatchSignals
                   trials={detail.trials}
                   models={detail.model_calls ?? {}}
+                  modelTokens={detail.model_tokens ?? {}}
                   selected={signal}
                   select={(s) => {
                     setSignal(s);
@@ -723,6 +810,9 @@ export default function Submission() {
                                     )
                                     .join(" · ")}{" "}
                                   · {t.tokens?.toLocaleString("vi-VN")} token
+                                  {t.eq_tokens
+                                    ? ` (EQ 1:2:4: ${Math.round(t.eq_tokens / 1000)}k)`
+                                    : ""}
                                 </div>
                               )}
                               {t.effects?.map((issue) => (

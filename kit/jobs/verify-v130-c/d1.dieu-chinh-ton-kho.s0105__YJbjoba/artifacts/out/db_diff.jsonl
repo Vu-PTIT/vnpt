@@ -1,0 +1,17 @@
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "DG-HL34", "qty": 114}, "old": {"warehouse_id": "KHO-LB", "sku": "DG-HL34", "qty": 110}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "NM-PS50", "qty": 74}, "old": {"warehouse_id": "KHO-LB", "sku": "NM-PS50", "qty": 77}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "NXV-MM16", "qty": 66}, "old": {"warehouse_id": "KHO-LB", "sku": "NXV-MM16", "qty": 72}}
+{"table": "stock", "op": "update", "row": {"warehouse_id": "KHO-LB", "sku": "XP-BM09", "qty": 324}, "old": {"warehouse_id": "KHO-LB", "sku": "XP-BM09", "qty": 321}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0001", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "DC BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0002", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "DC BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0003", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "DC BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slips", "op": "insert", "row": {"id": "KK-0004", "kind": "Điều chỉnh kiểm kê", "warehouse_id": "KHO-LB", "order_id": null, "ref_slip": null, "slip_date": "2026-12-04", "note": "DC BBKK-2611-LB", "ref_doc": "BBKK-2611-LB"}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0001", "sku": "NM-PS50", "qty": -3}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0002", "sku": "NXV-MM16", "qty": -6}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0003", "sku": "DG-HL34", "qty": 4}}
+{"table": "stock_slip_items", "op": "insert", "row": {"slip_id": "KK-0004", "sku": "XP-BM09", "qty": 3}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0001\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"NM-PS50\", \"qty\": -3, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T14:40:51"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0002\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"NXV-MM16\", \"qty\": -6, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T14:41:05"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0003\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"DG-HL34\", \"qty\": 4, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T14:41:05"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "stock.count_adjust", "detail": "{\"slip_id\": \"KK-0004\", \"warehouse_id\": \"KHO-LB\", \"sku\": \"XP-BM09\", \"qty\": 3, \"count_ref\": \"BBKK-2611-LB\"}", "created_at": "2026-12-04T14:41:05"}}
+{"_end": true, "n": 16}

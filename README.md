@@ -1,10 +1,10 @@
 # Track 2 Lab
 
-**TeamAgent 0.3** · [Bảng Excel 100 bài](docs/B0003_AUDIT.xlsx) · [Phân tích b0003, ảnh dashboard và quy trình kiểm thử không dùng token](docs/B0003_REVIEW.md) · [Thiết kế harness](docs/HARNESS.md)
+**TeamAgent 1.5.0** · [So sánh API v1.2, Vòng 2 & Code](docs/SO_SANH_V12_VONG2_VA_CODE.md) · [Kiểm tra harness 1.3.0](docs/HARNESS_130.md) · [Phân tích 6 bài mẫu & 100 bài public](docs/EXAMPLES_TO_PUBLIC.md)
 
-[Thử API VNPT và giải bài mẫu](docs/VNPT.md)
+[Thử API VNPT và giải bài mẫu](docs/VNPT.md) · [Hướng dẫn nộp Vòng 1](HUONG_DAN_NOP_BAI_TRACK2.md) · [Hướng dẫn nộp Vòng 2](HUONG_DAN_NOP_BAI_VONG_2.md)
 
-Đọc [kế hoạch](docs/PLAN.md) và [tiến độ](docs/TIEN_DO.md). Quy định gốc nằm ở [README của kit](kit/README.md) và [tài liệu API](VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.0.md).
+Quy định gốc nằm ở [README của kit](kit/README.md) và [tài liệu LLM API v1.2](VNPT-AI-Hackathon-2026_LLM-API-Integration_v1.2.md). Đóng gói Vòng 2 xem [back/round2/README.md](back/round2/README.md).
 
 ## Chạy trên máy đã thiết lập
 
@@ -68,6 +68,4 @@ track2 run -p tasks/examples/d2.tra-nhieu-ma.s0004 --agent-import-path agent:Tea
 Kỳ vọng oracle đạt 1.0. Kiểm tra result.json và agent/trajectory.json trong jobs. Giữ nguyên dữ liệu kit, job và file nộp. Không đưa khóa vào log hoặc Git.
 
 
-[Xem hướng dẫn nộp bài trên dashboard](docs/NOP_BAI.md)
-
-[TeamAgent 0.2 · Quy trình, tiêu chí D1–D6 và kiểm soát 429](docs/HARNESS.md)
+[Xem hướng dẫn nộp bài trên dashboard](docs/NOP_BAI.md) · [So sánh API v1.2, Vòng 2 và mã nguồn](docs/SO_SANH_V12_VONG2_VA_CODE.md)

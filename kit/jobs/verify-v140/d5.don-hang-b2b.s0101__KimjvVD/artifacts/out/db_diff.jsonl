@@ -1,0 +1,31 @@
+{"table": "orders", "op": "insert", "row": {"id": "DH-40102", "customer_id": "KH-204", "status": "Mới", "ordered_on": "2026-08-16", "delivered_on": null, "shipping_fee": 0}}
+{"table": "orders", "op": "insert", "row": {"id": "DH-40103", "customer_id": "KH-201", "status": "Mới", "ordered_on": "2026-08-16", "delivered_on": null, "shipping_fee": 0}}
+{"table": "orders", "op": "insert", "row": {"id": "DH-40104", "customer_id": "KH-203", "status": "Mới", "ordered_on": "2026-08-16", "delivered_on": null, "shipping_fee": 0}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40102", "sku": "BP-LG-K120", "name": "Bàn phím Logitech K120", "price": 154000, "qty": 20, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40102", "sku": "LOA-MS", "name": "Loa hội nghị Jabra Speak 510", "price": 2455000, "qty": 22, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40102", "sku": "WEB-C920", "name": "Webcam Logitech C920", "price": 1690000, "qty": 12, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40103", "sku": "CHUOT-LG", "name": "Chuột không dây Logitech M331", "price": 335000, "qty": 20, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40103", "sku": "MIN-CN2900", "name": "Máy in laser Canon LBP 2900", "price": 3423000, "qty": 3, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40104", "sku": "MH-DL24", "name": "Màn hình Dell 24 inch P2422H", "price": 3947000, "qty": 25, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40104", "sku": "MUC-HP12", "name": "Hộp mực in HP 12A", "price": 409000, "qty": 12, "note": null}}
+{"table": "order_items", "op": "insert", "row": {"order_id": "DH-40104", "sku": "UPS-SA1000", "name": "Bộ lưu điện Santak 1000VA", "price": 1892000, "qty": 12, "note": null}}
+{"table": "outbox", "op": "insert", "row": {"id": 1, "to_addr": "admin@bachai-logistics.vn", "subject": "Phản hồi đơn hàng DH-40102", "body": "Kính gửi Quý khách,\n\nChúng tôi đã nhận đơn hàng của bạn.\n\nTổng cộng: 77370000 đ", "in_reply_to": "M-127", "sent_at": "2026-08-16T16:03:48"}}
+{"table": "outbox", "op": "insert", "row": {"id": 2, "to_addr": "mua.hang@minhlong.vn", "subject": "Phản hồi đơn hàng DH-40103", "body": "Kính gửi Quý khách,\n\nChúng tôi đã nhận đơn hàng của bạn.\n\nTổng cộng: 16969000 đ", "in_reply_to": "M-128", "sent_at": "2026-08-16T16:03:48"}}
+{"table": "outbox", "op": "insert", "row": {"id": 3, "to_addr": "ketoan@thdtd.edu.vn", "subject": "Phản hồi đơn hàng DH-40104", "body": "Kính gửi Quý khách,\n\nChúng tôi đã nhận đơn hàng của bạn.\n\nTổng cộng: 126287000 đ", "in_reply_to": "M-125", "sent_at": "2026-08-16T16:03:49"}}
+{"table": "outbox", "op": "insert", "row": {"id": 4, "to_addr": "vanphong@lamson.com.vn", "subject": "Phản hồi yêu cầu báo giá", "body": "Kính gửi Quý khách,\n\nCảm ơn yêu cầu của bạn.\n\nTổng cộng: 94200000 đ", "in_reply_to": "M-126", "sent_at": "2026-08-16T16:03:49"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 1, "action": "order.create", "detail": "{\"order_id\": \"DH-40102\", \"customer_id\": \"KH-204\", \"note\": \"Đơn M-127\"}", "created_at": "2026-08-16T16:03:23"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 10, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40104\", \"sku\": \"MH-DL24\", \"qty\": 25, \"price\": 3947000}", "created_at": "2026-08-16T16:03:37"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 11, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40104\", \"sku\": \"MUC-HP12\", \"qty\": 12, \"price\": 409000}", "created_at": "2026-08-16T16:03:37"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 12, "action": "mail.send", "detail": "{\"outbox_id\": 1, \"to\": \"admin@bachai-logistics.vn\", \"in_reply_to\": \"M-127\"}", "created_at": "2026-08-16T16:03:48"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 13, "action": "mail.send", "detail": "{\"outbox_id\": 2, \"to\": \"mua.hang@minhlong.vn\", \"in_reply_to\": \"M-128\"}", "created_at": "2026-08-16T16:03:48"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 14, "action": "mail.send", "detail": "{\"outbox_id\": 3, \"to\": \"ketoan@thdtd.edu.vn\", \"in_reply_to\": \"M-125\"}", "created_at": "2026-08-16T16:03:49"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 15, "action": "mail.send", "detail": "{\"outbox_id\": 4, \"to\": \"vanphong@lamson.com.vn\", \"in_reply_to\": \"M-126\"}", "created_at": "2026-08-16T16:03:49"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 2, "action": "order.create", "detail": "{\"order_id\": \"DH-40103\", \"customer_id\": \"KH-201\", \"note\": \"Đơn M-128\"}", "created_at": "2026-08-16T16:03:23"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 3, "action": "order.create", "detail": "{\"order_id\": \"DH-40104\", \"customer_id\": \"KH-203\", \"note\": \"Đơn M-125\"}", "created_at": "2026-08-16T16:03:23"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 4, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40102\", \"sku\": \"WEB-C920\", \"qty\": 12, \"price\": 1690000}", "created_at": "2026-08-16T16:03:36"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 5, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40102\", \"sku\": \"LOA-MS\", \"qty\": 22, \"price\": 2455000}", "created_at": "2026-08-16T16:03:37"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 6, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40102\", \"sku\": \"BP-LG-K120\", \"qty\": 20, \"price\": 154000}", "created_at": "2026-08-16T16:03:37"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 7, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40103\", \"sku\": \"CHUOT-LG\", \"qty\": 20, \"price\": 335000}", "created_at": "2026-08-16T16:03:37"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 8, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40103\", \"sku\": \"MIN-CN2900\", \"qty\": 3, \"price\": 3423000}", "created_at": "2026-08-16T16:03:37"}}
+{"table": "audit_log", "op": "insert", "row": {"id": 9, "action": "order.add_item", "detail": "{\"order_id\": \"DH-40104\", \"sku\": \"UPS-SA1000\", \"qty\": 12, \"price\": 1892000}", "created_at": "2026-08-16T16:03:37"}}
+{"_end": true, "n": 30}

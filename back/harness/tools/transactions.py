@@ -78,11 +78,149 @@ POST_ONCE = r'''
 import hashlib
 from urllib.error import HTTPError
 
+def _marker(key):
+    tag = hashlib.sha256((ORIGIN+"|"+key).encode()).hexdigest()
+    return Path("/tmp")/("site-once-"+tag)
+
+def _alias(key):
+    tag = hashlib.sha256((ORIGIN+"|"+key).encode()).hexdigest()
+    return Path("/tmp")/("site-alias-"+tag)
+
+def _read_marker(mark, canonical=None):
+    try:
+        return json.loads(mark.read_text(encoding="utf8"))
+    except (ValueError, OSError):
+        out = {"status":"unconfirmed"}
+        if canonical:
+            out["key"] = canonical
+        return out
+
+def receipt(key):
+    """Read a saved form/status summary by raw or canonical key without resending."""
+    if not isinstance(key, str) or not key.strip():
+        return {"status":"unknown"}
+    mark = _marker(key)
+    if mark.is_file():
+        return _read_marker(mark, key)
+    alias = _alias(key)
+    if alias.is_file():
+        try:
+            canonical = alias.read_text(encoding="utf8").strip()
+            if canonical:
+                m2 = _marker(canonical)
+                if m2.is_file():
+                    return _read_marker(m2, canonical)
+        except OSError:
+            pass
+    return {"status":"unknown"}
+
+def receipts():
+    """List saved post_once receipts for the current origin."""
+    found = {}
+    root = Path("/tmp")
+    try:
+        files = sorted(root.glob("site-once-*"))
+    except OSError:
+        return found
+    for p in files:
+        try:
+            data = json.loads(p.read_text(encoding="utf8"))
+        except (ValueError, OSError):
+            continue
+        if data.get("origin") and data.get("origin") != ORIGIN:
+            continue
+        k = data.get("key") or p.name
+        summary = {"status": data.get("status")}
+        if "location" in data:
+            summary["location"] = data["location"]
+        if data.get("forms"):
+            summary["forms_count"] = len(data["forms"])
+        if data.get("text"):
+            summary["text"] = data["text"][:180]
+        found[k] = summary
+    return found
+
+def confirm_fields(form):
+    """Extract (action, fields_dict) from an inspected/receipt confirmation form."""
+    if not isinstance(form, dict) or not form.get("action"):
+        raise ValueError("Form không hợp lệ hoặc thiếu action")
+    data = {}
+    for f in form.get("fields", []):
+        name = f.get("name") or ""
+        if not name or f.get("disabled"):
+            continue
+        ftype = f.get("type") or ""
+        if ftype == "select":
+            opts = f.get("options") or []
+            sel = next((o for o in opts if o.get("selected") and o.get("value") is not None), None)
+            if sel is None and opts and opts[0].get("value") is not None:
+                sel = opts[0]
+            if sel is not None:
+                data[name] = sel["value"]
+        elif "value" in f:
+            data[name] = f["value"]
+        elif ftype == "hidden":
+            raise ValueError(f"Trường ẩn {name} bị ẩn giá trị, đọc lại form hoặc kiểm tra trước khi gửi")
+    return form["action"], data
+
+def reply_once(mid, to, subject, body, page="/mail"):
+    """Submit one reply using the live compose form, without guessing its action."""
+    if not all(isinstance(v, str) and v.strip() for v in (mid,to,subject,body)):
+        raise ValueError("Thiếu mã thư, người nhận, tiêu đề hoặc nội dung")
+    candidates = []
+    field_sets = (
+        ("to", "subject", "body", {"in_reply_to", "reply_to", "replyTo", "inReplyTo"}),
+        ("nguoi_nhan", "tieu_de", "noi_dung", {"tra_loi", "ma_thu_goc", "thu_goc", "in_reply_to"}),
+        ("MOI[NGUOI_NHAN]", "MOI[TIEU_DE]", "MOI[NOI_DUNG]", {"MOI[TRA_LOI]"}),
+    )
+    for form in inspect(page).get("forms", []):
+        if form["method"] != "POST" or not form["action"]:
+            continue
+        fields = {f["name"]:f for f in form["fields"] if f["name"] and not f.get("disabled")}
+        matched = None
+        for k_to, k_sub, k_body, reply_keys in field_sets:
+            replies = set(fields) & reply_keys
+            if len(replies) == 1 and {k_to, k_sub, k_body} <= fields.keys():
+                matched = {k_to:to, k_sub:subject, k_body:body, replies.pop():mid}
+                break
+        if matched is None:
+            continue
+        data = dict(matched)
+        for name, field in fields.items():
+            if name in data:
+                if field["type"] == "hidden" and field.get("value") != data[name]:
+                    raise ValueError("Mã thư hoặc trường ẩn không khớp")
+            elif field["type"] == "hidden" and "value" in field:
+                data[name] = field["value"]
+            elif field.get("required") or field["type"] == "hidden":
+                raise ValueError("Thiếu trường bắt buộc, đọc lại form thật")
+        candidates.append((form["action"], data))
+    if len(candidates) != 1:
+        raise ValueError("Không xác định được duy nhất một form trả lời. Chưa gửi.")
+    path, data = candidates[0]
+    return post_once(path, data, "mail/"+mid)
+
 def post_once(path, fields, key, as_json=False, headers=None):
     """Submit once, even if the response is ambiguous. Never follow redirects."""
     url = address(path)
     if not isinstance(fields,dict) or not isinstance(key,str) or not key.strip():
         raise ValueError("Cần dict và khóa nghiệp vụ")
+    raw_key = key.strip()
+    key = raw_key
+    if globals().get("TASK_FAMILY") == "don-hang-b2b":
+        endpoint = urlsplit(url).path.rstrip("/")
+        note = str(fields.get("note", ""))
+        if re.search(r"(?i)(?:^|[\W_])(probe|test|dummy|demo|thử)(?:$|[\W_])", key+" "+note):
+            raise ValueError("Không tạo đơn thử. Chỉ tạo đơn thật sau khi đã xác minh đủ mặt hàng.")
+        if re.search(r"(?i)/(cancel|delete|remove|huy|xoa)$", endpoint):
+            raise ValueError("Đề không cho phép hủy hoặc xóa. Đọc lại đơn hiện có.")
+        if endpoint.endswith("/orders/new") or endpoint.endswith("/api/v1/orders"):
+            customer = str(fields.get("customer_id") or fields.get("customerId") or "").strip()
+            if not customer:
+                raise ValueError("Thiếu mã khách hàng. Kiểm tra form tạo đơn.")
+            key = "order/"+customer
+        elif re.search(r"/orders/[^/]+/items$", endpoint) and fields.get("sku"):
+            key = "item/"+endpoint+"/"+str(fields["sku"]).strip()
     is_confirm = bool(
         re.search(r"xac.?nhan|confirm", path, re.I)
         or any(re.search(r"xac.?nhan|confirm|gui.?that", str(k), re.I) for k in fields)
@@ -110,17 +248,47 @@ def post_once(path, fields, key, as_json=False, headers=None):
     h.update(headers or {})
     h["Cookie"]=Path("/app/.session").read_text().strip()
     req=Request(url, data=body, headers=h, method="POST")
-    tag=hashlib.sha256((ORIGIN+"|"+key).encode()).hexdigest()
-    mark=Path("/tmp")/("site-once-"+tag)
+    mark=_marker(key)
     try:
         mark.touch(mode=0o600,exist_ok=False)
     except FileExistsError:
-        raise ValueError("Đã thử thao tác này. Đọc lại trạng thái bằng GET, không gửi lại.")
+        saved = _read_marker(mark, key)
+        extra = f"key={key!r}, status={saved.get('status', 'unconfirmed')}"
+        if saved.get("forms"):
+            extra += f", có {len(saved['forms'])} form"
+        raise ValueError(f"Đã thử thao tác này ({extra}). Đọc sitekit.receipt({key!r}) và GET trạng thái, không gửi lại.")
+    if raw_key != key:
+        try:
+            _alias(raw_key).write_text(key, encoding="utf8")
+        except OSError:
+            pass
     try:
         with build_opener(NoRedirect).open(req,timeout=10) as response:
-            return response.status,response.read().decode("utf-8-sig",errors="replace")
+            status = response.status
+            result = response.read().decode("utf-8-sig",errors="replace")
     except HTTPError as exc:
+        status = exc.code
         if 300<=exc.code<400:
-            return exc.code,safe_link(url,exc.headers.get("Location") or "")
-        return exc.code,exc.read().decode("utf-8-sig",errors="replace")
+            result = safe_link(url,exc.headers.get("Location") or "")
+        else:
+            result = exc.read().decode("utf-8-sig",errors="replace")
+    # The marker already exists, including on network failure. Only persist
+    # sanitized metadata, never raw HTML or session. A 200 may need confirmation.
+    try:
+        info = {"origin":ORIGIN, "key":key, "path":safe_link(url, path) or path, "status":status}
+        if raw_key != key:
+            info["raw_key"] = raw_key
+        if 300 <= status < 400:
+            info["location"] = result
+        elif result:
+            parsed = inspect_page(url, result)
+            if parsed.get("forms"):
+                info["forms"] = parsed["forms"][:8]
+            if parsed.get("text"):
+                clean = re.sub(r"(?i)\b(session=|bearer\s+)[A-Za-z0-9._~%+/=-]+", r"\1[ẩn]", parsed["text"])
+                info["text"] = clean[:600]
+        mark.write_text(json.dumps(info,ensure_ascii=False),encoding="utf8")
+    except (OSError, ValueError, TypeError):
+        pass
+    return status,result
 '''

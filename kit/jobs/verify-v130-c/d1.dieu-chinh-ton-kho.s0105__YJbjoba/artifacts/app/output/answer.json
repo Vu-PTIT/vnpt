@@ -1,0 +1,24 @@
+{
+  "dieu_chinh": [
+    {
+      "ma_hang": "NM-PS50",
+      "so_luong": -3,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "NXV-MM16",
+      "so_luong": -6,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "DG-HL34",
+      "so_luong": 4,
+      "phan_loai": "CHO_XU_LY"
+    },
+    {
+      "ma_hang": "XP-BM09",
+      "so_luong": 3,
+      "phan_loai": "CHO_XU_LY"
+    }
+  ]
+}

@@ -187,7 +187,9 @@ if token_file.is_file():
             if "+" in k:
                 parts = [p.strip() for p in k.split("+") if p.strip()]
                 mod_map = {"ctrl": ["Control_L", "Control", "ctrl"], "control": ["Control_L", "Control", "ctrl"],
-                           "alt": ["Alt_L", "Alt", "alt"], "shift": ["Shift_L", "Shift", "shift"]}
+                           "control_l": ["Control_L", "Control", "ctrl"],
+                           "alt": ["Alt_L", "Alt", "alt"], "alt_l": ["Alt_L", "Alt", "alt"],
+                           "shift": ["Shift_L", "Shift", "shift"], "shift_l": ["Shift_L", "Shift", "shift"]}
                 if len(parts) == 2 and parts[0].lower() in mod_map:
                     for m in mod_map[parts[0].lower()]:
                         candidates.append({"type": "key", "keys": [m, parts[1]]})
@@ -368,7 +370,29 @@ def _norm_key_name(key):
     if not isinstance(key, str) or not key.strip() or len(key) > 40:
         raise ValueError("Phím không hợp lệ")
     k = key.strip()
-    return _SQUASHED_KEYS.get(k.lower(), k)
+    if " " in k and "+" not in k:
+        parts = k.split()
+        if 2 <= len(parts) <= 3 and parts[0].lower() in ("ctrl", "control", "control_l", "alt", "alt_l", "shift", "shift_l"):
+            k = "+".join(parts)
+    k = _SQUASHED_KEYS.get(k.lower(), k)
+    if k.lower().replace(" ", "") in _FORBIDDEN_KEYS:
+        raise ValueError("Không dùng phím đóng tab hoặc cửa sổ")
+    return k
+
+
+def _parse_actions_str(raw):
+    try:
+        return json.loads(raw)
+    except ValueError:
+        pass
+    # Repair minor v-pro JSON quirks: trailing commas, unquoted x/y/type keys, stray extra brace.
+    fixed = re.sub(r",\s*([\]}])", r"\1", raw)
+    fixed = re.sub(r'([,{]\s*)(x|y|to_x|to_y|dy|type|key|keys|text|seconds)\s*:', r'\1"\2":', fixed)
+    fixed = re.sub(r"\}\s*\}\s*\]", "}]", fixed)
+    try:
+        return json.loads(fixed)
+    except ValueError as exc:
+        raise ValueError("actions phải là mảng JSON") from exc
 
 
 _TYPE_ALIASES = {
@@ -381,12 +405,13 @@ _FORBIDDEN_KEYS = {"ctrl+w", "control+w", "ctrl+q", "control+q", "alt+f4", "ctrl
 
 def validate_actions(actions):
     if isinstance(actions, str):
-        try:
-            actions = json.loads(actions)
-        except ValueError as exc:
-            raise ValueError("actions phải là mảng JSON") from exc
-    if not isinstance(actions, list) or not (1 <= len(actions) <= 20):
-        raise ValueError("Cần 1–20 hành động")
+        actions = _parse_actions_str(actions)
+    if not isinstance(actions, list) or not (1 <= len(actions) <= 12):
+        raise ValueError("Cần 1–12 hành động")
+    # Drop gateway/model placeholder dicts like {"__unparsed": ""} when real actions follow.
+    filtered = [item for item in actions if not (isinstance(item, dict) and "__unparsed" in item and "type" not in item)]
+    if filtered:
+        actions = filtered
     cleaned = []
     mark = None
     for item in actions:
@@ -397,7 +422,7 @@ def validate_actions(actions):
         if t in ("click", "double_click", "triple_click"):
             x, y = _unpack_xy(item)
             if not (_valid_int(x, 0, 1279) and _valid_int(y, 0, 799)):
-                raise ValueError("Tọa độ click không hợp lệ (cần hai số nguyên x trong 0..1279 và y trong 0..799)")
+                raise ValueError("Tọa độ click không hợp lệ (cần x trong 0..1279 và y trong 0..719 cho gui.local hoặc 0..799 cho X11)")
             mark = (x, y)
             cleaned.append({"type": t, "x": x, "y": y})
             extra_key = item.get("key") if "key" in item else item.get("keys")

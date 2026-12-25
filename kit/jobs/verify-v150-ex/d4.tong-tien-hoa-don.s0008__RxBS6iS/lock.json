@@ -1,0 +1,44 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "d4.tong-tien-hoa-don.s0008",
+        "version": "0.1.0",
+        "type": "local",
+        "digest": "sha256:c09262e482d2b2070ed5a4b2cbcb31041b155e5d5f8416ca9498bd4937f5fd58",
+        "path": "/mnt/c/Users/Admin/OneDrive/Documents/Code/vnpt/kit/tasks/examples/d4.tong-tien-hoa-don.s0008"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "agent:TeamAgent",
+        "model_name": "openai/vnptai-hackathon-2026/v-swift",
+        "base_url": "https://api.genai.vnpt.vn/llm/v1",
+        "model_api_key_name": "VNPTAI_API_KEY",
+        "model_api_format": "openai_chat_completions",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "separate"
+    },
+    "artifacts": [],
+    "override_error_policy": {}
+}

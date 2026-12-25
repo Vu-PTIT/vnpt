@@ -8,7 +8,7 @@ Trên Windows, back/launch_track2.py chạy trong Ubuntu WSL, dùng ~/.venvs/vnp
 
 1. Bấm **Kiểm tra môi trường** để chạy track2 doctor. Lần đầu có thể tải khoảng 1,3 GB. Kiểm tra Docker, gateway, ba model và dung lượng đĩa. Tự kiểm tra RAM từ 8 GB.
 2. Bấm **Chạy Oracle** cho 6 ví dụ. Xem kết quả trong kit/jobs và xác nhận 1,0 từng bài. **Thử TeamAgent** thực thi 6 ví dụ có dùng token. Kết quả giải JSON trên dashboard tách riêng với kết quả Harbor.
-3. Nhập mã mới, ví dụ b0005, chọn số lượt song song (mặc định 1 trên dashboard). **Chạy 100 bài** gọi track2 batch run với agent:TeamAgent. Đây là lượt chính thức. Xem [thiết kế harness](HARNESS.md) và thử từng ví dụ trước khi dùng quota.
+3. Nhập mã mới, ví dụ b0005, chọn số lượt song song (mặc định 1 trên dashboard). **Chạy 100 bài** gọi track2 batch run với agent:TeamAgent. Đây là lượt chính thức. Xem [báo cáo harness 1.3.0](HARNESS_130.md) và [đối chiếu API v1.2 & Vòng 2](SO_SANH_V12_VONG2_VA_CODE.md) rồi thử từng ví dụ trước khi dùng quota.
 4. Nếu gián đoạn, chọn lại mã trong danh sách rồi **Chạy tiếp**. CLI giữ nguyên các lượt đã xong, không chạy lại lỗi harness hoặc hết thời gian. Không ghép job, sửa task hoặc sửa kết quả.
 5. **Đóng gói ZIP** gọi track2 submit pack. Xem các cảnh báo trước khi nộp, kể cả khi lệnh thành công. Dashboard tránh ghi đè ZIP có sẵn. Xem file kit/batch_<mã>.zip bằng trình quản lý tệp. Không chỉnh sửa ZIP.
 

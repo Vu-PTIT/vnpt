@@ -23,6 +23,9 @@ async def collect(create, progress, **kwargs):
                 if delta.content:
                     content.append(delta.content)
                     size += len(delta.content)
+                rc = getattr(delta, "reasoning_content", None)
+                if rc:
+                    size += len(rc)
                 for part in delta.tool_calls or []:
                     call = calls.setdefault(part.index, {"id":"","type":"function",
                                                          "function":{"name":"","arguments":""}})
@@ -41,11 +44,11 @@ async def collect(create, progress, **kwargs):
     if not first or not finish or not first.id:
         raise ConnectionError("Luồng thiếu kết thúc, chưa thực thi thao tác")
     if finish != "length" and (bool(calls) != (finish == "tool_calls")):
-        raise ValueError("Luồng có trạng thái công cụ không nhất quán")
+        raise ConnectionError("Luồng có trạng thái công cụ không nhất quán")
     if finish == "tool_calls":
         for call in calls.values():
             if not call["id"] or not call["function"]["name"]:
-                raise ValueError("Thiếu mã hoặc tên công cụ")
+                raise ConnectionError("Thiếu mã hoặc tên công cụ")
     progress(count, size)
     msg = {"role":"assistant","content":"".join(content) or None}
     if calls:

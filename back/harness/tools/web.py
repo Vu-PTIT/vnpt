@@ -54,7 +54,7 @@ class Tables(HTMLParser):
                 self.rows.append(dict(zip(self.head, self.row)))
             self.row = None
 
-def collect(url, fetch):
+def collect(url, fetch, parser_factory=None):
     parts = urlsplit(url)
     params = dict(parse_qsl(parts.query, keep_blank_values=True))
     page_key = "page" if "page" in params and "trang" not in params else "trang"
@@ -77,7 +77,7 @@ def collect(url, fetch):
                 return rows
             params["offset"] = str(int(data["nextOffset"]))
         else:
-            parser = Tables()
+            parser = parser_factory(url) if parser_factory else Tables()
             parser.feed(text)
             rows.extend(parser.rows)
             found = [int(n) for n in re.findall(r"(?:[?&]|&amp;)trang=(\d+)",text)]
@@ -112,7 +112,9 @@ if __name__ == "__main__":
 """
 
 
-async def read_tables(environment, url):
+async def read_tables(environment, url, *, origin=""):
+    if isinstance(url, str) and url.startswith("/") and not url.startswith("//") and origin:
+        url = origin.rstrip("/") + url
     parsed = urlsplit(url)
     if parsed.scheme != "http" or parsed.netloc not in {
             "shop.local:8080", "erp.local:8080", "mail.local:8080"}:

@@ -15,10 +15,11 @@ import shlex
 BACK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACK))
 from harness.tools.evidence import view_pages
+from harness.prepare import prepare
 from harness.tools.site import web_forms
 from harness.tools.workbook import preview
 from harness.tools.verify import verify
-from harness.tools.vision import view_image, x11_fill
+from harness.tools.vision import scan_pages, view_image, x11_fill
 
 
 class Container:
@@ -33,21 +34,48 @@ async def main():
     workbook = next(base.glob("d2.max-theo-nhom.*/environment/files/data.xlsx"))
     photos = next(p for p in base.glob("d4.hoa-don-viet-tay.*/environment/files/phieu_thu") if len(list(p.glob("*.png"))) >= 3)
     pdf = next(base.glob("d3.don-thu-muc-chung.*/environment/files/quy_che_don_dep.pdf"))
+    payment = base/"d2.duyet-thanh-toan-ncc.s0102"
     image = (workbook.parents[1]/"Dockerfile").read_text().split()[1]
     assert re.fullmatch(r"vnptaihackathon/track2-env-base@sha256:[a-f0-9]{64}",image)
     env = Container()
     args = ["docker","run","--rm","--pull","never","-d","--network","none","--read-only","--add-host","shop.local:127.0.0.1",
             "--tmpfs","/tmp:rw,size=160m","--tmpfs","/app/output:rw,size=16m"]
-    for source in (workbook,photos,pdf):
+    policy = base/"d5.don-hang-b2b.s0101/environment/files/quy_che_ban_hang.pdf"
+    for source in (workbook,photos,pdf,policy,*(payment/"environment/files").iterdir()):
         args.extend(["--mount",f"type=bind,src={source},dst=/app/files/{source.name},readonly"])
     env.id = subprocess.check_output([*args,image,"sleep","120"],text=True).strip()
     try:
+        task = (payment/"instruction.md").read_text(encoding="utf8")
+        reference, _ = await prepare(env, task, "duyet-thanh-toan-ncc", False, None)
+        assert all(v in reference for v in ("Đủ các ô", "thu_01.txt", "quy_che_thanh_toan.pdf", "Hóa đơn"))
+        out = "/app/output/ket_qua.csv"
+        sample = "Mã đề nghị,Quyết định,Số tiền duyệt,Mã lý do\nX,DUYET,1,DUYET_DU\n"
+        await env.exec("printf %s "+shlex.quote(sample)+" > "+out, 5)
+        assert "số lượng đề nghị" in await verify(env, [out], "duyet-thanh-toan-ncc", task)
+        print("PASS D2 nạp Excel, thư, quy chế và chặn CSV thiếu dòng")
         pages = await view_pages(env,"/app/files/phieu_thu",1)
         assert isinstance(pages,list) and sum(p["type"]=="image_url" for p in pages)==3
         print("PASS 3 ảnh nguồn trong một lượt")
         image_result = await view_image(env,"/app/files/"+pdf.name)
         assert isinstance(image_result,list), str(image_result)[:120]
         print("PASS PDF sang JPEG")
+        cropped = await view_image(env, "/app/files/"+pdf.name, page=1, region=[0, 0, 100, 50], enhance=True)
+        assert isinstance(cropped, list) and cropped[0]["image_url"]["url"].startswith("data:image/jpeg;base64,/9j"), str(cropped)[:120]
+        print("PASS view_image cắt phóng to (region + enhance) trên PDF qua pdftoppm+convert")
+        grid = await scan_pages(env, [{"path": "/app/files/"+pdf.name}]*2 + [{"path":"/tmp/missing.pdf"}])
+        assert isinstance(grid,list) and "Không mở được: /tmp/missing.pdf" in grid[0]["text"]
+        assert isinstance(grid, list) and grid[-1]["image_url"]["url"].startswith("data:image/jpeg;base64,/9j"), str(grid)[:120]
+        print("PASS scan_pages ghép hai trang PDF")
+        partial = await scan_pages(env, [{"path": "/app/files/"+policy.name, "page": n} for n in (1, 2)])
+        assert isinstance(partial, list) and "Ô 1" in partial[0]["text"], str(partial)[:120]
+        print("PASS D5 đọc quy chế khi yêu cầu dư trang")
+        mixed = await scan_pages(env, [{"path": "/app/files/"+policy.name},
+            {"path": "/app/files/phieu_thu/"+next(photos.glob("*.png")).name}])
+        assert isinstance(mixed,list) and "Ô 2" in mixed[0]["text"], str(mixed)[:120]
+        print("PASS scan_pages đọc PDF và PNG cùng lượt")
+        six = await scan_pages(env, [{"path": "/app/files/"+policy.name, "page": 1}]*6)
+        assert isinstance(six,list) and "Ô 6" in six[0]["text"] and six[-1]["image_url"]["url"].startswith("data:image/jpeg;base64,/9j"), str(six)[:120]
+        print("PASS scan_pages ghép 6 trang (lưới 3x2 có nhãn)")
         out = "/app/output/data.xlsx"
         instruction = "/app/files/data.xlsx -> "+out
         reference = await preview(env,instruction)
@@ -104,6 +132,16 @@ class App(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b'<form action="/confirm" method="post"><input name="ticket"></form>')
     def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(length).decode("utf-8", errors="replace")
+        if self.path == "/step1" and "xac_nhan=1" not in body:
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'<p>Xac nhan thao tac</p><form action="/step1" method="post">'
+                             b'<input type="hidden" name="xac_nhan" value="1">'
+                             b'<input type="hidden" name="item" value="SP1">'
+                             b'<button type="submit" name="go" value="ok">Luu</button></form>')
+            return
         with open("/tmp/count","a") as f:
             f.write("1")
         self.send_response(303)
@@ -120,7 +158,9 @@ HTTPServer(("127.0.0.1",8080),App).serve_forever()
         assert "POST /confirm" in view and "session=offline" not in view,view[:200]
         folder = re.search(r"/tmp/web_\w+",view)[0]
         code = """
-from sitekit import post_once
+from sitekit import post_once, inspect_many, receipt, receipts, confirm_fields
+pages = inspect_many(["/admin", "/admin"])
+assert list(pages) == ["/admin"] and pages["/admin"]["forms"]
 assert post_once("/confirm",{"ticket":"A"},"mail/A")== (303,"/done")
 try:
     post_once("/confirm",{"ticket":"A"},"mail/A")
@@ -128,7 +168,15 @@ except ValueError:
     pass
 else:
     raise AssertionError("Duplicate accepted")
-assert open("/tmp/count").read()=="1"
+st, _ = post_once("/step1", {"item": "SP1"}, "dc/SP1")
+assert st == 200
+rec = receipt("dc/SP1")
+assert rec["status"] == 200 and rec["forms"] and "Xac nhan" in rec.get("text", "")
+act, fields = confirm_fields(rec["forms"][0])
+assert act == "/step1" and fields["xac_nhan"] == "1" and fields["go"] == "ok"
+assert post_once(act, fields, "confirm/dc/SP1") == (303, "/done")
+assert "dc/SP1" in receipts()
+assert open("/tmp/count").read()=="11"
 """
         state=await env.exec(shlex.join(["env","PYTHONPATH="+folder,"python3","-c",code]),10)
         assert state.return_code==0,state.stderr

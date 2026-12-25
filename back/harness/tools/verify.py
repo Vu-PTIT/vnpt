@@ -78,6 +78,8 @@ for name in paths:
                             (decision=="TU_CHOI" and int(money)==0 and reason in
                              ("TAM_GIU_CONG_NO","HOA_DON_KHONG_HOP_LE","THIEU_NGHIEM_THU")), "Sai quyết định hoặc mã lý do")
                 require(seen, "Chưa có dòng đề nghị")
+                if len(options) > 3 and options[3]:
+                    require(len(seen) == options[3], "Sai số lượng đề nghị theo đề")
             elif family == "tong-tien-hoa-don":
                 data = list(rows)
                 require(header == ["truong","gia_tri"] and len(data)==3, "Sai header hoặc số dòng hóa đơn")
@@ -235,10 +237,11 @@ def payload(paths, family, instruction):
     patterns["cap-nhat-gia-hang-loat"] = r"(?m)^\|\s*(SP\d+)\s*\|"
     patterns["trich-cong-van"] = r"\x60([a-z_]+)=\x60"
     ids = sorted(set(re.findall(patterns[family], instruction))) if family in patterns else []
+    count = re.search(r"\b(\d+)\s+đề nghị thanh toán", instruction) if family == "duyet-thanh-toan-ncc" else None
     end_row = re.search(r"\bC2:F(\d+)\b", instruction)
     m_origin = re.search(r"http://(?:shop|erp|mail)\.local:8080", instruction)
     return json.dumps([paths, family, ids, report_keys(instruction), int(end_row[1]) if end_row else None,
-                       m_origin[0] if m_origin else ""],
+                       m_origin[0] if m_origin else "", int(count[1]) if count else None],
                       ensure_ascii=False)
 
 

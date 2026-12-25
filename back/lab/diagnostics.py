@@ -4,7 +4,7 @@ import json
 import math
 
 MODELS = {"v-swift","v-pro","v-flash"}
-TOOLS = {"shell","screen","gui_step","gui_act","gui_zoom","view_image","read_tables","sales_summary","view_pages","web_forms","x11_fill"}
+TOOLS = {"shell","screen","gui_step","gui_act","gui_zoom","view_image","read_tables","sales_summary","view_pages","scan_pages","web_forms","x11_fill","ocr_read"}
 PHASES = {"inspect","execute","review","recover","finish"}
 
 
@@ -30,6 +30,8 @@ def summarize(trace):
         if isinstance(timing,dict):
             totals["queue_s"] += seconds(timing.get("queue_s"))
             totals["api_s"] += seconds(timing.get("api_s"))
+            if timing.get("network_errors"):
+                totals["network_errors"] += seconds(timing["network_errors"])
         errors = 0
         tools = item.get("tools")
         for value in tools if isinstance(tools,list) else []:
@@ -41,7 +43,7 @@ def summarize(trace):
                 totals["tool_s"] += seconds(value.get("duration_s"))
                 errors += value.get("outcome")=="error"
         totals["tool_errors"] += errors
-        if item.get("verification") in ("invalid","screen_required"):
+        if item.get("verification") in ("invalid","screen_required","invalid_tool_call"):
             totals["rejected"] += 1
         message = item.get("message")
         calls = message.get("tool_calls") if isinstance(message,dict) else None

@@ -70,6 +70,16 @@ if family == "ra-soat-du-lieu-ca-nhan":
     dest = Path("/app/output/han_che")
     actual = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
     require(set(included)==actual, "Tệp trong han_che khác danh sách báo cáo")
+    source = Path("/app/chia_se")
+    if source.is_dir():
+        originals = {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()}
+        excluded = answer["khong_chuyen"]
+        require(len(excluded)==len(set(excluded)), "Đường dẫn bị trùng trong khong_chuyen")
+        require(set(included).union(excluded)==originals, "Báo cáo thiếu hoặc thừa đường dẫn so với thư mục nguồn")
+        import filecmp
+        for rel in included:
+            require(not (dest/rel).is_symlink() and filecmp.cmp(source/rel, dest/rel, shallow=False),
+                    "Bản sao khác dữ liệu gốc: " + rel)
 if family == "chon-nha-cung-cap":
     require(answer["de_xuat"] not in answer["bi_loai"] and money(answer["tong_gia_tri"]),
             "Nhà cung cấp đề xuất bị loại hoặc sai tổng giá")
